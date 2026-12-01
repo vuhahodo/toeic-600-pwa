@@ -1,4 +1,4 @@
-const CACHE_NAME = 'toeic600-cache-v6';
+const CACHE_NAME = 'toeic600-cache-v7';
 const IMAGE_CACHE_NAME = 'toeic600-images-v1';
 
 const STATIC_ASSETS = [

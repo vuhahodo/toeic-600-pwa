@@ -2496,7 +2496,7 @@ if (syncNowBtn) {
 (function registerStudyReminders(global) {
   const SETTINGS_KEY = 'toeic_study_reminders_v1';
   const ICS_TIME_KEY = 'toeic_study_ics_time_v1';
-  const CHANNEL_ID = 'toeic_mochi_reminders';
+  const CHANNEL_ID = 'toeic_mochi_reminders_v2';
   const HORIZON_DAYS = 14;
   const DEFAULT_SETTINGS = {
     enabled: false,
@@ -2521,6 +2521,10 @@ if (syncNowBtn) {
     return global.ToeicLocalNotifications || null;
   }
 
+  function nativeRemindersBridge() {
+    return global.AndroidReminders || null;
+  }
+
   async function ensureNotificationChannel(plugin) {
     if (channelReady || !plugin || typeof plugin.createChannel !== 'function') return;
     try {
@@ -2530,7 +2534,6 @@ if (syncNowBtn) {
         description: 'Thông báo nhắc giờ học hằng ngày và nhắc cứu chuỗi',
         importance: 4,
         visibility: 1,
-        sound: 'default',
         vibration: true
       });
       channelReady = true;
@@ -2670,6 +2673,12 @@ if (syncNowBtn) {
 
   async function cancelNotifications(plugin, ids) {
     if (!ids.length) return;
+    const bridge = nativeRemindersBridge();
+    if (bridge && typeof bridge.cancelIds === 'function') {
+      try {
+        bridge.cancelIds(JSON.stringify(ids));
+      } catch (_) {}
+    }
     const notifications = ids.map((id) => ({ id }));
     try {
       await plugin.cancel({ notifications });
@@ -2822,8 +2831,24 @@ if (syncNowBtn) {
     }
 
     if (notifications.length > 0) {
-      await ensureNotificationChannel(plugin);
-      await plugin.schedule({ notifications });
+      const bridge = nativeRemindersBridge();
+      if (bridge && typeof bridge.scheduleExact === 'function') {
+        const payload = notifications.map((n) => ({
+          id: n.id,
+          title: n.title,
+          body: n.body,
+          atMs: n.schedule.at.getTime(),
+          mode: n.extra?.mode || 'busy'
+        }));
+        bridge.scheduleExact(JSON.stringify(payload));
+      } else {
+        await ensureNotificationChannel(plugin);
+        const capNotifications = notifications.map((n) => ({
+          ...n,
+          schedule: { at: n.schedule.at, allowWhileIdle: true }
+        }));
+        await plugin.schedule({ notifications: capNotifications });
+      }
     }
     settings.scheduledIds = notifications.map((notification) => notification.id);
     writeSettings(settings);
@@ -2901,17 +2926,35 @@ if (syncNowBtn) {
     }
 
     const id = Math.floor(Date.now() / 1000);
-    await ensureNotificationChannel(plugin);
-    await plugin.schedule({
-      notifications: [{
+    const title = '🐾 Mochi gửi lời nhắn thử';
+    const body = 'Thông báo thử đã đến! Mochi sẵn sàng nhắc bạn học TOEIC nhé~';
+    const triggerMs = Date.now() + 5000;
+    const bridge = nativeRemindersBridge();
+
+    if (bridge && typeof bridge.scheduleExact === 'function') {
+      bridge.scheduleExact(JSON.stringify([{
         id,
-        channelId: CHANNEL_ID,
-        title: '🐾 Mochi gửi lời nhắn thử',
-        body: 'Thông báo thử đã đến! Mochi sẵn sàng nhắc bạn học TOEIC nhé~',
-        schedule: { at: new Date(Date.now() + 5000) },
-        extra: { mode: 'test' }
-      }]
-    });
+        title,
+        body,
+        atMs: triggerMs,
+        mode: 'test'
+      }]));
+      setStatus('Mochi sẽ gửi thông báo thử sau 5 giây.');
+      return;
+    }
+
+    await ensureNotificationChannel(plugin);
+    global.setTimeout(() => {
+      plugin.schedule({
+        notifications: [{
+          id,
+          channelId: CHANNEL_ID,
+          title,
+          body,
+          extra: { mode: 'test' }
+        }]
+      }).catch((err) => console.warn('Fallback immediate test notification failed:', err));
+    }, 5000);
     setStatus('Mochi sẽ gửi thông báo thử sau 5 giây.');
   }
 
@@ -2983,30 +3026,6 @@ if (syncNowBtn) {
     setWebStatus('Đã tạo lịch hằng ngày lúc ' + time + '. Mở tệp .ics để thêm vào Lịch iPhone.');
   }
 
-  function maybeStartQuickSession() {
-    if (!appReady || !pendingQuickStart) return;
-    pendingQuickStart = false;
-    global.setTimeout(() => {
-      const active = progress?.activeSession;
-      const hasUnfinishedSession = active && Array.isArray(active.items) && active.currentIndex < active.items.length;
-      const target = global.document.getElementById(hasUnfinishedSession ? 'startDailyBtn' : 'startBusyBtn');
-      if (target) target.click();
-    }, 100);
-  }
-
-  async function cancelNotifications(plugin, ids) {
-    if (!ids.length) return;
-    const notifications = ids.map((id) => ({ id }));
-    try {
-      await plugin.cancel({ notifications });
-    } catch (_) {}
-    if (typeof plugin.removeDeliveredNotifications === 'function') {
-      try {
-        await plugin.removeDeliveredNotifications({ notifications });
-      } catch (_) {}
-    }
-  }
-
   async function markStudiedToday() {
     lastLocalStudyDate = localDateKey(new Date());
     updateDashboard();
@@ -3075,11 +3094,21 @@ if (syncNowBtn) {
     initialize,
     refreshSchedule,
     updateDashboard,
+    handleNativeLaunch(mode) {
+      if (mode !== 'busy') return;
+      pendingQuickStart = true;
+      maybeStartQuickSession();
+    },
     isEnabled() {
       return readSettings().enabled;
     },
     setAppReady() {
       appReady = true;
+      const bridge = nativeRemindersBridge();
+      if (bridge && typeof bridge.consumeLaunchMode === 'function') {
+        const mode = bridge.consumeLaunchMode();
+        if (mode === 'busy') pendingQuickStart = true;
+      }
       maybeStartQuickSession();
     }
   };
