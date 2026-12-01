@@ -15,7 +15,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=24" />
   <script>
     if (localStorage.getItem('toeic_dark_mode') === 'true') {
       document.documentElement.classList.add('dark');
@@ -271,14 +271,17 @@
         </div>
       </section>
 
-      <section class="dash-card">
-        <h3>Điều kiện qua Giai đoạn 2</h3>
-        <ul class="stage-criteria">
+      <details class="dash-card dash-compact-details">
+        <summary class="dash-details-summary">
+          <span>Điều kiện qua Giai đoạn 2</span>
+          <span class="muted-text" style="font-size:0.82rem;">Xem chi tiết ▾</span>
+        </summary>
+        <ul class="stage-criteria" style="margin-top:10px;">
           <li id="critMiniTest">⬜ Mini test đạt từ 22/30 trở lên <strong>hai lần liên tiếp</strong></li>
           <li id="critFlashcard">⬜ Nhớ khoảng <strong>80% flashcard</strong> (từ Hộp 4–5 trở lên: <span
               id="critFlashPct">0%</span>)</li>
         </ul>
-      </section>
+      </details>
 
       <!-- Chọn nhanh hồ sơ Cloud (Hà / Nhung) nếu chưa chọn -->
       <div id="cloudProfileBanner" class="reminder-nudge hidden">
@@ -317,8 +320,8 @@
         <div id="pcSyncBody" class="hidden" style="margin-top:10px;">
           <div class="label-sm" style="margin-bottom:6px;">Hồ sơ đồng bộ tự động 24/7 (không cần bật PC):</div>
           <div class="sync-preset-row" style="margin-top:0;margin-bottom:10px;">
-            <button class="hero-chip sync-preset-btn cloud-profile-pick" data-cloud-profile="ha" type="button">👤 Hà</button>
-            <button class="hero-chip sync-preset-btn cloud-profile-pick" data-cloud-profile="nhung" type="button">👤 Nhung</button>
+            <button class="chip-btn sync-preset-btn cloud-profile-pick" data-cloud-profile="ha" type="button">👤 Hà</button>
+            <button class="chip-btn sync-preset-btn cloud-profile-pick" data-cloud-profile="nhung" type="button">👤 Nhung</button>
             <button id="syncCloudNowBtn" class="btn btn-primary btn-sm" type="button">☁️ Đồng bộ Cloud ngay</button>
           </div>
           <p class="muted-text" id="cloudSyncStatusText" style="margin-bottom:12px;">Chọn Hà hoặc Nhung để tự đồng bộ giữa Android, iPhone và Web.</p>
@@ -338,21 +341,24 @@
             <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
           </div>
 
-          <div class="week-goal-divider" style="margin:10px 0;"></div>
-          <div class="reminder-card-head" style="margin-bottom:6px;">
-            <span class="label-sm">Đồng bộ Wi-Fi khi bật PC (tùy chọn)</span>
-            <button id="autoDetectPcBtn" class="btn btn-secondary btn-sm" type="button">🔍 Tự dò PC</button>
-          </div>
-          <p class="muted-text" id="syncStatusText">Còn 0 lượt học đang chờ gửi.</p>
-          <div class="sync-preset-row">
-            <button class="hero-chip sync-preset-btn" data-pc-url="http://172.16.0.46:3000" type="button">📡 Wi-Fi PC (172.16.0.46)</button>
-            <button class="hero-chip sync-preset-btn" data-pc-url="http://127.0.0.1:3000" type="button">🔌 Cáp USB / Local</button>
-          </div>
-          <div class="sync-row">
-            <input id="pcUrlInput" type="url" value="http://172.16.0.46:3000" placeholder="Nhập IP PC (vd: 172.16.0.46)" autocomplete="off" />
-            <button id="testPcConnBtn" class="btn btn-secondary btn-sm" type="button">Kiểm tra</button>
-            <button id="syncNowBtn" class="btn btn-primary btn-sm" type="button">🔄 Đồng bộ ngay</button>
-          </div>
+          <details class="dash-sub-details">
+            <summary class="label-sm" style="cursor:pointer;">Đồng bộ Wi-Fi khi bật PC (tùy chọn) ▾</summary>
+            <div style="margin-top:8px;">
+              <div class="reminder-card-head" style="margin-bottom:6px;">
+                <span class="muted-text" id="syncStatusText">Còn 0 lượt học đang chờ gửi.</span>
+                <button id="autoDetectPcBtn" class="btn btn-secondary btn-sm" type="button">🔍 Tự dò PC</button>
+              </div>
+              <div class="sync-preset-row">
+                <button class="chip-btn sync-preset-btn" data-pc-url="http://172.16.0.46:3000" type="button">📡 Wi-Fi PC (172.16.0.46)</button>
+                <button class="chip-btn sync-preset-btn" data-pc-url="http://127.0.0.1:3000" type="button">🔌 Cáp USB / Local</button>
+              </div>
+              <div class="sync-row">
+                <input id="pcUrlInput" type="url" value="http://172.16.0.46:3000" placeholder="Nhập IP PC (vd: 172.16.0.46)" autocomplete="off" />
+                <button id="testPcConnBtn" class="btn btn-secondary btn-sm" type="button">Kiểm tra</button>
+                <button id="syncNowBtn" class="btn btn-primary btn-sm" type="button">🔄 Đồng bộ</button>
+              </div>
+            </div>
+          </details>
         </div>
       </section>
     </div>
@@ -871,7 +877,7 @@
   <script src="pet.js?v=9"></script>
   <script src="grammar-ui.js?v=7"></script>
   <script src="reminders.bundle.js?v=1"></script>
-  <script src="app.js?v=25"></script>
+  <script src="app.js?v=26"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

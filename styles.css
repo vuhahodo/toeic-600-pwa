@@ -1363,21 +1363,59 @@ html.dark .mnemonic-badge {
   margin-top: 10px;
 }
 
+.chip-btn,
 .sync-preset-btn {
-  background: var(--surface-alt);
-  color: var(--badge-topic-text);
-  border-color: var(--border);
-  font-size: 0.78rem;
-}
-
-.sync-preset-btn:hover {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 12px;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
   background: var(--badge-topic-bg);
+  color: var(--badge-topic-text);
+  border: 1px solid rgba(91, 75, 219, 0.22);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.cloud-profile-pick.is-active-profile {
+html.dark .chip-btn,
+html.dark .sync-preset-btn {
+  background: rgba(124, 111, 246, 0.16);
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+.chip-btn:hover,
+.sync-preset-btn:hover {
+  border-color: var(--primary);
+}
+
+.cloud-profile-pick.is-active-profile,
+html.dark .cloud-profile-pick.is-active-profile {
   background: var(--primary);
   color: #ffffff;
   border-color: var(--primary);
+}
+
+.dash-details-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dash-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.dash-sub-details {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
 }
 
 .sync-row {

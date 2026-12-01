@@ -3529,9 +3529,10 @@ if (syncNowBtn) {
 
   function isCardCollapsed() {
     try {
-      return global.localStorage.getItem(REMINDER_CARD_COLLAPSED_KEY) === 'true';
+      const saved = global.localStorage.getItem(REMINDER_CARD_COLLAPSED_KEY);
+      return saved === null ? true : saved === 'true';
     } catch (_) {
-      return false;
+      return true;
     }
   }
 
