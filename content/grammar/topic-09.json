@@ -1,0 +1,849 @@
+{
+  "id": "topic-09",
+  "number": 9,
+  "title": "Liên từ vs Giới từ dễ nhầm (Conjunctions vs Prepositions)",
+  "source": "ai_generated",
+  "theory": [
+    "Liên từ (although, even though, because, since, while, unless, once) + Mệnh đề (S + V).",
+    "Giới từ (despite, in spite of, because of, due to, during, without) + Cụm danh từ / V-ing.",
+    "Cặp hay ra thi: although/though (+ S+V) vs despite/in spite of (+ N/V-ing); because (+ S+V) vs because of/due to (+ N/V-ing); while (+ S+V) vs during (+ N)."
+  ],
+  "tips": [
+    "Nhìn ngay sau chỗ trống: thấy có Chủ ngữ + Động từ chia thì -> chọn Liên từ; chỉ thấy Cụm danh từ hoặc V-ing -> chọn Giới từ.",
+    "Trạng từ liên kết (however, therefore, moreover, nevertheless) thường đứng sau dấu chấm hoặc dấu chấm phẩy và trước dấu phẩy."
+  ],
+  "questions": [
+    {
+      "id": "g09-01",
+      "question": "_______ the heavy rain, over two hundred guests attended the outdoor product expo.",
+      "options": {
+        "A": "Although",
+        "B": "Despite",
+        "C": "Even though",
+        "D": "Whereas"
+      },
+      "answer": "B",
+      "explanation": "Sau chỗ trống là cụm danh từ 'the heavy rain' (không có động từ chia thì) -> dùng giới từ 'Despite'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống là Cụm danh từ / V-ing (không có động từ chia thì) → chọn Giới từ.",
+        "anchors": [
+          {
+            "text": "the heavy rain",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ.",
+          "C": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ.",
+          "D": "Không khớp cấu trúc ngữ pháp hoặc nghĩa liên kết của câu."
+        }
+      }
+    },
+    {
+      "id": "g09-02",
+      "question": "_______ the shipment arrived two days late, all fragile items were intact.",
+      "options": {
+        "A": "Despite",
+        "B": "In spite of",
+        "C": "Although",
+        "D": "Because of"
+      },
+      "answer": "C",
+      "explanation": "Sau chỗ trống là mệnh đề đầy đủ 'the shipment arrived...' -> dùng liên từ 'Although'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "the shipment arrived two",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V.",
+          "B": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V.",
+          "D": "Giới từ chỉ nguyên nhân (+ N/V-ing), không đi với mệnh đề."
+        }
+      }
+    },
+    {
+      "id": "g09-03",
+      "question": "The flight to Frankfurt was delayed _______ a technical issue with the navigation system.",
+      "options": {
+        "A": "because",
+        "B": "since",
+        "C": "due to",
+        "D": "although"
+      },
+      "answer": "C",
+      "explanation": "Sau chỗ trống là cụm danh từ 'a technical issue...' -> dùng giới từ 'due to' (do, bởi vì).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống là Cụm danh từ / V-ing (không có động từ chia thì) → chọn Giới từ.",
+        "anchors": [
+          {
+            "text": "a technical issue with",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Liên từ chỉ nguyên nhân (+ S + V).",
+          "B": "Liên từ chỉ nguyên nhân (+ S + V).",
+          "D": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ."
+        }
+      }
+    },
+    {
+      "id": "g09-04",
+      "question": "We postponed the team outing _______ several key staff members were away at a trade fair.",
+      "options": {
+        "A": "because of",
+        "B": "due to",
+        "C": "because",
+        "D": "despite"
+      },
+      "answer": "C",
+      "explanation": "Sau chỗ trống là mệnh đề 'several key staff members were away...' -> dùng liên từ 'because'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "several key staff members",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Giới từ chỉ nguyên nhân (+ N/V-ing), không đi với mệnh đề.",
+          "B": "Giới từ chỉ nguyên nhân (+ N/V-ing), không đi với mệnh đề.",
+          "D": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V."
+        }
+      }
+    },
+    {
+      "id": "g09-05",
+      "question": "_______ the morning workshop, participants learned how to use the new CRM dashboard.",
+      "options": {
+        "A": "While",
+        "B": "During",
+        "C": "Whereas",
+        "D": "Although"
+      },
+      "answer": "B",
+      "explanation": "Sau chỗ trống là cụm danh từ 'the morning workshop' -> dùng giới từ 'During' (trong suốt).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống là Cụm danh từ / V-ing (không có động từ chia thì) → chọn Giới từ.",
+        "anchors": [
+          {
+            "text": "the morning workshop",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Liên từ (+ S + V hoặc V-ing), mang nghĩa trong khi / tương phản.",
+          "C": "Không khớp cấu trúc ngữ pháp hoặc nghĩa liên kết của câu.",
+          "D": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ."
+        }
+      }
+    },
+    {
+      "id": "g09-06",
+      "question": "_______ Mr. Kim was presenting the sales chart, his assistant distributed the handouts.",
+      "options": {
+        "A": "During",
+        "B": "While",
+        "C": "Despite",
+        "D": "Because of"
+      },
+      "answer": "B",
+      "explanation": "Sau chỗ trống là mệnh đề 'Mr. Kim was presenting...' -> dùng liên từ 'While' (trong khi).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "Mr",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Giới từ (+ cụm danh từ), không đi với mệnh đề S + V.",
+          "C": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V.",
+          "D": "Giới từ chỉ nguyên nhân (+ N/V-ing), không đi với mệnh đề."
+        }
+      }
+    },
+    {
+      "id": "g09-07",
+      "question": "_______ her busy travel schedule, Ms. Lin always replies to client emails within a day.",
+      "options": {
+        "A": "Even though",
+        "B": "Although",
+        "C": "In spite of",
+        "D": "Because"
+      },
+      "answer": "C",
+      "explanation": "Sau chỗ trống là cụm danh từ 'her busy travel schedule' -> dùng cụm giới từ 'In spite of'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống là Cụm danh từ / V-ing (không có động từ chia thì) → chọn Giới từ.",
+        "anchors": [
+          {
+            "text": "her busy travel schedule",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ.",
+          "B": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ.",
+          "D": "Liên từ chỉ nguyên nhân (+ S + V)."
+        }
+      }
+    },
+    {
+      "id": "g09-08",
+      "question": "The warehouse remained closed on Monday _______ the annual safety inspection.",
+      "options": {
+        "A": "because",
+        "B": "owing to",
+        "C": "since",
+        "D": "while"
+      },
+      "answer": "B",
+      "explanation": "Sau chỗ trống là cụm danh từ 'the annual safety inspection' -> dùng cụm giới từ 'owing to' (do, vì).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "the annual safety inspection",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Liên từ chỉ nguyên nhân (+ S + V).",
+          "C": "Liên từ chỉ nguyên nhân (+ S + V).",
+          "D": "Liên từ (+ S + V hoặc V-ing), mang nghĩa trong khi / tương phản."
+        }
+      }
+    },
+    {
+      "id": "g09-09",
+      "question": "_______ you submit the reimbursement form by Friday, payment will be included in next month's payroll.",
+      "options": {
+        "A": "Unless",
+        "B": "If",
+        "C": "Despite",
+        "D": "Due to"
+      },
+      "answer": "B",
+      "explanation": "Xét nghĩa điều kiện tích cực: 'Nếu bạn nộp trước thứ Sáu, tiền sẽ được tính vào lương tháng tới' -> liên từ 'If'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "you submit the reimbursement",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Liên từ điều kiện (nếu / trừ khi), không hợp ngữ cảnh câu.",
+          "C": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V.",
+          "D": "Giới từ chỉ nguyên nhân (+ N/V-ing), không đi với mệnh đề."
+        }
+      }
+    },
+    {
+      "id": "g09-10",
+      "question": "You cannot access the internal database _______ you enter a valid security token.",
+      "options": {
+        "A": "unless",
+        "B": "if",
+        "C": "despite",
+        "D": "during"
+      },
+      "answer": "A",
+      "explanation": "'unless' = 'nếu không / trừ phi', phù hợp ngữ cảnh: không thể truy cập nếu không nhập mã bảo mật.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "you enter a valid",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "B": "Liên từ điều kiện (nếu / trừ khi), không hợp ngữ cảnh câu.",
+          "C": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V.",
+          "D": "Giới từ (+ cụm danh từ), không đi với mệnh đề S + V."
+        }
+      }
+    },
+    {
+      "id": "g09-11",
+      "question": "Sales rose sharply in Europe; _______, revenue in the domestic market stayed flat.",
+      "options": {
+        "A": "although",
+        "B": "however",
+        "C": "despite",
+        "D": "because"
+      },
+      "answer": "B",
+      "explanation": "Đứng sau dấu chấm phẩy (;) và trước dấu phẩy (,) để nối ý tương phản -> trạng từ liên kết 'however'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [],
+        "distractors": {
+          "A": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ.",
+          "C": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V.",
+          "D": "Liên từ chỉ nguyên nhân (+ S + V)."
+        }
+      }
+    },
+    {
+      "id": "g09-12",
+      "question": "_______ the high initial cost, the solar panels will save the factory money over five years.",
+      "options": {
+        "A": "Although",
+        "B": "Notwithstanding",
+        "C": "Because",
+        "D": "Unless"
+      },
+      "answer": "B",
+      "explanation": "'Notwithstanding' là giới từ mang nghĩa 'mặc dù / bất chấp' + cụm danh từ 'the high initial cost'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "the high initial cost",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ.",
+          "C": "Liên từ chỉ nguyên nhân (+ S + V).",
+          "D": "Liên từ điều kiện (nếu / trừ khi), không hợp ngữ cảnh câu."
+        }
+      }
+    },
+    {
+      "id": "g09-13",
+      "question": "_______ the printer runs out of toner, please contact the IT supply desk.",
+      "options": {
+        "A": "In case of",
+        "B": "In case",
+        "C": "Due to",
+        "D": "Despite"
+      },
+      "answer": "B",
+      "explanation": "'In case + S + V' (trong trường hợp...); 'In case of' là giới từ chỉ đi với danh từ.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "the printer runs out",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Không khớp cấu trúc ngữ pháp hoặc nghĩa liên kết của câu.",
+          "C": "Giới từ chỉ nguyên nhân (+ N/V-ing), không đi với mệnh đề.",
+          "D": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V."
+        }
+      }
+    },
+    {
+      "id": "g09-14",
+      "question": "_______ an emergency, please use the nearest marked stairwell rather than the elevator.",
+      "options": {
+        "A": "In case",
+        "B": "In case of",
+        "C": "Although",
+        "D": "Unless"
+      },
+      "answer": "B",
+      "explanation": "Trước danh từ 'an emergency' dùng cụm giới từ 'In case of' (trong trường hợp có...).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "an emergency",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Không khớp cấu trúc ngữ pháp hoặc nghĩa liên kết của câu.",
+          "C": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ.",
+          "D": "Liên từ điều kiện (nếu / trừ khi), không hợp ngữ cảnh câu."
+        }
+      }
+    },
+    {
+      "id": "g09-15",
+      "question": "The new software is easy to learn; _______, it integrates smoothly with our current tools.",
+      "options": {
+        "A": "moreover",
+        "B": "despite",
+        "C": "although",
+        "D": "because of"
+      },
+      "answer": "A",
+      "explanation": "Sau dấu chấm phẩy và trước dấu phẩy để bổ sung ý cùng chiều -> 'moreover' (hơn nữa).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [],
+        "distractors": {
+          "B": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V.",
+          "C": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ.",
+          "D": "Giới từ chỉ nguyên nhân (+ N/V-ing), không đi với mệnh đề."
+        }
+      }
+    },
+    {
+      "id": "g09-16",
+      "question": "_______ the contract expires next week, both sides are eager to sign a three-year renewal.",
+      "options": {
+        "A": "Because of",
+        "B": "Since",
+        "C": "Due to",
+        "D": "Despite"
+      },
+      "answer": "B",
+      "explanation": "Sau chỗ trống là mệnh đề 'the contract expires...' -> dùng liên từ 'Since' (vì/bởi vì).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "the contract expires next",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Giới từ chỉ nguyên nhân (+ N/V-ing), không đi với mệnh đề.",
+          "C": "Giới từ chỉ nguyên nhân (+ N/V-ing), không đi với mệnh đề.",
+          "D": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V."
+        }
+      }
+    },
+    {
+      "id": "g09-17",
+      "question": "The outdoor concert was moved indoors _______ the sudden drop in temperature.",
+      "options": {
+        "A": "because",
+        "B": "since",
+        "C": "on account of",
+        "D": "although"
+      },
+      "answer": "C",
+      "explanation": "Trước cụm danh từ 'the sudden drop...' dùng cụm giới từ 'on account of' (bởi vì).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "the sudden drop in",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Liên từ chỉ nguyên nhân (+ S + V).",
+          "B": "Liên từ chỉ nguyên nhân (+ S + V).",
+          "D": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ."
+        }
+      }
+    },
+    {
+      "id": "g09-18",
+      "question": "_______ we received fewer applications than expected, we still found three strong candidates.",
+      "options": {
+        "A": "Despite",
+        "B": "In spite of",
+        "C": "Even though",
+        "D": "Because of"
+      },
+      "answer": "C",
+      "explanation": "Trước mệnh đề 'we received...' dùng liên từ nhượng bộ 'Even though'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "we received fewer applications",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V.",
+          "B": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V.",
+          "D": "Giới từ chỉ nguyên nhân (+ N/V-ing), không đi với mệnh đề."
+        }
+      }
+    },
+    {
+      "id": "g09-19",
+      "question": "All employees receive free gym membership _______ their job title or department.",
+      "options": {
+        "A": "regardless of",
+        "B": "although",
+        "C": "even if",
+        "D": "because"
+      },
+      "answer": "A",
+      "explanation": "Trước cụm danh từ 'their job title or department' dùng cụm giới từ 'regardless of' (bất kể).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "their job title or",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "B": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ.",
+          "C": "Không khớp cấu trúc ngữ pháp hoặc nghĩa liên kết của câu.",
+          "D": "Liên từ chỉ nguyên nhân (+ S + V)."
+        }
+      }
+    },
+    {
+      "id": "g09-20",
+      "question": "Our operating expenses fell by 12 percent; _______, our net profit reached a record high.",
+      "options": {
+        "A": "therefore",
+        "B": "despite",
+        "C": "although",
+        "D": "whereas"
+      },
+      "answer": "A",
+      "explanation": "Đứng sau dấu chấm phẩy và trước dấu phẩy chỉ kết quả -> 'therefore' (do đó).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [],
+        "distractors": {
+          "B": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V.",
+          "C": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ.",
+          "D": "Không khớp cấu trúc ngữ pháp hoặc nghĩa liên kết của câu."
+        }
+      }
+    },
+    {
+      "id": "g09-21",
+      "question": "_______ the revised guidelines, all expense receipts must be uploaded in PDF format.",
+      "options": {
+        "A": "According to",
+        "B": "Because",
+        "C": "While",
+        "D": "Although"
+      },
+      "answer": "A",
+      "explanation": "Trước cụm danh từ 'the revised guidelines' dùng cụm giới từ 'According to' (theo như).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "the revised guidelines",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "B": "Liên từ chỉ nguyên nhân (+ S + V).",
+          "C": "Liên từ (+ S + V hoặc V-ing), mang nghĩa trong khi / tương phản.",
+          "D": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ."
+        }
+      }
+    },
+    {
+      "id": "g09-22",
+      "question": "_______ the merger is finalized, the two companies will continue to operate separately.",
+      "options": {
+        "A": "During",
+        "B": "Until",
+        "C": "Despite",
+        "D": "Because of"
+      },
+      "answer": "B",
+      "explanation": "Trước mệnh đề 'the merger is finalized' dùng liên từ thời gian 'Until' (cho đến khi).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "the merger is finalized",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Giới từ (+ cụm danh từ), không đi với mệnh đề S + V.",
+          "C": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V.",
+          "D": "Giới từ chỉ nguyên nhân (+ N/V-ing), không đi với mệnh đề."
+        }
+      }
+    },
+    {
+      "id": "g09-23",
+      "question": "Mr. Chen prefers working in the morning, _______ his co-author is more productive at night.",
+      "options": {
+        "A": "despite",
+        "B": "during",
+        "C": "whereas",
+        "D": "because of"
+      },
+      "answer": "C",
+      "explanation": "Nối 2 mệnh đề đối lập nhau -> dùng liên từ 'whereas' (trong khi đó).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "his co-author is more",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V.",
+          "B": "Giới từ (+ cụm danh từ), không đi với mệnh đề S + V.",
+          "D": "Giới từ chỉ nguyên nhân (+ N/V-ing), không đi với mệnh đề."
+        }
+      }
+    },
+    {
+      "id": "g09-24",
+      "question": "_______ checking the inventory twice, the clerk could not find the missing tablet.",
+      "options": {
+        "A": "Although",
+        "B": "Despite",
+        "C": "Because",
+        "D": "Unless"
+      },
+      "answer": "B",
+      "explanation": "Trước V-ing 'checking...' dùng giới từ 'Despite' (mặc dù).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống là Cụm danh từ / V-ing (không có động từ chia thì) → chọn Giới từ.",
+        "anchors": [
+          {
+            "text": "checking the inventory twice",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ.",
+          "C": "Liên từ chỉ nguyên nhân (+ S + V).",
+          "D": "Liên từ điều kiện (nếu / trừ khi), không hợp ngữ cảnh câu."
+        }
+      }
+    },
+    {
+      "id": "g09-25",
+      "question": "_______ the seminar ends, please leave your feedback form on the table near the exit.",
+      "options": {
+        "A": "Once",
+        "B": "During",
+        "C": "Despite",
+        "D": "Due to"
+      },
+      "answer": "A",
+      "explanation": "Trước mệnh đề 'the seminar ends' dùng liên từ 'Once' (ngay khi).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "the seminar ends",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "B": "Giới từ (+ cụm danh từ), không đi với mệnh đề S + V.",
+          "C": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V.",
+          "D": "Giới từ chỉ nguyên nhân (+ N/V-ing), không đi với mệnh đề."
+        }
+      }
+    },
+    {
+      "id": "g09-26",
+      "question": "The courier arrived on time _______ the heavy downtown traffic.",
+      "options": {
+        "A": "although",
+        "B": "in spite of",
+        "C": "because",
+        "D": "while"
+      },
+      "answer": "B",
+      "explanation": "Trước cụm danh từ 'the heavy downtown traffic' dùng cụm giới từ 'in spite of'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống là Cụm danh từ / V-ing (không có động từ chia thì) → chọn Giới từ.",
+        "anchors": [
+          {
+            "text": "the heavy downtown traffic",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ.",
+          "C": "Liên từ chỉ nguyên nhân (+ S + V).",
+          "D": "Liên từ (+ S + V hoặc V-ing), mang nghĩa trong khi / tương phản."
+        }
+      }
+    },
+    {
+      "id": "g09-27",
+      "question": "Please back up your files _______ you install the new operating system.",
+      "options": {
+        "A": "before",
+        "B": "during",
+        "C": "despite",
+        "D": "because of"
+      },
+      "answer": "A",
+      "explanation": "Trước mệnh đề 'you install...' dùng liên từ chỉ thời gian 'before'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "you install the new",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "B": "Giới từ (+ cụm danh từ), không đi với mệnh đề S + V.",
+          "C": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V.",
+          "D": "Giới từ chỉ nguyên nhân (+ N/V-ing), không đi với mệnh đề."
+        }
+      }
+    },
+    {
+      "id": "g09-28",
+      "question": "_______ the recent price increase, customer demand for our laptops remains strong.",
+      "options": {
+        "A": "Even though",
+        "B": "Although",
+        "C": "Despite",
+        "D": "Since"
+      },
+      "answer": "C",
+      "explanation": "Trước cụm danh từ 'the recent price increase' dùng giới từ 'Despite'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống là Cụm danh từ / V-ing (không có động từ chia thì) → chọn Giới từ.",
+        "anchors": [
+          {
+            "text": "the recent price increase",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ.",
+          "B": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ.",
+          "D": "Liên từ chỉ nguyên nhân (+ S + V)."
+        }
+      }
+    },
+    {
+      "id": "g09-29",
+      "question": "We hired two temporary assistants _______ we could complete the data migration before Monday.",
+      "options": {
+        "A": "so that",
+        "B": "in order to",
+        "C": "because of",
+        "D": "despite"
+      },
+      "answer": "A",
+      "explanation": "Trước mệnh đề chỉ mục đích 'we could complete...' dùng liên từ 'so that' (để mà).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống có đầy đủ Chủ ngữ + Động từ chia thì (S + V) → chọn Liên từ.",
+        "anchors": [
+          {
+            "text": "we could complete the",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "B": "Không khớp cấu trúc ngữ pháp hoặc nghĩa liên kết của câu.",
+          "C": "Giới từ chỉ nguyên nhân (+ N/V-ing), không đi với mệnh đề.",
+          "D": "Giới từ (+ N/V-ing), không đi với mệnh đề S + V."
+        }
+      }
+    },
+    {
+      "id": "g09-30",
+      "question": "_______ having limited marketing funds, the startup achieved impressive brand awareness.",
+      "options": {
+        "A": "Although",
+        "B": "Despite",
+        "C": "Because",
+        "D": "Whereas"
+      },
+      "answer": "B",
+      "explanation": "Trước cụm V-ing 'having limited marketing funds' dùng giới từ 'Despite'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Sau chỗ trống là Cụm danh từ / V-ing (không có động từ chia thì) → chọn Giới từ.",
+        "anchors": [
+          {
+            "text": "having limited marketing funds",
+            "role": "cấu trúc sau chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Liên từ (+ S + V), không đứng trực tiếp trước cụm danh từ.",
+          "C": "Liên từ chỉ nguyên nhân (+ S + V).",
+          "D": "Không khớp cấu trúc ngữ pháp hoặc nghĩa liên kết của câu."
+        }
+      }
+    }
+  ],
+  "schemaVersion": 2,
+  "contentVersion": "2026.11",
+  "learning": {
+    "level": "400-700",
+    "objectives": [
+      "Phân biệt nhanh trong 5 giây giữa Liên từ (+ S + V) và Giới từ (+ Cụm danh từ / V-ing)."
+    ],
+    "visuals": [
+      {
+        "type": "contrast",
+        "title": "Bảng phân biệt bẫy hay gặp (5-Second Contrast)",
+        "headers": [
+          "Nghĩa",
+          "Liên từ (+ S + V)",
+          "Giới từ (+ N / V-ing)"
+        ],
+        "rows": [
+          [
+            "Mặc dù",
+            "although / even though",
+            "despite / in spite of"
+          ],
+          [
+            "Bởi vì",
+            "because / since / as",
+            "because of / due to"
+          ],
+          [
+            "Trong khi",
+            "while",
+            "during"
+          ]
+        ],
+        "caption": "Nhìn ngay sau chỗ trống: có Động từ chia thì (S + V) → chọn Liên từ; chỉ có Cụm danh từ / V-ing → chọn Giới từ."
+      }
+    ]
+  }
+}

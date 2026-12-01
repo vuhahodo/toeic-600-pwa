@@ -1,0 +1,409 @@
+{
+  "id": "topic-10",
+  "number": 10,
+  "title": "Đại từ (Pronouns)",
+  "source": "ai_generated",
+  "theory": [
+    "Đại từ nhân xưng chủ ngữ: I, you, he, she, it, we, they (đứng trước động từ).",
+    "Đại từ tân ngữ: me, you, him, her, it, us, them (đứng sau động từ hoặc giới từ).",
+    "Tính từ sở hữu: my, your, his, her, its, our, their + Danh từ.",
+    "Đại từ sở hữu: mine, yours, his, hers, ours, theirs (= Tính từ sở hữu + N, đứng một mình).",
+    "Đại từ phản thân: myself, yourself, himself, herself, itself, ourselves, yourselves, themselves (tự làm gì hoặc nhấn mạnh)."
+  ],
+  "tips": [
+    "Ngay sau chỗ trống là danh từ -> chọn Tính từ sở hữu (their report, its policy).",
+    "Chủ ngữ và tân ngữ là cùng một người/vật -> chọn Đại từ phản thân (She introduced herself; by oneself = tự mình)."
+  ],
+  "questions": [
+    {
+      "id": "g10-01",
+      "question": "All employees must display _______ security badges while inside the building.",
+      "options": {
+        "A": "they",
+        "B": "them",
+        "C": "their",
+        "D": "theirs"
+      },
+      "answer": "C",
+      "explanation": "Trước danh từ 'security badges' cần tính từ sở hữu -> 'their'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-02",
+      "question": "Ms. Tran asked the new intern to send the draft directly to _______ before noon.",
+      "options": {
+        "A": "she",
+        "B": "her",
+        "C": "hers",
+        "D": "herself"
+      },
+      "answer": "B",
+      "explanation": "Sau giới từ 'to' cần đại từ tân ngữ -> 'her'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-03",
+      "question": "The regional director _______ welcomed all guests at the opening reception.",
+      "options": {
+        "A": "he",
+        "B": "him",
+        "C": "his",
+        "D": "himself"
+      },
+      "answer": "D",
+      "explanation": "Đứng ngay sau chủ ngữ 'The regional director' để nhấn mạnh (chính ông ấy) -> đại từ phản thân 'himself'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-04",
+      "question": "Our proposal was accepted, whereas _______ is still under review by the committee.",
+      "options": {
+        "A": "they",
+        "B": "them",
+        "C": "their",
+        "D": "theirs"
+      },
+      "answer": "D",
+      "explanation": "Đứng một mình làm chủ ngữ thay cho 'their proposal' -> đại từ sở hữu 'theirs'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-05",
+      "question": "Please let _______ know if you need any assistance setting up the projector.",
+      "options": {
+        "A": "we",
+        "B": "us",
+        "C": "our",
+        "D": "ours"
+      },
+      "answer": "B",
+      "explanation": "Sau động từ 'let' cần đại từ tân ngữ -> 'us'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-06",
+      "question": "The company recently updated _______ refund policy for online electronics orders.",
+      "options": {
+        "A": "it",
+        "B": "its",
+        "C": "it's",
+        "D": "itself"
+      },
+      "answer": "B",
+      "explanation": "Trước cụm danh từ 'refund policy' chỉ sở hữu của 'The company' -> tính từ sở hữu 'its' (chú ý 'it's' = 'it is').",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-07",
+      "question": "_______ will conduct a full inventory audit at the end of this quarter.",
+      "options": {
+        "A": "We",
+        "B": "Us",
+        "C": "Our",
+        "D": "Ourselves"
+      },
+      "answer": "A",
+      "explanation": "Vị trí chủ ngữ đứng đầu câu trước 'will conduct' -> đại từ nhân xưng 'We'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-08",
+      "question": "Mr. Lee assembled the entire display booth by _______ in less than an hour.",
+      "options": {
+        "A": "he",
+        "B": "him",
+        "C": "his",
+        "D": "himself"
+      },
+      "answer": "D",
+      "explanation": "Cụm 'by himself' (tự mình làm, không có ai giúp) -> 'himself'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-09",
+      "question": "Your laptop is on the conference table, and _______ is next to the printer.",
+      "options": {
+        "A": "my",
+        "B": "me",
+        "C": "mine",
+        "D": "myself"
+      },
+      "answer": "C",
+      "explanation": "Đứng một mình làm chủ ngữ thay cho 'my laptop' -> đại từ sở hữu 'mine'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-10",
+      "question": "The training coordinator gave _______ a printed copy of the safety manual.",
+      "options": {
+        "A": "they",
+        "B": "them",
+        "C": "their",
+        "D": "theirs"
+      },
+      "answer": "B",
+      "explanation": "Sau động từ 'gave' làm tân ngữ gián tiếp -> 'them'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-11",
+      "question": "If the software updates _______ automatically, you do not need to restart the computer.",
+      "options": {
+        "A": "it",
+        "B": "its",
+        "C": "itself",
+        "D": "they"
+      },
+      "answer": "C",
+      "explanation": "Chủ ngữ 'the software' tự tác động lên chính nó -> đại từ phản thân 'itself'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-12",
+      "question": "Could you please forward _______ the revised schedule once the manager approves it?",
+      "options": {
+        "A": "I",
+        "B": "me",
+        "C": "my",
+        "D": "mine"
+      },
+      "answer": "B",
+      "explanation": "Sau động từ 'forward' làm tân ngữ -> 'me'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-13",
+      "question": "Ms. Sato always checks _______ work twice before submitting any financial report.",
+      "options": {
+        "A": "she",
+        "B": "her",
+        "C": "hers",
+        "D": "herself"
+      },
+      "answer": "B",
+      "explanation": "Trước danh từ 'work' cần tính từ sở hữu -> 'her'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-14",
+      "question": "The new interns introduced _______ to the team during the Monday morning meeting.",
+      "options": {
+        "A": "they",
+        "B": "them",
+        "C": "their",
+        "D": "themselves"
+      },
+      "answer": "D",
+      "explanation": "'The new interns' tự giới thiệu bản thân họ -> đại từ phản thân 'themselves'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-15",
+      "question": "Between you and _______, I think the new office layout is much quieter.",
+      "options": {
+        "A": "I",
+        "B": "me",
+        "C": "my",
+        "D": "mine"
+      },
+      "answer": "B",
+      "explanation": "Sau giới từ 'Between' luôn dùng đại từ tân ngữ -> 'me'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-16",
+      "question": "Our team finished the presentation ahead of schedule, so the afternoon is _______ to enjoy.",
+      "options": {
+        "A": "we",
+        "B": "us",
+        "C": "our",
+        "D": "ours"
+      },
+      "answer": "D",
+      "explanation": "Sau động từ 'is' đứng một mình chỉ sự sở hữu ('thuộc về chúng ta') -> đại từ sở hữu 'ours'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-17",
+      "question": "_______ is important for every department to back up its files daily.",
+      "options": {
+        "A": "It",
+        "B": "Its",
+        "C": "This",
+        "D": "They"
+      },
+      "answer": "A",
+      "explanation": "Chủ ngữ giả trong cấu trúc 'It is + adj + for someone + to V' -> 'It'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-18",
+      "question": "The client called earlier, but _______ did not leave a message at the front desk.",
+      "options": {
+        "A": "he",
+        "B": "him",
+        "C": "his",
+        "D": "himself"
+      },
+      "answer": "A",
+      "explanation": "Làm chủ ngữ cho động từ 'did not leave' -> đại từ nhân xưng 'he'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-19",
+      "question": "We should congratulate _______ on achieving record customer satisfaction scores.",
+      "options": {
+        "A": "we",
+        "B": "us",
+        "C": "our",
+        "D": "ourselves"
+      },
+      "answer": "D",
+      "explanation": "Chủ ngữ 'We' tự chúc mừng chính mình -> 'ourselves'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-20",
+      "question": "The supervisor asked _______ to double-check all shipping labels before 4:00 P.M.",
+      "options": {
+        "A": "he",
+        "B": "him",
+        "C": "his",
+        "D": "himself"
+      },
+      "answer": "B",
+      "explanation": "Cấu trúc 'ask + tân ngữ + to V' -> dùng đại từ tân ngữ 'him'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-21",
+      "question": "Those boxes in the hallway belong to the IT department, not _______.",
+      "options": {
+        "A": "our",
+        "B": "ours",
+        "C": "we",
+        "D": "us"
+      },
+      "answer": "B",
+      "explanation": "Đối chiếu sở hữu với 'the IT department('s)': không phải của chúng tôi -> đại từ sở hữu 'ours'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-22",
+      "question": "Please make _______ comfortable in the lounge while the HR manager finishes her call.",
+      "options": {
+        "A": "you",
+        "B": "your",
+        "C": "yours",
+        "D": "yourself"
+      },
+      "answer": "D",
+      "explanation": "Cụm cố định 'make yourself comfortable' (cứ tự nhiên thoải mái) -> 'yourself'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-23",
+      "question": "_______ new branch in Danang will begin serving corporate clients next month.",
+      "options": {
+        "A": "We",
+        "B": "Us",
+        "C": "Our",
+        "D": "Ours"
+      },
+      "answer": "C",
+      "explanation": "Trước cụm danh từ 'new branch' cần tính từ sở hữu -> 'Our'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-24",
+      "question": "The warranty covers the printer _______, but not replaceable ink cartridges.",
+      "options": {
+        "A": "it",
+        "B": "its",
+        "C": "itself",
+        "D": "them"
+      },
+      "answer": "C",
+      "explanation": "Nhấn mạnh cho danh từ 'the printer' (bản thân chiếc máy in) -> 'itself'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-25",
+      "question": "If anyone calls for Mr. Gomez, please tell _______ that he is in a meeting.",
+      "options": {
+        "A": "they",
+        "B": "them",
+        "C": "their",
+        "D": "themselves"
+      },
+      "answer": "B",
+      "explanation": "Sau động từ 'tell' cần đại từ tân ngữ -> 'them' (thay cho 'anyone').",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-26",
+      "question": "Her presentation slides were clear, and _______ were equally well organized.",
+      "options": {
+        "A": "he",
+        "B": "him",
+        "C": "his",
+        "D": "himself"
+      },
+      "answer": "C",
+      "explanation": "Thay cho 'his presentation slides' (đại từ sở hữu của 'he' cũng là 'his') -> 'his'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-27",
+      "question": "The accounting software allows _______ to export monthly invoices in seconds.",
+      "options": {
+        "A": "we",
+        "B": "us",
+        "C": "our",
+        "D": "ours"
+      },
+      "answer": "B",
+      "explanation": "Cấu trúc 'allow + tân ngữ + to V' -> 'us'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-28",
+      "question": "Every member of the design team contributed _______ best ideas to the campaign.",
+      "options": {
+        "A": "they",
+        "B": "them",
+        "C": "their",
+        "D": "theirs"
+      },
+      "answer": "C",
+      "explanation": "Trước cụm danh từ 'best ideas' cần tính từ sở hữu -> 'their'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-29",
+      "question": "I spoke with the vendor yesterday, and _______ promised to ship the parts today.",
+      "options": {
+        "A": "he",
+        "B": "him",
+        "C": "his",
+        "D": "himself"
+      },
+      "answer": "A",
+      "explanation": "Làm chủ ngữ cho động từ 'promised' -> 'he'.",
+      "source": "ai_generated"
+    },
+    {
+      "id": "g10-30",
+      "question": "No one else signed up for the weekend shift, so we will handle it _______.",
+      "options": {
+        "A": "we",
+        "B": "us",
+        "C": "our",
+        "D": "ourselves"
+      },
+      "answer": "D",
+      "explanation": "Nhấn mạnh 'chúng tôi tự xử lý lấy' -> đại từ phản thân 'ourselves'.",
+      "source": "ai_generated"
+    }
+  ]
+}

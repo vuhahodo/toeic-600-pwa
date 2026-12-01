@@ -1,0 +1,921 @@
+{
+  "id": "topic-01",
+  "number": 1,
+  "title": "Từ loại và dạng từ (Word Forms)",
+  "source": "ai_generated",
+  "theory": [
+    "Danh từ (N): đứng sau mạo từ (a/an/the), tính từ sở hữu (my/our/their...), tính từ, hoặc giới từ; làm chủ ngữ hoặc tân ngữ.",
+    "Động từ (V): đứng sau chủ ngữ hoặc trợ động từ (will, can, must, has/have, be) để diễn tả hành động/trạng thái.",
+    "Tính từ (Adj): đứng trước danh từ để bổ nghĩa cho danh từ, hoặc đứng sau động từ nối (be, become, seem, remain, look).",
+    "Trạng từ (Adv): thường có đuôi -ly; bổ nghĩa cho động từ, tính từ, trạng từ khác hoặc cả câu."
+  ],
+  "tips": [
+    "Bước 1: Nhìn ngay trước và ngay sau chỗ trống (_______) để xác định vị trí ngữ pháp.",
+    "Công thức nhanh: a/an/the + [Adj] + N; be/become + [Adv] + Adj; Trạng từ không làm thay đổi cấu trúc chính của câu (bỏ Adv đi câu vẫn đúng ngữ pháp).",
+    "Cẩn thận bẫy danh từ ghép (N + N): nếu sau chỗ trống là danh từ nhưng phía trước đã có mạo từ và cần chỉ loại/chức năng, có thể là Adj hoặc N."
+  ],
+  "questions": [
+    {
+      "id": "g01-01",
+      "question": "All employees must submit their expense reports for _______ by Friday afternoon.",
+      "options": {
+        "A": "approve",
+        "B": "approval",
+        "C": "approved",
+        "D": "approvingly"
+      },
+      "answer": "B",
+      "explanation": "Sau giới từ 'for' cần một danh từ làm tân ngữ -> 'approval' (sự phê duyệt).",
+      "source": "ai_generated",
+      "skillTag": "noun_after_prep",
+      "feedback": {
+        "fastRule": "Sau giới từ / mạo từ / sở hữu cách / đầu câu làm chủ ngữ → cần Danh từ (NOUN).",
+        "anchors": [
+          {
+            "text": "for",
+            "role": "từ khóa trước chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'approval'.",
+          "C": "Dạng phân từ / V-ed / V-ing; không đúng dạng từ yêu cầu.",
+          "D": "Trạng từ (Adv); không phù hợp vị trí cần điền."
+        }
+      }
+    },
+    {
+      "id": "g01-02",
+      "question": "Ms. Sato explained the new accounting software _______ during the morning workshop.",
+      "options": {
+        "A": "clear",
+        "B": "clarity",
+        "C": "clearly",
+        "D": "clearness"
+      },
+      "answer": "C",
+      "explanation": "Cần trạng từ bổ nghĩa cho động từ 'explained' -> 'clearly' (một cách rõ ràng).",
+      "source": "ai_generated",
+      "skillTag": "adv_modifies_verb",
+      "feedback": {
+        "fastRule": "Bổ nghĩa cho Động từ / Tính từ / cả cụm → thử Trạng từ (ADV -ly) trước.",
+        "anchors": [
+          {
+            "text": "software",
+            "role": "động từ"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'clearly'.",
+          "B": "Danh từ (Noun); sai vị trí ngữ pháp.",
+          "D": "Danh từ (Noun); sai vị trí ngữ pháp."
+        }
+      }
+    },
+    {
+      "id": "g01-03",
+      "question": "The marketing team proposed a _______ strategy to attract younger customers.",
+      "options": {
+        "A": "create",
+        "B": "creation",
+        "C": "creative",
+        "D": "creatively"
+      },
+      "answer": "C",
+      "explanation": "Giữa mạo từ 'a' và danh từ 'strategy' cần một tính từ -> 'creative' (sáng tạo).",
+      "source": "ai_generated",
+      "skillTag": "adj_before_noun",
+      "feedback": {
+        "fastRule": "Trước Danh từ → ưu tiên thử Tính từ (ADJ + N).",
+        "anchors": [
+          {
+            "text": "strategy",
+            "role": "danh từ phía sau"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'creative'.",
+          "B": "Danh từ (Noun); sai vị trí ngữ pháp.",
+          "D": "Trạng từ (Adv); không phù hợp vị trí cần điền."
+        }
+      }
+    },
+    {
+      "id": "g01-04",
+      "question": "Our logistics partner guarantees _______ delivery of all urgent medical supplies.",
+      "options": {
+        "A": "prompt",
+        "B": "promptly",
+        "C": "promptness",
+        "D": "prompted"
+      },
+      "answer": "A",
+      "explanation": "Trước danh từ 'delivery' cần một tính từ bổ nghĩa -> 'prompt' (nhanh chóng, kịp thời).",
+      "source": "ai_generated",
+      "skillTag": "adj_before_noun",
+      "feedback": {
+        "fastRule": "Trước Danh từ → ưu tiên thử Tính từ (ADJ + N).",
+        "anchors": [
+          {
+            "text": "delivery",
+            "role": "danh từ phía sau"
+          }
+        ],
+        "distractors": {
+          "B": "Trạng từ (Adv); không phù hợp vị trí cần điền.",
+          "C": "Danh từ (Noun); sai vị trí ngữ pháp.",
+          "D": "Dạng phân từ / V-ed / V-ing; không đúng dạng từ yêu cầu."
+        }
+      }
+    },
+    {
+      "id": "g01-05",
+      "question": "The board of directors will _______ the final budget proposal next Monday.",
+      "options": {
+        "A": "review",
+        "B": "reviewing",
+        "C": "reviewable",
+        "D": "reviewer"
+      },
+      "answer": "A",
+      "explanation": "Sau động từ khuyết thiếu 'will' cần một động từ nguyên mẫu -> 'review' (xem xét).",
+      "source": "ai_generated",
+      "skillTag": "verb_after_modal",
+      "feedback": {
+        "fastRule": "Sau modal (will/can/must) hoặc 'to' → dùng Động từ nguyên mẫu (V-inf).",
+        "anchors": [
+          {
+            "text": "will",
+            "role": "từ khóa trước chỗ trống"
+          }
+        ],
+        "distractors": {
+          "B": "Dạng phân từ / V-ed / V-ing; không đúng dạng từ yêu cầu.",
+          "C": "Tính từ (Adj); không khớp slot cần điền.",
+          "D": "Sai từ loại so với vị trí của 'review'."
+        }
+      }
+    },
+    {
+      "id": "g01-06",
+      "question": "Customer _______ has risen steadily since we launched the 24-hour support line.",
+      "options": {
+        "A": "satisfy",
+        "B": "satisfied",
+        "C": "satisfactory",
+        "D": "satisfaction"
+      },
+      "answer": "D",
+      "explanation": "Vị trí chủ ngữ đứng trước động từ 'has risen' cần một danh từ -> 'satisfaction' (sự hài lòng).",
+      "source": "ai_generated",
+      "skillTag": "noun_subject",
+      "feedback": {
+        "fastRule": "Sau giới từ / mạo từ / sở hữu cách / đầu câu làm chủ ngữ → cần Danh từ (NOUN).",
+        "anchors": [
+          {
+            "text": "has",
+            "role": "vị ngữ / động từ"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'satisfaction'.",
+          "B": "Dạng phân từ / V-ed / V-ing; không đúng dạng từ yêu cầu.",
+          "C": "Sai từ loại so với vị trí của 'satisfaction'."
+        }
+      }
+    },
+    {
+      "id": "g01-07",
+      "question": "The new security badges are _______ different from the ones issued last year.",
+      "options": {
+        "A": "notice",
+        "B": "noticeable",
+        "C": "noticeably",
+        "D": "noticed"
+      },
+      "answer": "C",
+      "explanation": "Trước tính từ 'different' cần một trạng từ bổ nghĩa -> 'noticeably' (khác biệt đáng kể).",
+      "source": "ai_generated",
+      "skillTag": "adv_modifies_adj",
+      "feedback": {
+        "fastRule": "Bổ nghĩa cho Động từ / Tính từ / cả cụm → thử Trạng từ (ADV -ly) trước.",
+        "anchors": [
+          {
+            "text": "different",
+            "role": "tính từ phía sau"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'noticeably'.",
+          "B": "Tính từ (Adj); không khớp slot cần điền.",
+          "D": "Dạng phân từ / V-ed / V-ing; không đúng dạng từ yêu cầu."
+        }
+      }
+    },
+    {
+      "id": "g01-08",
+      "question": "Please handle all confidential client files with extreme _______.",
+      "options": {
+        "A": "careful",
+        "B": "carefully",
+        "C": "care",
+        "D": "caring"
+      },
+      "answer": "C",
+      "explanation": "Sau giới từ 'with' và tính từ 'extreme' cần một danh từ -> 'care' (sự cẩn trọng).",
+      "source": "ai_generated",
+      "skillTag": "noun_after_adj",
+      "feedback": {
+        "fastRule": "Sau giới từ / mạo từ / sở hữu cách / đầu câu làm chủ ngữ → cần Danh từ (NOUN).",
+        "anchors": [
+          {
+            "text": "extreme",
+            "role": "từ khóa trước chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Tính từ (Adj); không khớp slot cần điền.",
+          "B": "Trạng từ (Adv); không phù hợp vị trí cần điền.",
+          "D": "Dạng phân từ / V-ed / V-ing; không đúng dạng từ yêu cầu."
+        }
+      }
+    },
+    {
+      "id": "g01-09",
+      "question": "The downtown branch remained _______ throughout the holiday shopping season.",
+      "options": {
+        "A": "profit",
+        "B": "profitable",
+        "C": "profitably",
+        "D": "profitability"
+      },
+      "answer": "B",
+      "explanation": "Sau động từ nối 'remained' cần một tính từ mô tả trạng thái của chủ ngữ -> 'profitable' (có lợi nhuận).",
+      "source": "ai_generated",
+      "skillTag": "adj_after_linking_verb",
+      "feedback": {
+        "fastRule": "Sau be / linking verb (remain, seem, become) → dùng Tính từ (ADJ).",
+        "anchors": [
+          {
+            "text": "remained",
+            "role": "từ khóa trước chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'profitable'.",
+          "C": "Trạng từ (Adv); không phù hợp vị trí cần điền.",
+          "D": "Danh từ (Noun); sai vị trí ngữ pháp."
+        }
+      }
+    },
+    {
+      "id": "g01-10",
+      "question": "Mr. Kim _______ checks the inventory list before signing any shipping manifest.",
+      "options": {
+        "A": "routine",
+        "B": "routinely",
+        "C": "routines",
+        "D": "routineness"
+      },
+      "answer": "B",
+      "explanation": "Giữa chủ ngữ 'Mr. Kim' và động từ thường 'checks' cần một trạng từ -> 'routinely' (thường xuyên, theo lệ).",
+      "source": "ai_generated",
+      "skillTag": "adv_modifies_verb",
+      "feedback": {
+        "fastRule": "Bổ nghĩa cho Động từ / Tính từ / cả cụm → thử Trạng từ (ADV -ly) trước.",
+        "anchors": [
+          {
+            "text": "Kim",
+            "role": "động từ"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'routinely'.",
+          "C": "Sai từ loại so với vị trí của 'routinely'.",
+          "D": "Danh từ (Noun); sai vị trí ngữ pháp."
+        }
+      }
+    },
+    {
+      "id": "g01-11",
+      "question": "We are looking for a _______ candidate who has five years of retail management experience.",
+      "options": {
+        "A": "depend",
+        "B": "dependence",
+        "C": "dependable",
+        "D": "dependably"
+      },
+      "answer": "C",
+      "explanation": "Giữa mạo từ 'a' và danh từ 'candidate' cần một tính từ -> 'dependable' (đáng tin cậy).",
+      "source": "ai_generated",
+      "skillTag": "adj_before_noun",
+      "feedback": {
+        "fastRule": "Trước Danh từ → ưu tiên thử Tính từ (ADJ + N).",
+        "anchors": [
+          {
+            "text": "candidate",
+            "role": "danh từ phía sau"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'dependable'.",
+          "B": "Danh từ (Noun); sai vị trí ngữ pháp.",
+          "D": "Trạng từ (Adv); không phù hợp vị trí cần điền."
+        }
+      }
+    },
+    {
+      "id": "g01-12",
+      "question": "The IT department plans to _______ all outdated desktop computers next quarter.",
+      "options": {
+        "A": "replace",
+        "B": "replacement",
+        "C": "replaceable",
+        "D": "replacing"
+      },
+      "answer": "A",
+      "explanation": "Sau cấu trúc 'plans to' cần một động từ nguyên mẫu -> 'replace' (thay thế).",
+      "source": "ai_generated",
+      "skillTag": "verb_after_to",
+      "feedback": {
+        "fastRule": "Sau modal (will/can/must) hoặc 'to' → dùng Động từ nguyên mẫu (V-inf).",
+        "anchors": [
+          {
+            "text": "to",
+            "role": "từ khóa trước chỗ trống"
+          }
+        ],
+        "distractors": {
+          "B": "Danh từ (Noun); sai vị trí ngữ pháp.",
+          "C": "Tính từ (Adj); không khớp slot cần điền.",
+          "D": "Dạng phân từ / V-ed / V-ing; không đúng dạng từ yêu cầu."
+        }
+      }
+    },
+    {
+      "id": "g01-13",
+      "question": "Participation in the annual safety drill is _______ for all warehouse staff.",
+      "options": {
+        "A": "mandate",
+        "B": "mandatory",
+        "C": "mandatorily",
+        "D": "mandating"
+      },
+      "answer": "B",
+      "explanation": "Sau động từ to-be 'is' cần một tính từ -> 'mandatory' (bắt buộc).",
+      "source": "ai_generated",
+      "skillTag": "adj_after_be",
+      "feedback": {
+        "fastRule": "Sau be / linking verb (remain, seem, become) → dùng Tính từ (ADJ).",
+        "anchors": [
+          {
+            "text": "is",
+            "role": "từ khóa trước chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'mandatory'.",
+          "C": "Trạng từ (Adv); không phù hợp vị trí cần điền.",
+          "D": "Dạng phân từ / V-ed / V-ing; không đúng dạng từ yêu cầu."
+        }
+      }
+    },
+    {
+      "id": "g01-14",
+      "question": "Our sales _______ met with three potential distributors in Osaka last week.",
+      "options": {
+        "A": "represent",
+        "B": "representative",
+        "C": "representation",
+        "D": "representatively"
+      },
+      "answer": "B",
+      "explanation": "Chủ ngữ đứng trước động từ 'met' cần danh từ chỉ người -> 'representative' (đại diện bán hàng).",
+      "source": "ai_generated",
+      "skillTag": "noun_person_subject",
+      "feedback": {
+        "fastRule": "Sau giới từ / mạo từ / sở hữu cách / đầu câu làm chủ ngữ → cần Danh từ (NOUN).",
+        "anchors": [
+          {
+            "text": "met",
+            "role": "vị ngữ / động từ"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'representative'.",
+          "C": "Danh từ (Noun); sai vị trí ngữ pháp.",
+          "D": "Trạng từ (Adv); không phù hợp vị trí cần điền."
+        }
+      }
+    },
+    {
+      "id": "g01-15",
+      "question": "The renovation project was completed _______ ahead of the original deadline.",
+      "options": {
+        "A": "significant",
+        "B": "significance",
+        "C": "significantly",
+        "D": "signify"
+      },
+      "answer": "C",
+      "explanation": "Bổ nghĩa cho cụm giới từ chỉ thời gian 'ahead of...' cần một trạng từ -> 'significantly' (đáng kể).",
+      "source": "ai_generated",
+      "skillTag": "adv_modifies_prep_phrase",
+      "feedback": {
+        "fastRule": "Bổ nghĩa cho Động từ / Tính từ / cả cụm → thử Trạng từ (ADV -ly) trước.",
+        "anchors": [
+          {
+            "text": "completed",
+            "role": "từ trước chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'significantly'.",
+          "B": "Danh từ (Noun); sai vị trí ngữ pháp.",
+          "D": "Sai từ loại so với vị trí của 'significantly'."
+        }
+      }
+    },
+    {
+      "id": "g01-16",
+      "question": "_______ of the new conference center will begin early next spring.",
+      "options": {
+        "A": "Construct",
+        "B": "Constructive",
+        "C": "Construction",
+        "D": "Constructively"
+      },
+      "answer": "C",
+      "explanation": "Đứng đầu câu làm chủ ngữ trước 'of the new conference center' cần một danh từ -> 'Construction' (việc xây dựng).",
+      "source": "ai_generated",
+      "skillTag": "noun_subject",
+      "feedback": {
+        "fastRule": "Sau giới từ / mạo từ / sở hữu cách / đầu câu làm chủ ngữ → cần Danh từ (NOUN).",
+        "anchors": [
+          {
+            "text": "of",
+            "role": "vị ngữ / động từ"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'Construction'.",
+          "B": "Tính từ (Adj); không khớp slot cần điền.",
+          "D": "Trạng từ (Adv); không phù hợp vị trí cần điền."
+        }
+      }
+    },
+    {
+      "id": "g01-17",
+      "question": "The hotel offers _______ shuttle service to and from the international airport.",
+      "options": {
+        "A": "compliment",
+        "B": "complimentary",
+        "C": "complimentarily",
+        "D": "complimented"
+      },
+      "answer": "B",
+      "explanation": "Trước cụm danh từ 'shuttle service' cần một tính từ -> 'complimentary' (miễn phí).",
+      "source": "ai_generated",
+      "skillTag": "adj_before_noun",
+      "feedback": {
+        "fastRule": "Trước Danh từ → ưu tiên thử Tính từ (ADJ + N).",
+        "anchors": [
+          {
+            "text": "shuttle",
+            "role": "danh từ phía sau"
+          }
+        ],
+        "distractors": {
+          "A": "Danh từ (Noun); sai vị trí ngữ pháp.",
+          "C": "Trạng từ (Adv); không phù hợp vị trí cần điền.",
+          "D": "Dạng phân từ / V-ed / V-ing; không đúng dạng từ yêu cầu."
+        }
+      }
+    },
+    {
+      "id": "g01-18",
+      "question": "Employees should _______ review the updated travel policy before booking flights.",
+      "options": {
+        "A": "thorough",
+        "B": "thoroughness",
+        "C": "thoroughly",
+        "D": "most thorough"
+      },
+      "answer": "C",
+      "explanation": "Giữa trợ động từ 'should' và động từ chính 'review' cần một trạng từ -> 'thoroughly' (kỹ lưỡng).",
+      "source": "ai_generated",
+      "skillTag": "adv_modifies_verb",
+      "feedback": {
+        "fastRule": "Bổ nghĩa cho Động từ / Tính từ / cả cụm → thử Trạng từ (ADV -ly) trước.",
+        "anchors": [
+          {
+            "text": "should",
+            "role": "động từ"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'thoroughly'.",
+          "B": "Danh từ (Noun); sai vị trí ngữ pháp.",
+          "D": "Sai từ loại so với vị trí của 'thoroughly'."
+        }
+      }
+    },
+    {
+      "id": "g01-19",
+      "question": "Strong _______ between departments is essential for meeting tight project schedules.",
+      "options": {
+        "A": "cooperate",
+        "B": "cooperative",
+        "C": "cooperatively",
+        "D": "cooperation"
+      },
+      "answer": "D",
+      "explanation": "Sau tính từ 'Strong' và làm chủ ngữ cho câu cần một danh từ -> 'cooperation' (sự hợp tác).",
+      "source": "ai_generated",
+      "skillTag": "noun_subject",
+      "feedback": {
+        "fastRule": "Sau giới từ / mạo từ / sở hữu cách / đầu câu làm chủ ngữ → cần Danh từ (NOUN).",
+        "anchors": [
+          {
+            "text": "between",
+            "role": "vị ngữ / động từ"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'cooperation'.",
+          "B": "Tính từ (Adj); không khớp slot cần điền.",
+          "C": "Trạng từ (Adv); không phù hợp vị trí cần điền."
+        }
+      }
+    },
+    {
+      "id": "g01-20",
+      "question": "The CEO expressed her _______ for the team's hard work during the product launch.",
+      "options": {
+        "A": "appreciate",
+        "B": "appreciation",
+        "C": "appreciative",
+        "D": "appreciatively"
+      },
+      "answer": "B",
+      "explanation": "Sau tính từ sở hữu 'her' cần một danh từ -> 'appreciation' (sự trân trọng, cảm kích).",
+      "source": "ai_generated",
+      "skillTag": "noun_after_possessive",
+      "feedback": {
+        "fastRule": "Sau giới từ / mạo từ / sở hữu cách / đầu câu làm chủ ngữ → cần Danh từ (NOUN).",
+        "anchors": [
+          {
+            "text": "her",
+            "role": "từ khóa trước chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'appreciation'.",
+          "C": "Tính từ (Adj); không khớp slot cần điền.",
+          "D": "Trạng từ (Adv); không phù hợp vị trí cần điền."
+        }
+      }
+    },
+    {
+      "id": "g01-21",
+      "question": "Any changes to the delivery schedule must be _______ in writing by the client.",
+      "options": {
+        "A": "confirm",
+        "B": "confirmation",
+        "C": "confirmed",
+        "D": "confirming"
+      },
+      "answer": "C",
+      "explanation": "Sau 'must be' mang nghĩa bị động (phải được xác nhận) cần phân từ hai -> 'confirmed'.",
+      "source": "ai_generated",
+      "skillTag": "passive_past_participle",
+      "feedback": {
+        "fastRule": "Nhìn ngay trước và sau chỗ trống để chốt đúng từ loại N / V / Adj / Adv.",
+        "anchors": [
+          {
+            "text": "be",
+            "role": "từ trước chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'confirmed'.",
+          "B": "Danh từ (Noun); sai vị trí ngữ pháp.",
+          "D": "Dạng phân từ / V-ed / V-ing; không đúng dạng từ yêu cầu."
+        }
+      }
+    },
+    {
+      "id": "g01-22",
+      "question": "The new accounting intern proved to be _______ and quick to learn.",
+      "options": {
+        "A": "resource",
+        "B": "resourceful",
+        "C": "resourcefully",
+        "D": "resourcefulness"
+      },
+      "answer": "B",
+      "explanation": "Sau 'to be' và song song với tính từ 'quick' (nối bởi 'and') cần một tính từ -> 'resourceful' (tháo vát).",
+      "source": "ai_generated",
+      "skillTag": "adj_parallel",
+      "feedback": {
+        "fastRule": "Sau be / linking verb (remain, seem, become) → dùng Tính từ (ADJ).",
+        "anchors": [
+          {
+            "text": "be",
+            "role": "từ trước chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'resourceful'.",
+          "C": "Trạng từ (Adv); không phù hợp vị trí cần điền.",
+          "D": "Danh từ (Noun); sai vị trí ngữ pháp."
+        }
+      }
+    },
+    {
+      "id": "g01-23",
+      "question": "Due to _______ weather conditions, the outdoor company picnic has been moved indoors.",
+      "options": {
+        "A": "favor",
+        "B": "favorable",
+        "C": "unfavorable",
+        "D": "unfavorably"
+      },
+      "answer": "C",
+      "explanation": "Trước cụm danh từ 'weather conditions' cần tính từ; dựa vào ngữ cảnh phải chuyển vào trong nhà -> 'unfavorable' (bất lợi, xấu).",
+      "source": "ai_generated",
+      "skillTag": "adj_meaning_in_context",
+      "feedback": {
+        "fastRule": "Nhìn ngay trước và sau chỗ trống để chốt đúng từ loại N / V / Adj / Adv.",
+        "anchors": [
+          {
+            "text": "to",
+            "role": "từ trước chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'unfavorable'.",
+          "B": "Tính từ (Adj); không khớp slot cần điền.",
+          "D": "Trạng từ (Adv); không phù hợp vị trí cần điền."
+        }
+      }
+    },
+    {
+      "id": "g01-24",
+      "question": "This training manual provides _______ instructions on operating the packaging machine.",
+      "options": {
+        "A": "detail",
+        "B": "detailed",
+        "C": "detailing",
+        "D": "details"
+      },
+      "answer": "B",
+      "explanation": "Trước danh từ 'instructions' cần tính từ -> 'detailed' (chi tiết).",
+      "source": "ai_generated",
+      "skillTag": "adj_before_noun",
+      "feedback": {
+        "fastRule": "Trước Danh từ → ưu tiên thử Tính từ (ADJ + N).",
+        "anchors": [
+          {
+            "text": "instructions",
+            "role": "danh từ phía sau"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'detailed'.",
+          "C": "Dạng phân từ / V-ed / V-ing; không đúng dạng từ yêu cầu.",
+          "D": "Sai từ loại so với vị trí của 'detailed'."
+        }
+      }
+    },
+    {
+      "id": "g01-25",
+      "question": "Our customer service desk responds to online inquiries _______ within two hours.",
+      "options": {
+        "A": "typical",
+        "B": "typically",
+        "C": "typicality",
+        "D": "typify"
+      },
+      "answer": "B",
+      "explanation": "Bổ nghĩa cho cụm 'within two hours' và động từ 'responds' cần một trạng từ -> 'typically' (thông thường).",
+      "source": "ai_generated",
+      "skillTag": "adv_modifies_verb",
+      "feedback": {
+        "fastRule": "Bổ nghĩa cho Động từ / Tính từ / cả cụm → thử Trạng từ (ADV -ly) trước.",
+        "anchors": [
+          {
+            "text": "inquiries",
+            "role": "động từ"
+          }
+        ],
+        "distractors": {
+          "A": "Tính từ (Adj); không khớp slot cần điền.",
+          "C": "Danh từ (Noun); sai vị trí ngữ pháp.",
+          "D": "Sai từ loại so với vị trí của 'typically'."
+        }
+      }
+    },
+    {
+      "id": "g01-26",
+      "question": "The consultant offered several _______ recommendations to reduce energy costs.",
+      "options": {
+        "A": "practice",
+        "B": "practical",
+        "C": "practically",
+        "D": "practitioner"
+      },
+      "answer": "B",
+      "explanation": "Giữa lượng từ 'several' và danh từ 'recommendations' cần một tính từ -> 'practical' (thực tế, thiết thực).",
+      "source": "ai_generated",
+      "skillTag": "adj_before_noun",
+      "feedback": {
+        "fastRule": "Trước Danh từ → ưu tiên thử Tính từ (ADJ + N).",
+        "anchors": [
+          {
+            "text": "recommendations",
+            "role": "danh từ phía sau"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'practical'.",
+          "C": "Trạng từ (Adv); không phù hợp vị trí cần điền.",
+          "D": "Sai từ loại so với vị trí của 'practical'."
+        }
+      }
+    },
+    {
+      "id": "g01-27",
+      "question": "Without proper _______, delicate laboratory instruments may produce inaccurate readings.",
+      "options": {
+        "A": "maintain",
+        "B": "maintained",
+        "C": "maintenance",
+        "D": "maintainable"
+      },
+      "answer": "C",
+      "explanation": "Sau giới từ 'Without' và tính từ 'proper' cần một danh từ -> 'maintenance' (sự bảo trì).",
+      "source": "ai_generated",
+      "skillTag": "noun_after_adj",
+      "feedback": {
+        "fastRule": "Sau giới từ / mạo từ / sở hữu cách / đầu câu làm chủ ngữ → cần Danh từ (NOUN).",
+        "anchors": [
+          {
+            "text": "proper",
+            "role": "từ khóa trước chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'maintenance'.",
+          "B": "Dạng phân từ / V-ed / V-ing; không đúng dạng từ yêu cầu.",
+          "D": "Tính từ (Adj); không khớp slot cần điền."
+        }
+      }
+    },
+    {
+      "id": "g01-28",
+      "question": "The regional manager spoke _______ about the company's expansion plans.",
+      "options": {
+        "A": "enthusiasm",
+        "B": "enthusiastic",
+        "C": "enthusiastically",
+        "D": "enthusiast"
+      },
+      "answer": "C",
+      "explanation": "Bổ nghĩa cho động từ 'spoke' cần một trạng từ -> 'enthusiastically' (một cách hào hứng).",
+      "source": "ai_generated",
+      "skillTag": "adv_modifies_verb",
+      "feedback": {
+        "fastRule": "Bổ nghĩa cho Động từ / Tính từ / cả cụm → thử Trạng từ (ADV -ly) trước.",
+        "anchors": [
+          {
+            "text": "spoke",
+            "role": "động từ"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'enthusiastically'.",
+          "B": "Tính từ (Adj); không khớp slot cần điền.",
+          "D": "Sai từ loại so với vị trí của 'enthusiastically'."
+        }
+      }
+    },
+    {
+      "id": "g01-29",
+      "question": "Please verify the _______ of all figures in the quarterly financial statement.",
+      "options": {
+        "A": "accurate",
+        "B": "accurately",
+        "C": "accuracy",
+        "D": "inaccurate"
+      },
+      "answer": "C",
+      "explanation": "Sau mạo từ 'the' và trước giới từ 'of' cần một danh từ -> 'accuracy' (độ chính xác).",
+      "source": "ai_generated",
+      "skillTag": "noun_after_the",
+      "feedback": {
+        "fastRule": "Sau giới từ / mạo từ / sở hữu cách / đầu câu làm chủ ngữ → cần Danh từ (NOUN).",
+        "anchors": [
+          {
+            "text": "the",
+            "role": "từ khóa trước chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Sai từ loại so với vị trí của 'accuracy'.",
+          "B": "Trạng từ (Adv); không phù hợp vị trí cần điền.",
+          "D": "Sai từ loại so với vị trí của 'accuracy'."
+        }
+      }
+    },
+    {
+      "id": "g01-30",
+      "question": "The company's _______ expansion into Asian markets impressed industry analysts.",
+      "options": {
+        "A": "succeed",
+        "B": "success",
+        "C": "successful",
+        "D": "successfully"
+      },
+      "answer": "C",
+      "explanation": "Giữa sở hữu cách 'company's' và danh từ 'expansion' cần một tính từ -> 'successful' (thành công).",
+      "source": "ai_generated",
+      "skillTag": "adj_after_possessive",
+      "feedback": {
+        "fastRule": "Sau giới từ / mạo từ / sở hữu cách / đầu câu làm chủ ngữ → cần Danh từ (NOUN).",
+        "anchors": [
+          {
+            "text": "company's",
+            "role": "từ khóa trước chỗ trống"
+          }
+        ],
+        "distractors": {
+          "A": "Dạng phân từ / V-ed / V-ing; không đúng dạng từ yêu cầu.",
+          "B": "Sai từ loại so với vị trí của 'successful'.",
+          "D": "Trạng từ (Adv); không phù hợp vị trí cần điền."
+        }
+      }
+    }
+  ],
+  "schemaVersion": 2,
+  "contentVersion": "2026.11",
+  "learning": {
+    "level": "400-700",
+    "objectives": [
+      "Nhận diện từ loại (N/V/Adj/Adv) dựa vào từ đứng ngay trước và sau chỗ trống trong 5 giây."
+    ],
+    "visuals": [
+      {
+        "type": "formula",
+        "title": "Công thức cụm Danh từ (Noun Phrase)",
+        "blocks": [
+          {
+            "label": "a / an / the / my",
+            "sub": "Mạo từ / Sở hữu"
+          },
+          {
+            "label": "ADJ",
+            "sub": "Tính từ"
+          },
+          {
+            "label": "NOUN",
+            "sub": "Danh từ",
+            "key": true
+          }
+        ],
+        "caption": "Ví dụ: the annual report (mạo từ + tính từ + danh từ)."
+      },
+      {
+        "type": "formula",
+        "title": "Công thức Động từ + Trạng từ",
+        "blocks": [
+          {
+            "label": "VERB",
+            "sub": "Động từ thường"
+          },
+          {
+            "label": "ADV (-ly)",
+            "sub": "Trạng từ",
+            "key": true
+          }
+        ],
+        "caption": "Ví dụ: responded promptly (trạng từ bổ nghĩa cho động từ)."
+      },
+      {
+        "type": "formula",
+        "title": "Công thức Động từ nối + Tính từ",
+        "blocks": [
+          {
+            "label": "be / remain / seem",
+            "sub": "Linking verb"
+          },
+          {
+            "label": "ADJ",
+            "sub": "Tính từ",
+            "key": true
+          }
+        ],
+        "caption": "Ví dụ: remained profitable (sau linking verb dùng tính từ)."
+      }
+    ]
+  }
+}

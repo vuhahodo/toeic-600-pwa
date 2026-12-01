@@ -1,0 +1,728 @@
+// Lớp dữ liệu & đồng bộ dùng chung cho Web (Express) và Android (Capacitor Offline + Wi-Fi Sync)
+(function (global) {
+  const PROGRESS_KEY = 'toeic_progress_v2';
+  const PENDING_KEY = 'toeic_pending_attempts_v1';
+  const PENDING_BLOCKS_KEY = 'toeic_pending_timeblocks_v1';
+  const PC_URL_KEY = 'toeic_pc_url';
+  const LEITNER = { 1: 1, 2: 2, 3: 4, 4: 8, 5: 16 };
+
+  const DEFAULT_PROGRESS = {
+    schemaVersion: 2,
+    settings: { dailyNewWords: 20, darkMode: false, autoSpeak: false },
+    streak: { current: 0, lastActiveDate: null, freezeUsedDates: [], goal30Days: [] },
+    dailyStats: { date: null, newWordsLearned: 0, reviewedCount: 0, minutesToday: 0, estimatedMinutesToday: 0, realSecondsToday: 0 },
+    activeSession: null,
+    attempts: [],
+    timeBlocks: [],
+    pet: { enabled: true, current: null, collection: [] },
+    vocab: {},
+    grammar: {},
+    mistakes: [],
+    miniTests: []
+  };
+
+  function intervalToBox(days) {
+    if (days >= 14) return 5;
+    if (days >= 7) return 4;
+    if (days >= 4) return 3;
+    if (days >= 2) return 2;
+    return 1;
+  }
+
+  function previewAnkiIntervals(existing) {
+    const curState = existing?.state || (existing?.reps > 0 ? 'review' : 'learning');
+    if (curState === 'learning' || curState === 'relearning') {
+      return {
+        again: '1 phút',
+        hard: '10 phút',
+        good: '1 ngày',
+        easy: '4 ngày'
+      };
+    }
+    const prevInterval = existing?.intervalDays || LEITNER[existing?.box || 1] || 1;
+    const ef = existing?.easeFactor || 2.5;
+    const hardDays = Math.max(1, Math.round(prevInterval * 1.2));
+    const goodDays = Math.max(prevInterval + 1, Math.round(prevInterval * ef));
+    const easyDays = Math.max(prevInterval + 2, Math.round(prevInterval * ef * 1.3));
+    return {
+      again: '1 phút',
+      hard: `${hardDays} ngày`,
+      good: `${goodDays} ngày`,
+      easy: `${easyDays} ngày`
+    };
+  }
+
+  function computeAnkiNext(existing, rating, today, nowMs = Date.now()) {
+    const curState = existing?.state || (existing?.reps > 0 ? 'review' : 'learning');
+    const prevInterval = existing?.intervalDays || LEITNER[existing?.box || 1] || 1;
+    let ef = existing?.easeFactor || 2.5;
+    let reps = existing?.reps || 0;
+    let state = curState;
+    let intervalDays = 1;
+    let dueAt = null;
+
+    if (rating === 'again') {
+      if (curState === 'review') {
+        ef = Math.max(1.3, +(ef - 0.2).toFixed(2));
+        state = 'relearning';
+      } else {
+        state = 'learning';
+      }
+      reps = 0;
+      intervalDays = 1;
+      dueAt = new Date(nowMs + 60 * 1000).toISOString();
+    } else if (rating === 'hard') {
+      if (curState === 'learning' || curState === 'relearning') {
+        state = curState;
+        intervalDays = 1;
+        dueAt = new Date(nowMs + 10 * 60 * 1000).toISOString();
+      } else {
+        reps += 1;
+        intervalDays = Math.max(1, Math.round(prevInterval * 1.2));
+        ef = Math.max(1.3, +(ef - 0.15).toFixed(2));
+      }
+    } else if (rating === 'easy') {
+      state = 'review';
+      reps += 1;
+      intervalDays = reps === 1 ? 4 : Math.max(prevInterval + 2, Math.round(prevInterval * ef * 1.3));
+      ef = +(ef + 0.15).toFixed(2);
+    } else {
+      state = 'review';
+      reps += 1;
+      if (reps === 1) intervalDays = 1;
+      else if (reps === 2) intervalDays = 6;
+      else intervalDays = Math.max(prevInterval + 1, Math.round(prevInterval * ef));
+    }
+
+    return {
+      state,
+      box: intervalToBox(intervalDays),
+      intervalDays,
+      easeFactor: ef,
+      reps,
+      nextReview: addDays(today, intervalDays),
+      dueAt
+    };
+  }
+
+  function isNative() {
+    return Boolean(global.Capacitor && global.Capacitor.isNativePlatform && global.Capacitor.isNativePlatform());
+  }
+
+  function getServerUrl() {
+    const saved = (localStorage.getItem(PC_URL_KEY) || '').trim().replace(/\/+$/, '');
+    if (saved) return saved;
+    if (!isNative() && global.location && global.location.protocol.startsWith('http')) {
+      return global.location.origin;
+    }
+    return '';
+  }
+
+  function setServerUrl(url) {
+    const cleaned = (url || '').trim().replace(/\/+$/, '');
+    if (cleaned) localStorage.setItem(PC_URL_KEY, cleaned);
+    else localStorage.removeItem(PC_URL_KEY);
+    return cleaned;
+  }
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function addDays(dateStr, days) {
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    dt.setDate(dt.getDate() + days);
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
+  function normalizeProgress(p) {
+    return {
+      ...DEFAULT_PROGRESS,
+      ...(p || {}),
+      schemaVersion: 2,
+      settings: { ...DEFAULT_PROGRESS.settings, ...(p?.settings || {}) },
+      streak: { ...DEFAULT_PROGRESS.streak, ...(p?.streak || {}) },
+      dailyStats: { ...DEFAULT_PROGRESS.dailyStats, ...(p?.dailyStats || {}) },
+      attempts: Array.isArray(p?.attempts) ? p.attempts : [],
+      timeBlocks: Array.isArray(p?.timeBlocks) ? p.timeBlocks : [],
+      pet: p?.pet && typeof p.pet === 'object'
+        ? { enabled: p.pet.enabled !== false, current: p.pet.current || null, collection: Array.isArray(p.pet.collection) ? p.pet.collection : [] }
+        : { enabled: true, current: null, collection: [] },
+      vocab: p?.vocab && typeof p.vocab === 'object' ? p.vocab : {},
+      grammar: p?.grammar && typeof p.grammar === 'object' ? p.grammar : {},
+      mistakes: Array.isArray(p?.mistakes) ? p.mistakes : [],
+      miniTests: Array.isArray(p?.miniTests) ? p.miniTests : []
+    };
+  }
+
+  function readLocalProgress() {
+    try {
+      const raw = localStorage.getItem(PROGRESS_KEY);
+      if (raw) return normalizeProgress(JSON.parse(raw));
+    } catch (_) {}
+    return normalizeProgress(DEFAULT_PROGRESS);
+  }
+
+  function writeLocalProgress(p) {
+    const norm = normalizeProgress(p);
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(norm));
+    if (global.Capacitor?.Plugins?.Preferences) {
+      global.Capacitor.Plugins.Preferences.set({ key: PROGRESS_KEY, value: JSON.stringify(norm) }).catch(() => {});
+    }
+    return norm;
+  }
+
+  function readPendingQueue() {
+    try {
+      const raw = localStorage.getItem(PENDING_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return [];
+  }
+
+  function writePendingQueue(arr) {
+    localStorage.setItem(PENDING_KEY, JSON.stringify(arr));
+  }
+
+  function readPendingBlocks() {
+    try {
+      const raw = localStorage.getItem(PENDING_BLOCKS_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return [];
+  }
+
+  function writePendingBlocks(arr) {
+    localStorage.setItem(PENDING_BLOCKS_KEY, JSON.stringify(arr));
+  }
+
+  function mergeAndComputeRealSeconds(timeBlocks, targetDate) {
+    const [y, m, d] = targetDate.split('-').map(Number);
+    const dayStart = new Date(y, m - 1, d, 0, 0, 0, 0).getTime();
+    const dayEnd = new Date(y, m - 1, d + 1, 0, 0, 0, 0).getTime();
+
+    const dayBlocks = (timeBlocks || [])
+      .filter((b) => b && typeof b.startMs === 'number' && typeof b.endMs === 'number' && b.endMs > b.startMs)
+      .map((b) => ({ startMs: Math.max(b.startMs, dayStart), endMs: Math.min(b.endMs, dayEnd) }))
+      .filter((b) => b.endMs > b.startMs)
+      .sort((a, b) => a.startMs - b.startMs);
+    if (dayBlocks.length === 0) return 0;
+    const merged = [dayBlocks[0]];
+    for (let i = 1; i < dayBlocks.length; i++) {
+      const prev = merged[merged.length - 1];
+      const cur = dayBlocks[i];
+      if (cur.startMs <= prev.endMs) prev.endMs = Math.max(prev.endMs, cur.endMs);
+      else merged.push(cur);
+    }
+    return Math.round(merged.reduce((s, b) => s + (b.endMs - b.startMs), 0) / 1000);
+  }
+
+  function recordTimeBlock(block) {
+    if (!block || !block.blockId || typeof block.startMs !== 'number' || typeof block.endMs !== 'number' || block.endMs <= block.startMs) {
+      return readLocalProgress();
+    }
+    const today = block.date || todayStr();
+    const local = readLocalProgress();
+    if (!Array.isArray(local.timeBlocks)) local.timeBlocks = [];
+    const idx = local.timeBlocks.findIndex((x) => x.blockId === block.blockId);
+    if (idx >= 0) {
+      local.timeBlocks[idx] = {
+        ...local.timeBlocks[idx],
+        date: today,
+        startMs: Math.min(local.timeBlocks[idx].startMs, block.startMs),
+        endMs: Math.max(local.timeBlocks[idx].endMs, block.endMs)
+      };
+    } else {
+      local.timeBlocks.push({ blockId: block.blockId, date: today, startMs: block.startMs, endMs: block.endMs });
+    }
+    if (!local.dailyStats || local.dailyStats.date !== today) {
+      local.dailyStats = { date: today, newWordsLearned: 0, reviewedCount: 0, minutesToday: 0, estimatedMinutesToday: 0, realSecondsToday: 0 };
+    }
+    const realSec = mergeAndComputeRealSeconds(local.timeBlocks, today);
+    local.dailyStats.realSecondsToday = realSec;
+    local.dailyStats.minutesToday = Math.floor(realSec / 60);
+    if (local.dailyStats.minutesToday >= 30 && !local.streak.goal30Days.includes(today)) {
+      local.streak.goal30Days.push(today);
+    }
+    writeLocalProgress(local);
+
+    const pending = readPendingBlocks();
+    const pIdx = pending.findIndex((x) => x.blockId === block.blockId);
+    if (pIdx >= 0) pending[pIdx] = { ...pending[pIdx], ...block, date: today };
+    else pending.push({ ...block, date: today });
+    writePendingBlocks(pending);
+
+    return local;
+  }
+
+  async function fetchWithTimeout(url, options = {}, timeoutMs = 2500) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: ctrl.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // Tải nội dung học từ bundle cục bộ (hoạt động 100% offline trên APK & Web)
+  async function loadVocab() {
+    try {
+      const res = await fetch('./content/vocab.json');
+      if (res.ok) return await res.json();
+    } catch (_) {}
+    const serverUrl = getServerUrl();
+    if (serverUrl) {
+      const res = await fetchWithTimeout(`${serverUrl}/api/vocab`);
+      if (res.ok) return await res.json();
+    }
+    return [];
+  }
+
+  async function loadGrammarIndex() {
+    try {
+      const res = await fetch('./content/grammar/index.json');
+      if (res.ok) return await res.json();
+    } catch (_) {}
+    const serverUrl = getServerUrl();
+    if (serverUrl) {
+      const res = await fetchWithTimeout(`${serverUrl}/api/grammar`);
+      if (res.ok) return await res.json();
+    }
+    return [];
+  }
+
+  async function loadGrammarTopic(topicId) {
+    try {
+      const res = await fetch(`./content/grammar/${topicId}.json`);
+      if (res.ok) return await res.json();
+    } catch (_) {}
+    const serverUrl = getServerUrl();
+    if (serverUrl) {
+      const res = await fetchWithTimeout(`${serverUrl}/api/grammar/${topicId}`);
+      if (res.ok) return await res.json();
+    }
+    throw new Error('Không tìm thấy chủ điểm');
+  }
+
+  async function buildMiniTest(topicIds) {
+    const list = await loadGrammarIndex();
+    const targets = topicIds && topicIds.length > 0 ? topicIds : list.map((t) => t.id);
+    const pool = [];
+    for (const tid of targets) {
+      try {
+        const topic = await loadGrammarTopic(tid);
+        if (Array.isArray(topic.questions)) {
+          pool.push(...topic.questions.map((q) => ({ ...q, topicId: topic.id, topicTitle: topic.title })));
+        }
+      } catch (_) {}
+    }
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    return { topicIds: targets, questions: pool.slice(0, 30) };
+  }
+
+  function applyAttemptLocally(progress, payload) {
+    const { attemptId, type, itemId, correct, userAnswer, topicId, topicTitle, skillTag, guessing, selfCorrected, question, options, correctAnswer, explanation, sessionId, itemIndex, nextIndex, answeredAt } = payload;
+    if (progress.attempts.some((a) => a.attemptId === attemptId)) return progress;
+
+    const today = (answeredAt && answeredAt.slice(0, 10)) || todayStr();
+    if (!progress.dailyStats || progress.dailyStats.date !== today) {
+      progress.dailyStats = { date: today, newWordsLearned: 0, reviewedCount: 0, minutesToday: 0, estimatedMinutesToday: 0, realSecondsToday: 0 };
+    }
+    progress.dailyStats.estimatedMinutesToday = +((progress.dailyStats.estimatedMinutesToday || 0) + (type === 'vocab' ? 0.5 : 1)).toFixed(1);
+
+    const rating = payload.rating || (correct ? 'good' : 'again');
+    const isSuccess = rating !== 'again' && Boolean(correct !== false);
+
+    const isFirstTry = !progress.attempts.some((a) => a.questionId === itemId);
+    progress.attempts.push({
+      attemptId,
+      questionId: itemId,
+      itemType: type,
+      skill: skillTag || topicId || 'vocab',
+      mode: isFirstTry ? 'first_try' : 'review',
+      correct: isSuccess,
+      guessing: Boolean(guessing),
+      selfCorrected: Boolean(selfCorrected),
+      rating: type === 'vocab' ? rating : null,
+      sessionId: sessionId || null,
+      itemIndex: typeof itemIndex === 'number' ? itemIndex : null,
+      answeredAt: answeredAt || new Date().toISOString()
+    });
+
+    if (type === 'vocab') {
+      const existing = progress.vocab[itemId];
+      const anki = computeAnkiNext(existing, rating, today);
+      if (!existing) progress.dailyStats.newWordsLearned += 1;
+      else progress.dailyStats.reviewedCount += 1;
+      progress.vocab[itemId] = {
+        state: anki.state,
+        box: anki.box,
+        intervalDays: anki.intervalDays,
+        easeFactor: anki.easeFactor,
+        reps: anki.reps,
+        nextReview: anki.nextReview,
+        dueAt: anki.dueAt,
+        lastReviewed: today,
+        correctCount: (existing?.correctCount || 0) + (rating !== 'again' ? 1 : 0),
+        wrongCount: (existing?.wrongCount || 0) + (rating === 'again' ? 1 : 0)
+      };
+    } else if (type === 'grammar') {
+      if ((!correct || guessing) && question && options && correctAnswer) {
+        const idx = progress.mistakes.findIndex((m) => m.questionId === itemId && !m.resolved);
+        const rec = {
+          id: `m-${itemId}-${Date.now()}`,
+          topicId,
+          topicTitle,
+          skillTag: skillTag || topicId || 'general',
+          questionId: itemId,
+          question,
+          options,
+          userAnswer: guessing && correct ? `Đoán đúng (${userAnswer})` : (userAnswer || 'Chưa chọn'),
+          correctAnswer,
+          explanation: explanation || '',
+          reason: guessing && correct ? 'Đoán đúng' : '',
+          rule: '',
+          retryCorrectStreak: 0,
+          lastCorrectDate: null,
+          pinnedForTomorrow: false,
+          date: today,
+          resolved: false
+        };
+        if (idx >= 0) progress.mistakes[idx] = { ...progress.mistakes[idx], ...rec, id: progress.mistakes[idx].id, retryCorrectStreak: 0, lastCorrectDate: null };
+        else progress.mistakes.push(rec);
+      }
+    } else if (type === 'mistake') {
+      const m = progress.mistakes.find((x) => x.questionId === itemId && !x.resolved);
+      if (m) {
+        if (correct) {
+          if ((m.retryCorrectStreak || 0) === 0) {
+            m.retryCorrectStreak = 1;
+            m.lastCorrectDate = today;
+          } else if (m.lastCorrectDate !== today) {
+            m.retryCorrectStreak = 2;
+            m.resolved = true;
+            m.pinnedForTomorrow = false;
+          }
+        } else {
+          m.retryCorrectStreak = 0;
+          m.lastCorrectDate = null;
+        }
+      }
+    }
+
+    if (progress.activeSession && (!sessionId || progress.activeSession.id === sessionId) && typeof nextIndex === 'number') {
+      progress.activeSession.currentIndex = nextIndex;
+      if (nextIndex >= (progress.activeSession.items || []).length) {
+        progress.activeSession = null;
+      }
+    }
+
+    const yesterday = addDays(today, -1);
+    const twoDaysAgo = addDays(today, -2);
+    if (!Array.isArray(progress.streak.freezeUsedDates)) progress.streak.freezeUsedDates = [];
+    if (!Array.isArray(progress.streak.goal30Days)) progress.streak.goal30Days = [];
+    if (progress.streak.lastActiveDate !== today) {
+      if (progress.streak.lastActiveDate === yesterday) {
+        progress.streak.current += 1;
+      } else if (progress.streak.lastActiveDate === twoDaysAgo) {
+        const weekAgo = addDays(today, -7);
+        const usedThisWeek = progress.streak.freezeUsedDates.some((d) => d > weekAgo);
+        if (!usedThisWeek && progress.streak.current > 0) {
+          progress.streak.freezeUsedDates.push(yesterday);
+          progress.streak.current += 1;
+        } else {
+          progress.streak.current = 1;
+        }
+      } else {
+        progress.streak.current = 1;
+      }
+      progress.streak.lastActiveDate = today;
+    }
+    if (progress.dailyStats.minutesToday >= 30 && !progress.streak.goal30Days.includes(today)) {
+      progress.streak.goal30Days.push(today);
+    }
+
+    return writeLocalProgress(progress);
+  }
+
+  async function loadProgress() {
+    let local = readLocalProgress();
+    const serverUrl = getServerUrl();
+    if (!serverUrl) return local;
+
+    try {
+      // Nếu có lượt chờ gửi, đồng bộ trước rồi lấy tiến độ mới nhất từ PC
+      if (readPendingQueue().length > 0 || readPendingBlocks().length > 0) {
+        const synced = await syncPendingNow();
+        if (synced.ok && synced.progress) return synced.progress;
+      }
+      const res = await fetchWithTimeout(`${serverUrl}/api/progress`, {}, 2000);
+      if (res.ok) {
+        const remote = await res.json();
+        // Nếu bản local có activeSession chưa xong mà remote không có, giữ lại local activeSession
+        if (local.activeSession && !remote.activeSession) {
+          remote.activeSession = local.activeSession;
+        }
+        return writeLocalProgress(remote);
+      }
+    } catch (_) {}
+    return local;
+  }
+
+  async function saveProgress(progress) {
+    const saved = writeLocalProgress(progress);
+    const serverUrl = getServerUrl();
+    if (!serverUrl) return saved;
+    try {
+      await fetchWithTimeout(`${serverUrl}/api/progress`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(saved)
+      }, 2000);
+    } catch (_) {}
+    return saved;
+  }
+
+  async function startSession(mode = 'daily', forceNew = false, vocabList = []) {
+    const local = readLocalProgress();
+    if (!forceNew && local.activeSession && Array.isArray(local.activeSession.items) && local.activeSession.currentIndex < local.activeSession.items.length) {
+      return { activeSession: local.activeSession, resumed: true };
+    }
+
+    const serverUrl = getServerUrl();
+    if (serverUrl) {
+      try {
+        const res = await fetchWithTimeout(`${serverUrl}/api/session/start`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode, forceNew })
+        }, 2500);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.ok && data.activeSession) {
+            local.activeSession = data.activeSession;
+            writeLocalProgress(local);
+            return data;
+          }
+        }
+      } catch (_) {}
+    }
+
+    // Fallback tạo phiên hoàn toàn offline trên điện thoại (kể cả lần đầu ở chế độ máy bay)
+    const today = todayStr();
+    const dueVocab = [];
+    const newVocab = [];
+    for (const v of vocabList) {
+      const rec = local.vocab[v.id];
+      if (rec) {
+        if (rec.nextReview <= today) dueVocab.push({ ...v, box: rec.box || 1, isNew: false });
+      } else {
+        newVocab.push({ ...v, box: 0, isNew: true });
+      }
+    }
+    dueVocab.sort((a, b) => a.box - b.box);
+    if (mode === 'familiar3') {
+      const familiar = vocabList
+        .filter((v) => local.vocab[v.id] && ((local.vocab[v.id].box || 1) >= 3 || (local.vocab[v.id].correctCount || 0) > 0))
+        .slice(0, 3)
+        .map((v) => ({ ...v, box: local.vocab[v.id].box || 3, isNew: false }));
+      if (familiar.length > 0) {
+        const activeSession = {
+          id: `sess-${Date.now()}`,
+          mode,
+          date: today,
+          currentIndex: 0,
+          items: familiar.map((v) => ({ type: 'vocab', id: v.id, data: v })),
+          createdAt: new Date().toISOString()
+        };
+        local.activeSession = activeSession;
+        writeLocalProgress(local);
+        return { activeSession, resumed: false };
+      }
+    }
+
+    const vocabLimit = mode === 'one' ? 0 : (mode === 'busy' ? 3 : (mode === 'boost' ? 15 : 5));
+    const selectedVocab = vocabLimit > 0 ? (dueVocab.length > 0 ? dueVocab : newVocab).slice(0, vocabLimit) : [];
+
+    const topicsIdx = await loadGrammarIndex();
+    let chosenTopic = null;
+    for (const t of topicsIdx) {
+      const g = local.grammar[t.id];
+      if ((!g || g.attempts === 0 || g.lastAccuracy < 70) && t.questionCount > 0) {
+        chosenTopic = await loadGrammarTopic(t.id);
+        break;
+      }
+    }
+    if (!chosenTopic && topicsIdx.length > 0) {
+      chosenTopic = await loadGrammarTopic(topicsIdx[0].id);
+    }
+
+    const activeMistakes = (local.mistakes || [])
+      .filter((m) => !m.resolved)
+      .sort((a, b) => (b.pinnedForTomorrow ? 1 : 0) - (a.pinnedForTomorrow ? 1 : 0));
+    const mistakeLimit = mode === 'one' ? 0 : (mode === 'boost' ? 5 : 2);
+    const selectedMistakes = mistakeLimit > 0 ? activeMistakes.slice(0, mistakeLimit) : [];
+    const mistakeQIds = new Set(selectedMistakes.map((m) => m.questionId));
+    const grammarCount = mode === 'one' ? 1 : (mode === 'busy' ? (selectedMistakes.length === 0 ? 2 : 0) : (mode === 'boost' ? 10 : 5));
+
+    let selectedGrammar = [];
+    if (chosenTopic && Array.isArray(chosenTopic.questions) && grammarCount > 0) {
+      const recentIds = new Set((local.attempts || []).slice(-60).map((a) => a.questionId));
+      const fresh = chosenTopic.questions.filter((q) => !recentIds.has(q.id) && !mistakeQIds.has(q.id));
+      const pool = fresh.length >= grammarCount ? fresh : chosenTopic.questions.filter((q) => !mistakeQIds.has(q.id));
+      selectedGrammar = pool.slice(0, grammarCount).map((q) => ({ ...q, topicId: chosenTopic.id, topicTitle: chosenTopic.title }));
+    }
+
+    const activeSession = {
+      id: `sess-${Date.now()}`,
+      mode,
+      date: today,
+      currentIndex: 0,
+      items: [
+        ...selectedVocab.map((v) => ({ type: 'vocab', id: v.id, data: v })),
+        ...selectedGrammar.map((q) => ({ type: 'grammar', id: q.id, data: q })),
+        ...selectedMistakes.map((m) => ({ type: 'mistake', id: m.questionId, data: m }))
+      ],
+      createdAt: new Date().toISOString()
+    };
+
+    local.activeSession = activeSession;
+    writeLocalProgress(local);
+    return { activeSession, resumed: false };
+  }
+
+  async function recordAttempt(payload) {
+    const attemptPayload = {
+      ...payload,
+      attemptId: payload.attemptId || `att-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      answeredAt: payload.answeredAt || new Date().toISOString()
+    };
+
+    // 1. Lưu cục bộ & đưa vào hàng đợi chờ gửi TRƯỚC khi gọi mạng
+    let local = readLocalProgress();
+    local = applyAttemptLocally(local, attemptPayload);
+    const queue = readPendingQueue();
+    queue.push(attemptPayload);
+    writePendingQueue(queue);
+
+    // 2. Thử gửi ngay nếu có địa chỉ PC
+    const serverUrl = getServerUrl();
+    if (serverUrl) {
+      try {
+        const res = await fetchWithTimeout(`${serverUrl}/api/attempt`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(attemptPayload)
+        }, 2500);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.ok) {
+            const nextQueue = readPendingQueue().filter((x) => x.attemptId !== attemptPayload.attemptId);
+            writePendingQueue(nextQueue);
+            if (data.progress) {
+              // Giữ activeSession cục bộ nếu đang học dở phiên offline
+              if (local.activeSession && !data.progress.activeSession) {
+                data.progress.activeSession = local.activeSession;
+              }
+              local = writeLocalProgress(data.progress);
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
+    return { ok: true, progress: local, pendingCount: readPendingQueue().length };
+  }
+
+  async function checkConnection(url) {
+    const target = (url || getServerUrl() || '').trim().replace(/\/+$/, '');
+    if (!target) return { ok: false, error: 'Chưa nhập địa chỉ PC' };
+    try {
+      const res = await fetchWithTimeout(`${target}/api/ping`, {}, 2500);
+      if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
+      const data = await res.json();
+      return { ok: Boolean(data.ok), url: target };
+    } catch (err) {
+      return { ok: false, error: 'Không kết nối được tới PC (kiểm tra Wi-Fi / Firewall)' };
+    }
+  }
+
+  async function syncPendingNow() {
+    const serverUrl = getServerUrl();
+    if (!serverUrl) return { ok: false, error: 'Chưa cấu hình địa chỉ PC' };
+
+    const queue = readPendingQueue();
+    const pendingBlocks = readPendingBlocks();
+    const local = readLocalProgress();
+    const mistakeNotes = (local.mistakes || [])
+      .filter((m) => m.reason || m.rule)
+      .map((m) => ({ questionId: m.questionId, reason: m.reason, rule: m.rule }));
+
+    try {
+      const res = await fetchWithTimeout(`${serverUrl}/api/sync`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          attempts: queue,
+          timeBlocks: pendingBlocks,
+          activeSession: local.activeSession,
+          pet: local.pet,
+          grammar: local.grammar || {},
+          miniTests: local.miniTests || [],
+          mistakeNotes
+        })
+      }, 4000);
+
+      if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
+      const data = await res.json();
+      if (data.ok) {
+        const sentIds = new Set(queue.map((x) => x.attemptId));
+        const remaining = readPendingQueue().filter((x) => !sentIds.has(x.attemptId));
+        writePendingQueue(remaining);
+
+        const sentBlockIds = new Set(pendingBlocks.map((b) => b.blockId));
+        const remainingBlocks = readPendingBlocks().filter((b) => !sentBlockIds.has(b.blockId));
+        writePendingBlocks(remainingBlocks);
+
+        if (data.progress) {
+          writeLocalProgress(data.progress);
+        }
+        return {
+          ok: true,
+          appliedCount: data.appliedCount || 0,
+          skippedCount: data.skippedCount || 0,
+          pendingCount: remaining.length + remainingBlocks.length,
+          progress: data.progress
+        };
+      }
+      return { ok: false, error: 'Server từ chối đồng bộ' };
+    } catch (err) {
+      return { ok: false, error: 'Không thể kết nối tới PC để đồng bộ' };
+    }
+  }
+
+  global.ToeicStorage = {
+    isNative,
+    getServerUrl,
+    setServerUrl,
+    getPendingCount: () => readPendingQueue().length + readPendingBlocks().length,
+    previewAnkiIntervals,
+    recordTimeBlock,
+    loadVocab,
+    loadGrammarIndex,
+    loadGrammarTopic,
+    buildMiniTest,
+    loadProgress,
+    saveProgress,
+    startSession,
+    recordAttempt,
+    checkConnection,
+    syncPendingNow
+  };
+})(window);

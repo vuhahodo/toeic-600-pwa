@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>TOEIC Cá Nhân — Lộ trình 600-700</title>
+  
+  <!-- PWA & iOS Safari Standalone Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TOEIC 600+" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+  <script>
+    if (localStorage.getItem('toeic_dark_mode') === 'true') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-title">TOEIC 600+</span>
+        <span class="brand-sub">Giai đoạn 1 • Lộ trình 5 tuần</span>
+      </div>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Bật/tắt chế độ tối" title="Chế độ sáng / tối">
+        🌙
+      </button>
+    </div>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <button class="nav-tab active" data-tab="dashboard" type="button">Tổng quan</button>
+      <button class="nav-tab" data-tab="vocab" type="button">Flashcard</button>
+      <button class="nav-tab" data-tab="grammar" type="button">Part 5</button>
+      <button class="nav-tab" data-tab="mistakes" type="button">Sổ lỗi</button>
+      <button class="nav-tab" data-tab="minitest" type="button">Mini test</button>
+      <button class="nav-tab" data-tab="resources" type="button">Tài liệu</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 0: TỔNG QUAN (DASHBOARD) -->
+    <div id="tabDashboard" class="tab-panel">
+      <section class="dash-hero">
+        <div class="dash-streak-row">
+          <div>
+            <div class="label-sm">Chuỗi ngày học</div>
+            <div class="streak-value" id="dashStreak">0 ngày</div>
+            <div class="muted-text" id="dashWeeklySummary">Tuần này học 0 ngày • Đã sửa 0 lỗi cũ</div>
+            <div class="muted-text" id="dashStreakSub">Đủ 30p: 0 ngày • 🛡️ Bảo vệ chuỗi: Còn 1/tuần</div>
+          </div>
+          <div class="stage-badge" id="dashStageBadge">Đang học Giai đoạn 1</div>
+        </div>
+
+        <div class="dash-todo">
+          <h3>Mục tiêu ≥ 30 phút/ngày</h3>
+          <div class="progress-track"><div id="dashMinutesBar" class="progress-fill"></div></div>
+          <div class="muted-text" id="dashMinutesText">Hôm nay: 0 / 30 phút</div>
+          <div class="focus-bar">
+            <div>
+              <span class="label-sm">Đồng hồ tập trung:</span>
+              <span id="focusClock" class="focus-clock">30:00</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button id="focusToggleBtn" class="btn btn-secondary btn-sm" type="button">Bật 30p</button>
+              <button id="focusResetBtn" class="btn btn-secondary btn-sm" type="button">Đặt lại</button>
+            </div>
+          </div>
+          <ul id="dashTodoList" class="todo-list" style="margin-top:10px;"></ul>
+          <div class="actions-row" style="margin-top:12px;flex-wrap:wrap;">
+            <button id="goFlashcardBtn" class="btn btn-secondary btn-sm" type="button">Kho Flashcard</button>
+            <button id="goGrammarBtn" class="btn btn-secondary btn-sm" type="button">12 Chủ điểm Part 5</button>
+            <button id="goMistakesBtn" class="btn btn-secondary btn-sm" type="button">Sổ lỗi</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Study Companion: Bạn đồng hành học tập (hiển thị ngay trên màn hình đầu) -->
+      <section class="dash-card pet-card" id="petCard">
+        <div class="pet-row">
+          <div id="petEmoji" class="pet-emoji">🥚</div>
+          <div class="pet-info">
+            <div class="pet-head">
+              <strong id="petNameTitle">Trứng đồng hành</strong>
+              <span id="petXpBadge" class="topic-badge ready">0/25 XP</span>
+            </div>
+            <div class="progress-track" style="height:6px;margin:6px 0 4px;">
+              <div id="petXpBar" class="progress-fill"></div>
+            </div>
+            <div id="petSubText" class="muted-text">Còn 25 XP để nứt trứng • Hôm nay: +0/65 XP</div>
+          </div>
+          <button id="petManageBtn" class="btn btn-secondary btn-sm" type="button">Tùy chọn</button>
+        </div>
+
+        <div id="petDoneActions" class="hidden" style="margin-top:10px;">
+          <button id="petNewEggBtn" class="btn btn-primary btn-sm" type="button">🥚 Lưu vào Bộ sưu tập &amp; Nhận trứng mới</button>
+        </div>
+
+        <div id="petManagePanel" class="pet-panel hidden">
+          <div class="pet-panel-row">
+            <input id="petRenameInput" type="text" name="petName" placeholder="Đặt tên bạn đồng hành..." maxlength="20" />
+            <button id="petRenameBtn" class="btn btn-secondary btn-sm" type="button">Đổi tên</button>
+          </div>
+          <div class="pet-panel-row">
+            <select id="petSpeciesSelect" name="petSpecies"></select>
+            <button id="petSwitchSpeciesBtn" class="btn btn-secondary btn-sm" type="button">Đổi loài (giữ XP)</button>
+          </div>
+          <div id="petCollectionBox" class="muted-text"></div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button id="petToggleEnableBtn" class="btn btn-secondary btn-sm" type="button">Ẩn bạn đồng hành</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="petDisabledBar" class="hidden" style="text-align:center;">
+        <button id="petRestoreBtn" class="btn-tts" type="button">🥚 Bật lại Bạn đồng hành học tập</button>
+      </div>
+
+      <section class="dash-progress-grid">
+        <div class="dash-card">
+          <div class="label-sm">Từ vựng lõi</div>
+          <div class="dash-big" id="dashVocabLearned">0/600</div>
+          <div class="progress-track"><div id="dashVocabBar" class="progress-fill"></div></div>
+          <div class="muted-text" id="dashVocabMastered">Đã thuộc (Hộp 4-5): 0/600 (0%)</div>
+        </div>
+
+        <div class="dash-card">
+          <div class="label-sm">Ngữ pháp Part 5</div>
+          <div class="dash-big" id="dashGrammarDone">0/12</div>
+          <div class="progress-track"><div id="dashGrammarBar" class="progress-fill"></div></div>
+          <div class="muted-text" id="dashGrammarSub">Chủ điểm đã luyện tập</div>
+        </div>
+      </section>
+
+      <section class="dash-card">
+        <h3>Điều kiện qua Giai đoạn 2</h3>
+        <ul class="stage-criteria">
+          <li id="critMiniTest">⬜ Mini test đạt từ 22/30 trở lên <strong>hai lần liên tiếp</strong></li>
+          <li id="critFlashcard">⬜ Nhớ khoảng <strong>80% flashcard</strong> (từ Hộp 4–5 trở lên: <span id="critFlashPct">0%</span>)</li>
+        </ul>
+      </section>
+
+      <!-- Đồng bộ Wi-Fi với PC -->
+      <section class="dash-card" id="pcSyncCard">
+        <h3>Kết nối với PC (Đồng bộ Wi-Fi)</h3>
+        <p class="muted-text" id="syncStatusText">Còn 0 lượt học đang chờ gửi.</p>
+        <div class="sync-row">
+          <input id="pcUrlInput" type="url" placeholder="http://192.168.1.10:3000" autocomplete="off" />
+          <button id="testPcConnBtn" class="btn btn-secondary btn-sm" type="button">Kiểm tra kết nối</button>
+          <button id="syncNowBtn" class="btn btn-primary btn-sm" type="button">Đồng bộ ngay</button>
+        </div>
+      </section>
+
+      <!-- Thanh bấm 1 tay ở đáy màn hình Hôm nay -->
+      <div class="thumb-dock">
+        <div class="dock-sub-row">
+          <button id="startBusyBtn" class="btn btn-secondary btn-sm" type="button">⚡ Chỉ có 5 phút</button>
+          <button id="startBoostBtn" class="btn btn-secondary btn-sm" type="button">🔥 Tăng tốc 30 phút</button>
+        </div>
+        <button id="startDailyBtn" class="btn btn-primary btn-lg full-btn" type="button">Bắt đầu bài hôm nay</button>
+      </div>
+    </div>
+
+    <!-- TRÌNH HỌC THEO PHIÊN (1 CHẠM TỪ HÔM NAY) -->
+    <div id="sessionPlayerView" class="tab-panel hidden">
+      <div class="detail-topbar">
+        <button id="exitSessionBtn" class="btn btn-secondary btn-sm" type="button">← Hôm nay</button>
+        <span id="sessionProgressBadge" class="topic-badge ready">Mục 1/12</span>
+      </div>
+
+      <!-- Nội dung Flashcard trong phiên -->
+      <div id="sessVocabBox" class="hidden">
+        <div id="sessFlashcard" class="flashcard">
+          <div class="card-meta">
+            <span id="sessCardTopic" class="badge badge-topic">Chủ đề</span>
+            <span id="sessCardBox" class="badge badge-box">Hộp 1</span>
+          </div>
+          <div class="card-front">
+            <div class="recall-prompt">💡 Hãy tự nghĩ nghĩa / cách dùng trước khi lật</div>
+            <h1 id="sessCardWord" class="card-word">—</h1>
+            <div id="sessCardIpa" class="card-ipa hidden"></div>
+            <div id="sessCardPos" class="card-pos"></div>
+            <div class="tts-row">
+              <button id="sessSpeakWordBtn" class="btn-tts" type="button">🔊 Nghe từ</button>
+            </div>
+          </div>
+          <div id="sessVocabExtraHint" class="feedback-box hidden" style="margin-top:8px;"></div>
+          <div id="sessCardHint" class="card-hint">Chạm vào thẻ để lật (Space)</div>
+          <div id="sessCardBack" class="card-back hidden">
+            <div class="meaning-block">
+              <div class="label-sm">Nghĩa tiếng Việt</div>
+              <div id="sessCardMeaning" class="card-meaning"></div>
+            </div>
+            <div id="sessCardImageWrap" class="card-image-wrap hidden">
+              <img id="sessCardImage" class="card-image" width="480" height="320" alt="Minh họa từ vựng" />
+            </div>
+            <div class="family-block">
+              <div class="label-sm">Họ từ</div>
+              <div id="sessCardFamily" class="card-family"></div>
+            </div>
+            <div id="sessCardCollocBlock" class="collocations-block hidden">
+              <div class="label-sm">Cụm từ TOEIC (Collocations)</div>
+              <div id="sessCardCollocs" class="collocation-list"></div>
+            </div>
+            <div class="example-block">
+              <div class="label-sm">Ví dụ TOEIC <button id="sessSpeakExBtn" class="btn-tts" type="button" style="margin-left:6px;">🔊 Nghe câu</button></div>
+              <p id="sessCardExEn" class="example-en"></p>
+              <p id="sessCardExVi" class="example-vi"></p>
+            </div>
+            <div id="sessMnemonicPanel" class="mnemonic-panel hidden">
+              <button id="sessMnemonicToggleBtn" class="mnemonic-toggle" type="button" aria-expanded="false">💡 Xem mẹo nhớ</button>
+              <div id="sessMnemonicContent" class="mnemonic-content hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sessVocabRevealDock" class="thumb-dock">
+          <button id="sessRevealBtn" class="btn btn-primary btn-lg full-btn" type="button">Xem đáp án (Space)</button>
+        </div>
+        <div id="sessVocabGradeDock" class="thumb-dock hidden">
+          <div class="anki-grid">
+            <button class="btn-anki btn-anki-again" data-anki="again" type="button">Quên (1)<small id="sessAnkiAgain">1 ngày</small></button>
+            <button class="btn-anki btn-anki-hard" data-anki="hard" type="button">Khó (2)<small id="sessAnkiHard">1 ngày</small></button>
+            <button class="btn-anki btn-anki-good" data-anki="good" type="button">Nhớ (3)<small id="sessAnkiGood">1 ngày</small></button>
+            <button class="btn-anki btn-anki-easy" data-anki="easy" type="button">Dễ (4)<small id="sessAnkiEasy">4 ngày</small></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nội dung câu hỏi Part 5 / Sổ lỗi trong phiên -->
+      <div id="sessQuestionBox" class="hidden">
+        <div class="quiz-card">
+          <div class="quiz-progress-row">
+            <span id="sessQLabel">Part 5</span>
+            <span id="sessComboBadge" class="topic-badge ready hidden">✓ 5 câu tự làm đúng!</span>
+          </div>
+          <p id="sessQText" class="quiz-question"></p>
+          <div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="sessGuessBtn" class="btn-tts" type="button">🤔 Mình đang đoán</button>
+          </div>
+          <div id="sessQOptions" class="quiz-options"></div>
+          <div id="sessQFeedback" class="feedback-box hidden">
+            <div id="sessQFbTitle" class="feedback-title"></div>
+            <p id="sessQFbExplain" class="feedback-explain"></p>
+            <div id="sessQFbExtras" class="feedback-extras hidden"></div>
+            <div id="sessQFbActions" class="tts-row" style="justify-content:flex-start;margin-top:8px;">
+              <button id="sessRevealExplainBtn" class="btn-tts hidden" type="button">Xem giải thích luôn</button>
+              <button id="sessPinMistakeBtn" class="btn-tts hidden" type="button">📌 Mai hỏi lại mình câu này</button>
+            </div>
+          </div>
+        </div>
+        <div id="sessQNextDock" class="thumb-dock hidden">
+          <button id="sessQNextBtn" class="btn btn-primary btn-lg full-btn" type="button">Câu tiếp (Enter) →</button>
+        </div>
+      </div>
+
+      <!-- Mini-checkpoint gõ lại từ sau mỗi 5 từ -->
+      <div id="sessSpellBox" class="hidden">
+        <div class="quiz-card">
+          <div class="quiz-progress-row">
+            <span>🧠 Kiểm tra nhanh • Gõ lại từ</span>
+            <span id="sessSpellPos" class="badge badge-topic"></span>
+          </div>
+          <div id="sessSpellMeaning" class="card-meaning" style="margin: 8px 0;"></div>
+          <div id="sessSpellImgWrap" class="card-image-wrap hidden" style="margin: 8px 0;">
+            <img id="sessSpellImg" class="card-image" width="480" height="320" alt="Gợi ý hình ảnh" />
+          </div>
+          <div id="sessSpellHint" class="spell-hint"></div>
+          <div class="tts-row" style="justify-content:flex-start;margin:8px 0 12px;">
+            <button id="sessSpellSpeakBtn" class="btn-tts" type="button">🔊 Nghe từ</button>
+          </div>
+          <div class="spell-input-row">
+            <input id="sessSpellInput" class="spell-input" type="text" placeholder="Gõ từ tiếng Anh..." autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" />
+            <button id="sessSpellCheckBtn" class="btn btn-primary" type="button">Kiểm tra</button>
+          </div>
+          <div id="sessSpellFeedback" class="feedback-box hidden" style="margin-top:12px;">
+            <div id="sessSpellFbTitle" class="feedback-title"></div>
+            <p id="sessSpellFbDetail" class="feedback-explain"></p>
+          </div>
+        </div>
+        <div id="sessSpellNextDock" class="thumb-dock hidden">
+          <button id="sessSpellNextBtn" class="btn btn-primary btn-lg full-btn" type="button">Tiếp tục (Enter) →</button>
+        </div>
+      </div>
+
+      <!-- Hoàn thành phiên học -->
+      <div id="sessDoneBox" class="done-card hidden">
+        <div class="done-icon">🎉</div>
+        <h2>Hoàn thành lượt học!</h2>
+        <p id="sessDoneSummary">Bạn đã hoàn thành bài học và giữ vững nhịp độ.</p>
+        <div class="actions-row" style="margin-top:14px;">
+          <button id="sessFinishBtn" class="btn btn-primary btn-lg" type="button">Xong hôm nay</button>
+          <button id="sessMoreBtn" class="btn btn-secondary btn-lg" type="button">Học thêm một lượt</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1: FLASHCARD -->
+    <div id="tabVocab" class="tab-panel hidden">
+      <section class="stats-grid" aria-label="Thống kê hôm nay">
+        <div class="stat-card">
+          <div class="stat-value" id="statDue">0</div>
+          <div class="stat-label">Đến hạn ôn</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statNewLeft">0</div>
+          <div class="stat-label">Từ mới hôm nay</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statLearned">0/0</div>
+          <div class="stat-label">Đã học</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statMastered">0</div>
+          <div class="stat-label">Thuộc (Hộp 4-5)</div>
+        </div>
+      </section>
+
+      <section class="controls-card">
+        <div class="control-group">
+          <label for="topicFilter">Chủ đề:</label>
+          <select id="topicFilter">
+            <option value="all">Tất cả chủ đề (600)</option>
+            <option value="__pilot__">✨ 10 từ có tranh hoạt hình 2D (WebP)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="dailyLimitInput">Từ mới/ngày:</label>
+          <div class="limit-row">
+            <input id="dailyLimitInput" type="number" min="1" max="100" value="20" />
+            <button id="saveLimitBtn" class="btn btn-secondary btn-sm" type="button">Lưu</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="leitner-bar" aria-label="Tiến độ 5 hộp Leitner">
+        <div class="box-pill" data-box="1"><span>Hộp 1 (1d)</span><strong id="boxCount1">0</strong></div>
+        <div class="box-pill" data-box="2"><span>Hộp 2 (2d)</span><strong id="boxCount2">0</strong></div>
+        <div class="box-pill" data-box="3"><span>Hộp 3 (4d)</span><strong id="boxCount3">0</strong></div>
+        <div class="box-pill" data-box="4"><span>Hộp 4 (8d)</span><strong id="boxCount4">0</strong></div>
+        <div class="box-pill" data-box="5"><span>Hộp 5 (16d)</span><strong id="boxCount5">0</strong></div>
+      </section>
+
+      <section id="flashcardSection" class="flashcard-wrap">
+        <div id="queueInfo" class="queue-info">Đang tải dữ liệu...</div>
+
+        <div id="flashcard" class="flashcard">
+          <div class="card-meta">
+            <span id="cardTopic" class="badge badge-topic">Chủ đề</span>
+            <span id="cardStatus" class="badge badge-box">Hộp 1</span>
+          </div>
+
+          <div class="card-front">
+            <div class="recall-prompt">💡 Tự nghĩ nghĩa tiếng Việt &amp; 1 ví dụ trước khi lật</div>
+            <h1 id="cardWord" class="card-word">—</h1>
+            <div id="cardIpa" class="card-ipa hidden"></div>
+            <div id="cardPos" class="card-pos"></div>
+            <div class="tts-row">
+              <button id="speakWordBtn" class="btn-tts" type="button">🔊 Nghe từ</button>
+              <button id="autoSpeakToggle" class="btn-tts" type="button">🔇 Tự đọc: Tắt</button>
+            </div>
+          </div>
+
+          <div id="cardHint" class="card-hint">Nhấn vào thẻ hoặc nút bên dưới để xem nghĩa</div>
+
+          <div id="cardBack" class="card-back hidden">
+            <div class="meaning-block">
+              <div class="label-sm">Nghĩa tiếng Việt</div>
+              <div id="cardMeaning" class="card-meaning"></div>
+            </div>
+
+            <div id="cardImageWrap" class="card-image-wrap hidden">
+              <img id="cardImage" class="card-image" width="480" height="320" alt="Minh họa từ vựng" />
+            </div>
+
+            <div class="family-block">
+              <div class="label-sm">Họ từ (Word family)</div>
+              <div id="cardFamily" class="card-family"></div>
+            </div>
+
+            <div id="cardCollocBlock" class="collocations-block hidden">
+              <div class="label-sm">Cụm từ TOEIC (Collocations)</div>
+              <div id="cardCollocs" class="collocation-list"></div>
+            </div>
+
+            <div class="example-block">
+              <div class="label-sm">Ví dụ TOEIC <button id="speakExBtn" class="btn-tts" type="button" style="margin-left:6px;">🔊 Nghe câu</button></div>
+              <p id="cardExampleEn" class="example-en"></p>
+              <p id="cardExampleVi" class="example-vi"></p>
+            </div>
+
+            <div id="mnemonicPanel" class="mnemonic-panel hidden">
+              <button id="mnemonicToggleBtn" class="mnemonic-toggle" type="button" aria-expanded="false">💡 Xem mẹo nhớ</button>
+              <div id="mnemonicContent" class="mnemonic-content hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="revealActions" class="actions-row">
+          <button id="revealBtn" class="btn btn-primary btn-lg" type="button">Xem đáp án (Space)</button>
+        </div>
+
+        <div id="gradeActions" class="actions-row hidden">
+          <div class="anki-grid">
+            <button class="btn-anki btn-anki-again" data-vocab-anki="again" type="button">Quên (1)<small id="ankiAgainHint">1 ngày</small></button>
+            <button class="btn-anki btn-anki-hard" data-vocab-anki="hard" type="button">Khó (2)<small id="ankiHardHint">1 ngày</small></button>
+            <button class="btn-anki btn-anki-good" data-vocab-anki="good" type="button">Nhớ (3)<small id="ankiGoodHint">1 ngày</small></button>
+            <button class="btn-anki btn-anki-easy" data-vocab-anki="easy" type="button">Dễ (4)<small id="ankiEasyHint">4 ngày</small></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="doneSection" class="done-card hidden">
+        <div class="done-icon">🎉</div>
+        <h2>Bạn đã hoàn thành mục tiêu hôm nay!</h2>
+        <p id="doneSummary">Tất cả thẻ đến hạn và từ mới trong ngày đã được ôn xong.</p>
+        <div class="done-actions">
+          <button id="extraNewBtn" class="btn btn-primary" type="button">Học thêm 10 từ mới</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: NGỮ PHÁP PART 5 -->
+    <div id="tabGrammar" class="tab-panel hidden">
+      <section id="grammarListView">
+        <div class="section-head">
+          <h2>12 Chủ điểm Ngữ pháp Part 5</h2>
+          <p class="muted-text">Chọn chủ điểm để xem lý thuyết, mẹo nhận biết và làm bài trắc nghiệm.</p>
+        </div>
+        <div id="grammarTopicList" class="topic-list"></div>
+      </section>
+
+      <section id="grammarDetailView" class="hidden">
+        <div class="detail-topbar">
+          <button id="backToTopicsBtn" class="btn btn-secondary btn-sm" type="button">← 12 chủ điểm</button>
+          <div id="quizTimerBadge" class="timer-badge hidden">20:00</div>
+        </div>
+
+        <h2 id="grammarTopicTitle" class="topic-heading">Chủ điểm</h2>
+
+        <details id="theoryBox" class="theory-card" open>
+          <summary>Lý thuyết trọng tâm & Mẹo nhận biết</summary>
+          <div class="theory-body">
+            <div id="grammarVisuals" class="grammar-visuals hidden"></div>
+            <h4>Tóm tắt lý thuyết</h4>
+            <ul id="theoryList"></ul>
+            <h4>Mẹo nhận biết nhanh</h4>
+            <ul id="tipsList"></ul>
+          </div>
+        </details>
+
+        <div id="grammarModeBox" class="mode-card">
+          <p id="grammarTopicMeta" class="muted-text"></p>
+          <div class="actions-row">
+            <button id="startPracticeBtn" class="btn btn-primary btn-lg" type="button">
+              Luyện tập từng câu<br /><small>Anchor Highlight &amp; Giải thích ngay</small>
+            </button>
+            <button id="startMini15Btn" class="btn btn-secondary btn-lg" type="button">
+              Mini-test (15 câu)<br /><small>Đo tốc độ (mục tiêu ~25s/câu)</small>
+            </button>
+            <button id="startTimedBtn" class="btn btn-secondary btn-lg" type="button">
+              Thi bấm giờ (30 câu)<br /><small>20 phút • Mô phỏng Part 5</small>
+            </button>
+          </div>
+        </div>
+
+        <div id="quizArea" class="quiz-card hidden">
+          <div class="quiz-progress-row">
+            <span id="quizCounter">Câu 1/30</span>
+            <button id="quitQuizBtn" class="btn btn-secondary btn-sm" type="button">Thoát</button>
+          </div>
+
+          <p id="quizQuestionText" class="quiz-question"></p>
+          <div id="quizOptions" class="quiz-options"></div>
+
+          <div id="quizInstantFeedback" class="feedback-box hidden">
+            <div id="feedbackTitle" class="feedback-title"></div>
+            <p id="feedbackExplain" class="feedback-explain"></p>
+            <div id="quizFeedbackExtras" class="feedback-extras hidden"></div>
+          </div>
+
+          <div class="quiz-nav-row">
+            <button id="prevQuestionBtn" class="btn btn-secondary" type="button">← Trước</button>
+            <button id="nextQuestionBtn" class="btn btn-primary" type="button">Tiếp theo →</button>
+            <button id="submitQuizBtn" class="btn btn-success hidden" type="button">Nộp bài</button>
+          </div>
+        </div>
+
+        <div id="quizResultBox" class="result-card hidden">
+          <div class="result-summary">
+            <div id="resultScore" class="result-score">0/30</div>
+            <div id="resultMeta" class="muted-text"></div>
+            <div class="actions-row" style="margin-top:12px;">
+              <button id="retryTopicBtn" class="btn btn-primary" type="button">Làm lại</button>
+              <button id="resultBackBtn" class="btn btn-secondary" type="button">Về danh sách</button>
+            </div>
+          </div>
+          <div id="resultReviewList" class="review-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: SỔ LỖI -->
+    <div id="tabMistakes" class="tab-panel hidden">
+      <section class="section-head">
+        <h2>Sổ lỗi Part 5</h2>
+        <p class="muted-text">Câu làm sai tự động vào đây. Làm đúng lại <strong>2 lần liên tiếp</strong> sẽ được đánh dấu đã nắm.</p>
+      </section>
+
+      <section class="controls-card">
+        <div class="control-group">
+          <label for="mistakeFilter">Hiển thị:</label>
+          <select id="mistakeFilter">
+            <option value="active">Chưa nắm</option>
+            <option value="resolved">Đã nắm</option>
+            <option value="all">Tất cả</option>
+          </select>
+        </div>
+        <button id="retryMistakesBtn" class="btn btn-primary btn-sm" type="button">Làm lại các câu sai</button>
+      </section>
+
+      <div id="mistakeRetryArea" class="quiz-card hidden">
+        <div class="quiz-progress-row">
+          <span id="mistakeRetryCounter">Câu 1/1</span>
+          <button id="quitMistakeRetryBtn" class="btn btn-secondary btn-sm" type="button">Đóng</button>
+        </div>
+        <p id="mistakeRetryQuestion" class="quiz-question"></p>
+        <div id="mistakeRetryOptions" class="quiz-options"></div>
+        <div id="mistakeRetryFeedback" class="feedback-box hidden">
+          <div id="mistakeRetryFbTitle" class="feedback-title"></div>
+          <p id="mistakeRetryFbExplain" class="feedback-explain"></p>
+        </div>
+        <div class="quiz-nav-row">
+          <span></span>
+          <button id="nextMistakeRetryBtn" class="btn btn-primary hidden" type="button">Câu tiếp theo →</button>
+        </div>
+      </div>
+
+      <div id="mistakesList" class="review-list"></div>
+    </div>
+
+    <!-- TAB 4: MINI TEST CUỐI TUẦN -->
+    <div id="tabMinitest" class="tab-panel hidden">
+      <section class="section-head">
+        <h2>Mini Test Part 5 • 30 câu • 20 phút</h2>
+        <p id="minitestHint" class="muted-text">Trộn 30 câu từ các chủ điểm đã học. Lưu ý: kết quả này chỉ phản ánh phần Ngữ pháp Part 5. Đạt từ 22/30 trở lên hai lần liên tiếp để qua Giai đoạn 2.</p>
+      </section>
+
+      <div id="minitestStartBox" class="mode-card">
+        <button id="startMinitestBtn" class="btn btn-primary btn-lg" type="button">Bắt đầu Mini Test (30 câu • 20 phút)</button>
+        <div id="minitestHistory" class="review-list"></div>
+      </div>
+
+      <div id="minitestQuizArea" class="quiz-card hidden">
+        <div class="quiz-progress-row">
+          <span id="mtCounter">Câu 1/30</span>
+          <span id="mtTimerBadge" class="timer-badge">20:00</span>
+        </div>
+        <p id="mtQuestionText" class="quiz-question"></p>
+        <div id="mtOptions" class="quiz-options"></div>
+        <div class="quiz-nav-row">
+          <button id="mtPrevBtn" class="btn btn-secondary" type="button">← Trước</button>
+          <button id="mtNextBtn" class="btn btn-primary" type="button">Tiếp theo →</button>
+          <button id="mtSubmitBtn" class="btn btn-success hidden" type="button">Nộp bài</button>
+        </div>
+      </div>
+
+      <div id="minitestResultBox" class="result-card hidden">
+        <div class="result-summary">
+          <div id="mtResultScore" class="result-score">0/30</div>
+          <div id="mtResultMeta" class="muted-text"></div>
+          <div class="actions-row" style="margin-top:12px;">
+            <button id="mtBackBtn" class="btn btn-primary" type="button">Quay lại</button>
+          </div>
+        </div>
+        <div id="mtReviewList" class="review-list"></div>
+      </div>
+    </div>
+
+    <!-- TAB 5: TÀI LIỆU -->
+    <div id="tabResources" class="tab-panel hidden">
+      <section class="section-head">
+        <h2>Tài liệu tham khảo TOEIC</h2>
+        <p class="muted-text">Các nguồn tự học ngữ pháp và từ vựng (mở trong tab mới).</p>
+      </section>
+
+      <div class="resource-list">
+        <a class="resource-link" href="https://prepedu.com/vi/blog/ngu-phap-toeic" target="_blank" rel="noopener noreferrer">
+          <div><strong>PrepEdu — Ngữ pháp TOEIC</strong><div class="muted-text">Tổng hợp các chủ điểm ngữ pháp trọng tâm</div></div>
+          <span>↗</span>
+        </a>
+        <a class="resource-link" href="https://prepedu.com/vi/blog/600-tu-vung-toeic" target="_blank" rel="noopener noreferrer">
+          <div><strong>PrepEdu — 600 từ vựng TOEIC</strong><div class="muted-text">Bộ từ vựng cốt lõi theo chủ đề</div></div>
+          <span>↗</span>
+        </a>
+        <a class="resource-link" href="https://zim.vn/tu-vung-part-5-toeic" target="_blank" rel="noopener noreferrer">
+          <div><strong>ZIM — Từ vựng Part 5 TOEIC</strong><div class="muted-text">Từ vựng và cách dùng hay gặp trong Part 5</div></div>
+          <span>↗</span>
+        </a>
+        <a class="resource-link" href="https://lumetest.com/vi/blog/toeic/bai-tap-toeic-part-5-co-dap-an" target="_blank" rel="noopener noreferrer">
+          <div><strong>LumeTest — Bài tập TOEIC Part 5 có đáp án</strong><div class="muted-text">Luyện thêm đề Part 5 có giải thích</div></div>
+          <span>↗</span>
+        </a>
+        <a class="resource-link" href="https://study4.com" target="_blank" rel="noopener noreferrer">
+          <div><strong>Study4</strong><div class="muted-text">Nền tảng luyện đề TOEIC trực tuyến</div></div>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="storage.js?v=7"></script>
+  <script src="pet.js?v=7"></script>
+  <script src="grammar-ui.js?v=7"></script>
+  <script src="app.js?v=7"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          console.log('TOEIC PWA ServiceWorker registered with scope:', reg.scope);
+        }).catch((err) => {
+          console.warn('TOEIC PWA ServiceWorker registration failed:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

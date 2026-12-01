@@ -1,0 +1,873 @@
+{
+  "id": "topic-02",
+  "number": 2,
+  "title": "Các thì trong tiếng Anh (Verb Tenses)",
+  "source": "ai_generated",
+  "theory": [
+    "Hiện tại đơn (V/Vs-es): diễn tả thói quen, lịch trình cố định, sự thật hiển nhiên (every day, usually, currently, schedule).",
+    "Quá khứ đơn (V-ed/V2): hành động đã xảy ra và kết thúc trong quá khứ (yesterday, last week, in 2023, ago).",
+    "Tương lai đơn (will + V): dự đoán hoặc kế hoạch tương lai (tomorrow, next month, soon).",
+    "Hiện tại hoàn thành (has/have + V3): hành động bắt đầu trong quá khứ kéo dài đến hiện tại hoặc vừa mới xảy ra (since, for, recently, already, yet, over the past...)."
+  ],
+  "tips": [
+    "Tìm trạng từ chỉ thời gian (time markers) ở đầu hoặc cuối câu trước khi chọn thì.",
+    "Lưu ý 'since + mốc thời gian' hoặc 'for + khoảng thời gian' thường đi với Hiện tại hoàn thành (has/have + V3).",
+    "Trong mệnh đề thời gian (when, before, after, until, as soon as) chỉ tương lai, động từ chia ở Hiện tại đơn, KHÔNG dùng 'will'."
+  ],
+  "questions": [
+    {
+      "id": "g02-01",
+      "question": "Our company _______ its annual customer appreciation dinner every December.",
+      "options": {
+        "A": "hosts",
+        "B": "hosted",
+        "C": "will host",
+        "D": "has hosted"
+      },
+      "answer": "A",
+      "explanation": "Cụm từ 'every December' diễn tả sự việc lặp lại theo định kỳ hằng năm -> Hiện tại đơn 'hosts'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Tìm từ chỉ thời gian (yesterday, since, by the time, next...) để chốt thì trong 5 giây.",
+        "anchors": [
+          {
+            "text": "every",
+            "role": "dấu hiệu thì"
+          }
+        ],
+        "distractors": {
+          "B": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "C": "Thì tương lai, không khớp dấu hiệu thời gian của câu.",
+          "D": "Hiện tại hoàn thành, không khớp mốc thời gian."
+        }
+      }
+    },
+    {
+      "id": "g02-02",
+      "question": "The accounting team _______ the audit report to the external firm yesterday afternoon.",
+      "options": {
+        "A": "submits",
+        "B": "submitted",
+        "C": "will submit",
+        "D": "has submitted"
+      },
+      "answer": "B",
+      "explanation": "Có mốc thời gian xác định trong quá khứ 'yesterday afternoon' -> Quá khứ đơn 'submitted'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Tìm từ chỉ thời gian (yesterday, since, by the time, next...) để chốt thì trong 5 giây.",
+        "anchors": [
+          {
+            "text": "yesterday",
+            "role": "dấu hiệu thì"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "C": "Thì tương lai, không khớp dấu hiệu thời gian của câu.",
+          "D": "Hiện tại hoàn thành, không khớp mốc thời gian."
+        }
+      }
+    },
+    {
+      "id": "g02-03",
+      "question": "Since joining the firm in 2021, Ms. Nguyen _______ three major software launches.",
+      "options": {
+        "A": "leads",
+        "B": "led",
+        "C": "has led",
+        "D": "will lead"
+      },
+      "answer": "C",
+      "explanation": "Cấu trúc 'Since + mốc quá khứ' diễn tả kinh nghiệm/hành động kéo dài đến hiện tại -> Hiện tại hoàn thành 'has led'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Since / for / over the past + khoảng thời gian → dùng Hiện tại hoàn thành (have/has + V3).",
+        "anchors": [
+          {
+            "text": "Since",
+            "role": "dấu hiệu thì"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "B": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "D": "Thì tương lai, không khớp dấu hiệu thời gian của câu."
+        }
+      }
+    },
+    {
+      "id": "g02-04",
+      "question": "The new metro station near our office _______ to the public next Monday.",
+      "options": {
+        "A": "opened",
+        "B": "has opened",
+        "C": "will open",
+        "D": "was opening"
+      },
+      "answer": "C",
+      "explanation": "Có mốc thời gian tương lai 'next Monday' -> Tương lai đơn 'will open'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Next / tomorrow / soon → dùng Tương lai đơn (will + V-inf).",
+        "anchors": [
+          {
+            "text": "next",
+            "role": "dấu hiệu thì"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "B": "Hiện tại hoàn thành, không khớp mốc thời gian.",
+          "D": "Dạng tiếp diễn / bị động, không khớp thì cần tìm."
+        }
+      }
+    },
+    {
+      "id": "g02-05",
+      "question": "Right now, the technicians _______ the conference room projector for the 2:00 P.M. briefing.",
+      "options": {
+        "A": "test",
+        "B": "are testing",
+        "C": "tested",
+        "D": "have tested"
+      },
+      "answer": "B",
+      "explanation": "Có dấu hiệu 'Right now' diễn tả hành động đang diễn ra tại thời điểm nói -> Hiện tại tiếp diễn 'are testing'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Tìm từ chỉ thời gian (yesterday, since, by the time, next...) để chốt thì trong 5 giây.",
+        "anchors": [
+          {
+            "text": "Right now",
+            "role": "dấu hiệu thì"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "C": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "D": "Hiện tại hoàn thành, không khớp mốc thời gian."
+        }
+      }
+    },
+    {
+      "id": "g02-06",
+      "question": "By the time the director arrived at the venue, the keynote speaker _______ her presentation.",
+      "options": {
+        "A": "starts",
+        "B": "has started",
+        "C": "had already started",
+        "D": "will start"
+      },
+      "answer": "C",
+      "explanation": "Hành động xảy ra trước một mốc quá khứ ('arrived') -> Quá khứ hoàn thành 'had already started'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "By the time / before + Quá khứ đơn → hành động xảy ra trước dùng HAD + V3.",
+        "anchors": [
+          {
+            "text": "By the time",
+            "role": "dấu hiệu thì"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "B": "Hiện tại hoàn thành, không khớp mốc thời gian.",
+          "D": "Thì tương lai, không khớp dấu hiệu thời gian của câu."
+        }
+      }
+    },
+    {
+      "id": "g02-07",
+      "question": "Sales of our electric bicycles _______ by 25 percent over the past six months.",
+      "options": {
+        "A": "grow",
+        "B": "grew",
+        "C": "have grown",
+        "D": "will grow"
+      },
+      "answer": "C",
+      "explanation": "Cụm 'over the past six months' tính từ quá khứ tới hiện tại -> Hiện tại hoàn thành 'have grown'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Since / for / over the past + khoảng thời gian → dùng Hiện tại hoàn thành (have/has + V3).",
+        "anchors": [
+          {
+            "text": "over the past",
+            "role": "dấu hiệu thì"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "B": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "D": "Thì tương lai, không khớp dấu hiệu thời gian của câu."
+        }
+      }
+    },
+    {
+      "id": "g02-08",
+      "question": "As soon as the shipment _______ at the warehouse, please notify the inventory clerk.",
+      "options": {
+        "A": "arrives",
+        "B": "will arrive",
+        "C": "arrived",
+        "D": "had arrived"
+      },
+      "answer": "A",
+      "explanation": "Trong mệnh đề thời gian bắt đầu bằng 'As soon as' chỉ tương lai, dùng Hiện tại đơn 'arrives' (không dùng will).",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Tìm từ chỉ thời gian (yesterday, since, by the time, next...) để chốt thì trong 5 giây.",
+        "anchors": [
+          {
+            "text": "shipment",
+            "role": "chủ ngữ / ngữ cảnh"
+          }
+        ],
+        "distractors": {
+          "B": "Thì tương lai, không khớp dấu hiệu thời gian của câu.",
+          "C": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "D": "Quá khứ hoàn thành, cần có mốc quá khứ làm chuẩn."
+        }
+      }
+    },
+    {
+      "id": "g02-09",
+      "question": "Last quarter, our European division _______ higher revenue than expected.",
+      "options": {
+        "A": "generates",
+        "B": "generated",
+        "C": "is generating",
+        "D": "will generate"
+      },
+      "answer": "B",
+      "explanation": "Có mốc thời gian quá khứ 'Last quarter' -> Quá khứ đơn 'generated'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Tìm từ chỉ thời gian (yesterday, since, by the time, next...) để chốt thì trong 5 giây.",
+        "anchors": [
+          {
+            "text": "Last",
+            "role": "dấu hiệu thì"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "C": "Dạng tiếp diễn / bị động, không khớp thì cần tìm.",
+          "D": "Thì tương lai, không khớp dấu hiệu thời gian của câu."
+        }
+      }
+    },
+    {
+      "id": "g02-10",
+      "question": "At 10:00 A.M. tomorrow, the hiring panel _______ candidates for the receptionist position.",
+      "options": {
+        "A": "interviews",
+        "B": "interviewed",
+        "C": "will be interviewing",
+        "D": "has interviewed"
+      },
+      "answer": "C",
+      "explanation": "Có mốc thời gian cụ thể trong tương lai ('At 10:00 A.M. tomorrow') -> Tương lai tiếp diễn 'will be interviewing'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Next / tomorrow / soon → dùng Tương lai đơn (will + V-inf).",
+        "anchors": [
+          {
+            "text": "panel",
+            "role": "chủ ngữ / ngữ cảnh"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "B": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "D": "Hiện tại hoàn thành, không khớp mốc thời gian."
+        }
+      }
+    },
+    {
+      "id": "g02-11",
+      "question": "We _______ any complaints about the updated billing portal so far.",
+      "options": {
+        "A": "do not receive",
+        "B": "did not receive",
+        "C": "have not received",
+        "D": "will not receive"
+      },
+      "answer": "C",
+      "explanation": "Dấu hiệu 'so far' (cho đến nay) đi với Hiện tại hoàn thành -> 'have not received'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Since / for / over the past + khoảng thời gian → dùng Hiện tại hoàn thành (have/has + V3).",
+        "anchors": [
+          {
+            "text": "We",
+            "role": "chủ ngữ / ngữ cảnh"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "B": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "D": "Thì tương lai, không khớp dấu hiệu thời gian của câu."
+        }
+      }
+    },
+    {
+      "id": "g02-12",
+      "question": "While Mr. Park _______ the quarterly figures, the power suddenly went out.",
+      "options": {
+        "A": "reviews",
+        "B": "was reviewing",
+        "C": "has reviewed",
+        "D": "will review"
+      },
+      "answer": "B",
+      "explanation": "Hành động đang diễn ra trong quá khứ ('While...') thì hành động khác xen vào ('went out') -> Quá khứ tiếp diễn 'was reviewing'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Tìm từ chỉ thời gian (yesterday, since, by the time, next...) để chốt thì trong 5 giây.",
+        "anchors": [
+          {
+            "text": "While",
+            "role": "dấu hiệu thì"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "C": "Hiện tại hoàn thành, không khớp mốc thời gian.",
+          "D": "Thì tương lai, không khớp dấu hiệu thời gian của câu."
+        }
+      }
+    },
+    {
+      "id": "g02-13",
+      "question": "The human resources department _______ all new interns to attend orientation on their first day.",
+      "options": {
+        "A": "requires",
+        "B": "required",
+        "C": "is requiring",
+        "D": "had required"
+      },
+      "answer": "A",
+      "explanation": "Diễn tả quy định chung, thường xuyên của công ty -> Hiện tại đơn 'requires'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Tìm từ chỉ thời gian (yesterday, since, by the time, next...) để chốt thì trong 5 giây.",
+        "anchors": [
+          {
+            "text": "department",
+            "role": "chủ ngữ / ngữ cảnh"
+          }
+        ],
+        "distractors": {
+          "B": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "C": "Dạng tiếp diễn / bị động, không khớp thì cần tìm.",
+          "D": "Quá khứ hoàn thành, cần có mốc quá khứ làm chuẩn."
+        }
+      }
+    },
+    {
+      "id": "g02-14",
+      "question": "Before the CEO _______ for Tokyo next week, she will sign the partnership agreement.",
+      "options": {
+        "A": "leaves",
+        "B": "will leave",
+        "C": "left",
+        "D": "has left"
+      },
+      "answer": "A",
+      "explanation": "Trong mệnh đề thời gian 'Before...' hướng tới tương lai, động từ chia ở Hiện tại đơn -> 'leaves'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Tìm từ chỉ thời gian (yesterday, since, by the time, next...) để chốt thì trong 5 giây.",
+        "anchors": [
+          {
+            "text": "next",
+            "role": "dấu hiệu thì"
+          }
+        ],
+        "distractors": {
+          "B": "Thì tương lai, không khớp dấu hiệu thời gian của câu.",
+          "C": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "D": "Hiện tại hoàn thành, không khớp mốc thời gian."
+        }
+      }
+    },
+    {
+      "id": "g02-15",
+      "question": "GreenLeaf Foods _______ organic snacks in local supermarkets for more than fifteen years.",
+      "options": {
+        "A": "sells",
+        "B": "sold",
+        "C": "has sold",
+        "D": "will sell"
+      },
+      "answer": "C",
+      "explanation": "Cụm 'for more than fifteen years' diễn tả hành động kéo dài từ quá khứ đến hiện tại -> Hiện tại hoàn thành 'has sold'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Since / for / over the past + khoảng thời gian → dùng Hiện tại hoàn thành (have/has + V3).",
+        "anchors": [
+          {
+            "text": "Foods",
+            "role": "chủ ngữ / ngữ cảnh"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "B": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "D": "Thì tương lai, không khớp dấu hiệu thời gian của câu."
+        }
+      }
+    },
+    {
+      "id": "g02-16",
+      "question": "Two years ago, the firm _______ its headquarters from Seattle to Austin.",
+      "options": {
+        "A": "relocates",
+        "B": "relocated",
+        "C": "has relocated",
+        "D": "will relocate"
+      },
+      "answer": "B",
+      "explanation": "Có 'Two years ago' (mốc quá khứ đã kết thúc) -> Quá khứ đơn 'relocated'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Tìm từ chỉ thời gian (yesterday, since, by the time, next...) để chốt thì trong 5 giây.",
+        "anchors": [
+          {
+            "text": "firm",
+            "role": "chủ ngữ / ngữ cảnh"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "C": "Hiện tại hoàn thành, không khớp mốc thời gian.",
+          "D": "Thì tương lai, không khớp dấu hiệu thời gian của câu."
+        }
+      }
+    },
+    {
+      "id": "g02-17",
+      "question": "By the end of this year, our engineering team _______ the mobile app redesign.",
+      "options": {
+        "A": "completes",
+        "B": "completed",
+        "C": "will have completed",
+        "D": "is completing"
+      },
+      "answer": "C",
+      "explanation": "Cụm 'By the end of this year' diễn tả hành động sẽ hoàn tất trước một mốc tương lai -> Tương lai hoàn thành 'will have completed'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "By + mốc tương lai → dùng Tương lai hoàn thành (will have + V3).",
+        "anchors": [
+          {
+            "text": "team",
+            "role": "chủ ngữ / ngữ cảnh"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "B": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "D": "Dạng tiếp diễn / bị động, không khớp thì cần tìm."
+        }
+      }
+    },
+    {
+      "id": "g02-18",
+      "question": "At this moment, the technicians _______ the third-floor network cables.",
+      "options": {
+        "A": "replace",
+        "B": "are replacing",
+        "C": "replaced",
+        "D": "had replaced"
+      },
+      "answer": "B",
+      "explanation": "Cụm từ 'At this moment' (ngay lúc này) chỉ hành động đang diễn ra tại thời điểm nói -> Hiện tại tiếp diễn 'are replacing'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Tìm từ chỉ thời gian (yesterday, since, by the time, next...) để chốt thì trong 5 giây.",
+        "anchors": [
+          {
+            "text": "technicians",
+            "role": "chủ ngữ / ngữ cảnh"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "C": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "D": "Quá khứ hoàn thành, cần có mốc quá khứ làm chuẩn."
+        }
+      }
+    },
+    {
+      "id": "g02-19",
+      "question": "The supplier _______ us a 10 percent discount if we place the order before Friday.",
+      "options": {
+        "A": "offered",
+        "B": "has offered",
+        "C": "will offer",
+        "D": "was offering"
+      },
+      "answer": "C",
+      "explanation": "Câu điều kiện loại 1 (mệnh đề if chia Hiện tại đơn 'place') -> mệnh đề chính dùng Tương lai đơn 'will offer'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Next / tomorrow / soon → dùng Tương lai đơn (will + V-inf).",
+        "anchors": [
+          {
+            "text": "before",
+            "role": "dấu hiệu thì"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "B": "Hiện tại hoàn thành, không khớp mốc thời gian.",
+          "D": "Dạng tiếp diễn / bị động, không khớp thì cần tìm."
+        }
+      }
+    },
+    {
+      "id": "g02-20",
+      "question": "Ms. Gomez _______ as a financial advisor before she joined our management team.",
+      "options": {
+        "A": "works",
+        "B": "had worked",
+        "C": "has worked",
+        "D": "will work"
+      },
+      "answer": "B",
+      "explanation": "Hành động làm cố vấn xảy ra trước mốc quá khứ 'before she joined' -> Quá khứ hoàn thành 'had worked'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "By the time / before + Quá khứ đơn → hành động xảy ra trước dùng HAD + V3.",
+        "anchors": [
+          {
+            "text": "before",
+            "role": "dấu hiệu thì"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "C": "Hiện tại hoàn thành, không khớp mốc thời gian.",
+          "D": "Thì tương lai, không khớp dấu hiệu thời gian của câu."
+        }
+      }
+    },
+    {
+      "id": "g02-21",
+      "question": "The maintenance crew _______ the air-conditioning filters every three months.",
+      "options": {
+        "A": "replaces",
+        "B": "replaced",
+        "C": "will replace",
+        "D": "has replaced"
+      },
+      "answer": "A",
+      "explanation": "Tần suất định kỳ 'every three months' -> Hiện tại đơn 'replaces'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Tìm từ chỉ thời gian (yesterday, since, by the time, next...) để chốt thì trong 5 giây.",
+        "anchors": [
+          {
+            "text": "every",
+            "role": "dấu hiệu thì"
+          }
+        ],
+        "distractors": {
+          "B": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "C": "Thì tương lai, không khớp dấu hiệu thời gian của câu.",
+          "D": "Hiện tại hoàn thành, không khớp mốc thời gian."
+        }
+      }
+    },
+    {
+      "id": "g02-22",
+      "question": "Our CEO _______ a press conference tomorrow morning to announce the merger.",
+      "options": {
+        "A": "held",
+        "B": "has held",
+        "C": "will hold",
+        "D": "was holding"
+      },
+      "answer": "C",
+      "explanation": "Có mốc thời gian tương lai 'tomorrow morning' -> Tương lai đơn 'will hold'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Next / tomorrow / soon → dùng Tương lai đơn (will + V-inf).",
+        "anchors": [
+          {
+            "text": "CEO",
+            "role": "chủ ngữ / ngữ cảnh"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "B": "Hiện tại hoàn thành, không khớp mốc thời gian.",
+          "D": "Dạng tiếp diễn / bị động, không khớp thì cần tìm."
+        }
+      }
+    },
+    {
+      "id": "g02-23",
+      "question": "Mr. Tanaka _______ in the London office since he transferred from Tokyo in May.",
+      "options": {
+        "A": "works",
+        "B": "worked",
+        "C": "has been working",
+        "D": "will work"
+      },
+      "answer": "C",
+      "explanation": "Dấu hiệu 'since he transferred' diễn tả việc bắt đầu ở quá khứ và vẫn đang tiếp tục ở hiện tại -> Hiện tại hoàn thành tiếp diễn 'has been working'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Since / for / over the past + khoảng thời gian → dùng Hiện tại hoàn thành (have/has + V3).",
+        "anchors": [
+          {
+            "text": "since",
+            "role": "dấu hiệu thì"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "B": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "D": "Thì tương lai, không khớp dấu hiệu thời gian của câu."
+        }
+      }
+    },
+    {
+      "id": "g02-24",
+      "question": "The receptionist _______ all incoming packages at the front desk earlier this morning.",
+      "options": {
+        "A": "signs for",
+        "B": "signed for",
+        "C": "will sign for",
+        "D": "is signing for"
+      },
+      "answer": "B",
+      "explanation": "Cụm 'earlier this morning' chỉ thời điểm đã qua trong ngày -> Quá khứ đơn 'signed for'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Tìm từ chỉ thời gian (yesterday, since, by the time, next...) để chốt thì trong 5 giây.",
+        "anchors": [
+          {
+            "text": "receptionist",
+            "role": "chủ ngữ / ngữ cảnh"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "C": "Thì tương lai, không khớp dấu hiệu thời gian của câu.",
+          "D": "Dạng tiếp diễn / bị động, không khớp thì cần tìm."
+        }
+      }
+    },
+    {
+      "id": "g02-25",
+      "question": "We will not launch the advertising campaign until the legal team _______ the brochure.",
+      "options": {
+        "A": "approves",
+        "B": "will approve",
+        "C": "approved",
+        "D": "had approved"
+      },
+      "answer": "A",
+      "explanation": "Trong mệnh đề thời gian bắt đầu bằng 'until' mang nghĩa tương lai, chia Hiện tại đơn -> 'approves'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Tìm từ chỉ thời gian (yesterday, since, by the time, next...) để chốt thì trong 5 giây.",
+        "anchors": [
+          {
+            "text": "team",
+            "role": "chủ ngữ / ngữ cảnh"
+          }
+        ],
+        "distractors": {
+          "B": "Thì tương lai, không khớp dấu hiệu thời gian của câu.",
+          "C": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "D": "Quá khứ hoàn thành, cần có mốc quá khứ làm chuẩn."
+        }
+      }
+    },
+    {
+      "id": "g02-26",
+      "question": "Since January, our regional branches _______ a new paperless invoicing system.",
+      "options": {
+        "A": "adopt",
+        "B": "have adopted",
+        "C": "will adopt",
+        "D": "were adopting"
+      },
+      "answer": "B",
+      "explanation": "Cụm 'Since January' (từ tháng Giêng đến nay) đi với thì Hiện tại hoàn thành -> 'have adopted'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Since / for / over the past + khoảng thời gian → dùng Hiện tại hoàn thành (have/has + V3).",
+        "anchors": [
+          {
+            "text": "Since",
+            "role": "dấu hiệu thì"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "C": "Thì tương lai, không khớp dấu hiệu thời gian của câu.",
+          "D": "Dạng tiếp diễn / bị động, không khớp thì cần tìm."
+        }
+      }
+    },
+    {
+      "id": "g02-27",
+      "question": "When the fire alarm rang, the trainees _______ a presentation in Room 302.",
+      "options": {
+        "A": "attend",
+        "B": "were attending",
+        "C": "have attended",
+        "D": "will attend"
+      },
+      "answer": "B",
+      "explanation": "Hành động đang diễn ra trong quá khứ khi chuông báo cháy reo ('When the fire alarm rang') -> Quá khứ tiếp diễn 'were attending'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Tìm từ chỉ thời gian (yesterday, since, by the time, next...) để chốt thì trong 5 giây.",
+        "anchors": [
+          {
+            "text": "trainees",
+            "role": "chủ ngữ / ngữ cảnh"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "C": "Hiện tại hoàn thành, không khớp mốc thời gian.",
+          "D": "Thì tương lai, không khớp dấu hiệu thời gian của câu."
+        }
+      }
+    },
+    {
+      "id": "g02-28",
+      "question": "The express train to Central Station _______ at 7:45 A.M. sharp on weekdays.",
+      "options": {
+        "A": "departs",
+        "B": "departed",
+        "C": "has departed",
+        "D": "was departing"
+      },
+      "answer": "A",
+      "explanation": "Lịch trình tàu xe cố định ('on weekdays') dùng Hiện tại đơn -> 'departs'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Tìm từ chỉ thời gian (yesterday, since, by the time, next...) để chốt thì trong 5 giây.",
+        "anchors": [
+          {
+            "text": "Station",
+            "role": "chủ ngữ / ngữ cảnh"
+          }
+        ],
+        "distractors": {
+          "B": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "C": "Hiện tại hoàn thành, không khớp mốc thời gian.",
+          "D": "Dạng tiếp diễn / bị động, không khớp thì cần tìm."
+        }
+      }
+    },
+    {
+      "id": "g02-29",
+      "question": "By next Friday, all department heads _______ their budget requests for the coming year.",
+      "options": {
+        "A": "submit",
+        "B": "submitted",
+        "C": "will have submitted",
+        "D": "were submitting"
+      },
+      "answer": "C",
+      "explanation": "Cụm 'By next Friday' (trước thứ Sáu tới) diễn tả việc hoàn thành trước một mốc tương lai -> Tương lai hoàn thành 'will have submitted'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "By + mốc tương lai → dùng Tương lai hoàn thành (will have + V3).",
+        "anchors": [
+          {
+            "text": "next",
+            "role": "dấu hiệu thì"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "B": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "D": "Dạng tiếp diễn / bị động, không khớp thì cần tìm."
+        }
+      }
+    },
+    {
+      "id": "g02-30",
+      "question": "In 2022, the organization _______ a regional award for workplace diversity.",
+      "options": {
+        "A": "wins",
+        "B": "won",
+        "C": "has won",
+        "D": "will win"
+      },
+      "answer": "B",
+      "explanation": "Có năm cụ thể trong quá khứ 'In 2022' -> Quá khứ đơn 'won'.",
+      "source": "ai_generated",
+      "feedback": {
+        "fastRule": "Tìm từ chỉ thời gian (yesterday, since, by the time, next...) để chốt thì trong 5 giây.",
+        "anchors": [
+          {
+            "text": "organization",
+            "role": "chủ ngữ / ngữ cảnh"
+          }
+        ],
+        "distractors": {
+          "A": "Sai thì hoặc sai dạng động từ so với mốc thời gian.",
+          "C": "Hiện tại hoàn thành, không khớp mốc thời gian.",
+          "D": "Thì tương lai, không khớp dấu hiệu thời gian của câu."
+        }
+      }
+    }
+  ],
+  "schemaVersion": 2,
+  "contentVersion": "2026.11",
+  "learning": {
+    "level": "400-700",
+    "objectives": [
+      "Xác định đúng thì động từ dựa vào mốc thời gian và thứ tự trước–sau giữa các hành động."
+    ],
+    "visuals": [
+      {
+        "type": "timeline",
+        "title": "Quá khứ hoàn thành (HAD + V3) vs Quá khứ đơn (V2/ed)",
+        "events": [
+          {
+            "at": 24,
+            "label": "had completed",
+            "state": "earlier"
+          },
+          {
+            "at": 58,
+            "label": "arrived (V2)",
+            "state": "reference"
+          }
+        ],
+        "caption": "Hành động xảy ra TRƯỚC một mốc quá khứ dùng HAD + V3 (By the time + V2 → HAD + V3)."
+      },
+      {
+        "type": "timeline",
+        "title": "Hiện tại hoàn thành (HAVE/HAS + V3) với Since / For",
+        "events": [
+          {
+            "at": 26,
+            "label": "since 2020",
+            "state": "earlier"
+          },
+          {
+            "at": 78,
+            "label": "vẫn tiếp tục đến NOW",
+            "state": "later"
+          }
+        ],
+        "caption": "Hành động bắt đầu trong quá khứ kéo dài đến hiện tại (since / for / over the past...) → HAVE/HAS + V3."
+      }
+    ]
+  }
+}
