@@ -966,10 +966,28 @@ html.dark .mnemonic-badge {
   color: var(--badge-topic-text);
 }
 
+.topic-badge.done {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--success-hover);
+  font-weight: 700;
+}
+
+.session-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.milestone-banner {
+  margin-top: 10px;
+}
+
 .detail-topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
 }
 
 .timer-badge {
