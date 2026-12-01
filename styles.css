@@ -687,17 +687,27 @@ html.dark .mnemonic-badge {
 
 .option-btn {
   text-align: left;
-  background: var(--surface-alt);
+  background: var(--surface);
   color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
-  min-height: 48px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 15px;
+  min-height: 50px;
   font-size: 0.96rem;
   cursor: pointer;
   display: flex;
   gap: 10px;
   align-items: center;
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.option-btn:hover {
+  border-color: var(--primary);
+  background: var(--surface-alt);
+}
+
+.option-btn:active {
+  transform: scale(0.99);
 }
 
 .thumb-dock {
@@ -963,8 +973,9 @@ html.dark .mnemonic-badge {
 .topic-item {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px;
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -973,10 +984,15 @@ html.dark .mnemonic-badge {
   text-align: left;
   width: 100%;
   color: var(--text);
+  transition: transform 0.12s ease, border-color 0.15s ease;
 }
 
 .topic-item:hover {
   border-color: var(--primary);
+}
+
+.topic-item:active {
+  transform: scale(0.99);
 }
 
 .topic-item-title {
@@ -1081,6 +1097,16 @@ html.dark .mnemonic-badge {
   gap: 12px;
 }
 
+.grammar-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.grammar-mode-grid #startPracticeBtn {
+  grid-column: 1 / -1;
+}
+
 .quiz-progress-row {
   display: flex;
   justify-content: space-between;
@@ -1122,8 +1148,8 @@ html.dark .mnemonic-badge {
 
 .feedback-box {
   margin-top: 14px;
-  padding: 12px;
-  border-radius: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
   background: var(--surface-alt);
   border-left: 4px solid var(--primary);
 }
