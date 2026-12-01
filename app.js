@@ -2496,6 +2496,7 @@ if (syncNowBtn) {
 (function registerStudyReminders(global) {
   const SETTINGS_KEY = 'toeic_study_reminders_v1';
   const ICS_TIME_KEY = 'toeic_study_ics_time_v1';
+  const CHANNEL_ID = 'toeic_mochi_reminders';
   const HORIZON_DAYS = 14;
   const DEFAULT_SETTINGS = {
     enabled: false,
@@ -2510,6 +2511,7 @@ if (syncNowBtn) {
   let pendingQuickStart = false;
   let lastActivityRefreshDate = null;
   let lastLocalStudyDate = null;
+  let channelReady = false;
 
   function isNativeApp() {
     return Boolean(global.Capacitor && typeof global.Capacitor.isNativePlatform === 'function' && global.Capacitor.isNativePlatform());
@@ -2517,6 +2519,22 @@ if (syncNowBtn) {
 
   function notificationsPlugin() {
     return global.ToeicLocalNotifications || null;
+  }
+
+  async function ensureNotificationChannel(plugin) {
+    if (channelReady || !plugin || typeof plugin.createChannel !== 'function') return;
+    try {
+      await plugin.createChannel({
+        id: CHANNEL_ID,
+        name: 'Nhắc học TOEIC cùng Mochi',
+        description: 'Thông báo nhắc giờ học hằng ngày và nhắc cứu chuỗi',
+        importance: 4,
+        visibility: 1,
+        sound: 'default',
+        vibration: true
+      });
+      channelReady = true;
+    } catch (_) {}
   }
 
   function normalizeTime(value, fallback) {
@@ -2618,11 +2636,14 @@ if (syncNowBtn) {
     const lastActiveDate = progress.streak?.lastActiveDate;
     const graceWindowStart = dateKeyOffset(now, -2);
     const streakStillAtRisk = streak > 0 && (!lastActiveDate || lastActiveDate >= graceWindowStart);
-    const shouldShow = now.getHours() >= 20 && !studiedToday && streakStillAtRisk;
+    const hasStudyHistory = Array.isArray(progress.attempts) && progress.attempts.length > 0;
+    const shouldShow = now.getHours() >= 20 && !studiedToday && (streakStillAtRisk || hasStudyHistory);
 
     banner.classList.toggle('hidden', !shouldShow);
     if (shouldShow) {
-      message.textContent = 'Sắp mất chuỗi ' + streak + ' ngày rồi! Dành 3 phút ôn nhanh giữ lửa nha~';
+      message.textContent = streakStillAtRisk
+        ? 'Sắp mất chuỗi ' + streak + ' ngày rồi! Dành 3 phút ôn nhanh giữ lửa nha~'
+        : 'Tối rồi nè, ôn nhẹ 3 phút với Mochi để bắt đầu chuỗi mới nhé~';
     }
   }
 
@@ -2660,12 +2681,11 @@ if (syncNowBtn) {
     }
   }
 
-  function getReminderContent(studyProgress, date, rotationIndex) {
+  function getReminderContent(studyProgress, date, rotationIndex, kind) {
     const dateKey = localDateKey(date);
-    const currentDate = localDateKey(new Date());
     const streak = Number(studyProgress?.streak?.current || 0);
     const lastActiveDate = studyProgress?.streak?.lastActiveDate;
-    const streakCanBeRescued = streak > 0 && (!lastActiveDate || lastActiveDate >= dateKeyOffset(new Date(), -2));
+    const streakStillAlive = streak > 0 && (!lastActiveDate || lastActiveDate >= dateKeyOffset(new Date(), -2));
     const dueMistakes = (studyProgress?.mistakes || []).filter((mistake) => {
       if (mistake.resolved) return false;
       return !mistake.lastCorrectDate || mistake.lastCorrectDate < dateKey || (mistake.retryCorrectStreak || 0) === 0;
@@ -2675,17 +2695,39 @@ if (syncNowBtn) {
       return Boolean(record?.nextReview && record.nextReview <= dateKey);
     }).length;
 
-    const choices = [];
-    if (dateKey === currentDate && streakCanBeRescued) {
-      choices.push({
-        title: '🔥 Mochi cứu chuỗi',
-        body: '🔥 Mochi nhắc nhẹ: Sắp mất chuỗi ' + streak + ' ngày rồi! Dành 3 phút ôn nhanh giữ lửa nha~'
-      });
+    if (kind === 'rescue') {
+      const rescueChoices = [];
+      if (streakStillAlive) {
+        rescueChoices.push(
+          {
+            title: '🔥 Mochi cứu chuỗi',
+            body: '🔥 Mochi nhắc nhẹ: Sắp mất chuỗi ' + streak + ' ngày rồi! Dành 3 phút ôn nhanh giữ lửa nha~'
+          },
+          {
+            title: '⏳ Sắp hết ngày rồi!',
+            body: '⏳ Cả ngày nay bạn chưa vào học, mở Mochi làm 3 câu kẻo đứt chuỗi ' + streak + ' ngày nhé~'
+          }
+        );
+      } else {
+        rescueChoices.push(
+          {
+            title: '🐾 Cuối ngày rồi nè',
+            body: '🐾 Mochi nhắc nhỏ: Dành 3 phút ôn nhanh trước khi ngủ để mở chuỗi mới nha~'
+          },
+          {
+            title: '🌙 Mochi chờ bạn xíu',
+            body: '🌙 Trước khi đi ngủ, ôn 5 thẻ từ vựng cùng Mochi nhé!'
+          }
+        );
+      }
+      return rescueChoices[rotationIndex % rescueChoices.length];
     }
+
+    const choices = [];
     if (dueMistakes > 0) {
       choices.push({
         title: '📒 Mochi nhắc Sổ lỗi',
-        body: '📒 Mochi thấy Sổ lỗi còn ' + dueMistakes + ' câu đến lượt ôn. Cùng xử lý một câu nhé~'
+        body: '📒 Mochi thấy Sổ lỗi còn ' + dueMistakes + ' câu đến lượt ôn. Cùng xử lý vài câu nhé~'
       });
     }
     if (dueVocabulary > 0) {
@@ -2694,12 +2736,10 @@ if (syncNowBtn) {
         body: '📚 Mochi thấy có ' + dueVocabulary + ' từ đến hạn. Mình ôn vài phút nhé~'
       });
     }
-    if (choices.length === 0) {
-      choices.push({
-        title: '🐾 Mochi nhớ bạn học TOEIC',
-        body: '🐾 Mochi chờ bạn ôn TOEIC 3 phút hôm nay. Mình bắt đầu nhé~'
-      });
-    }
+    choices.push({
+      title: '🐾 Đến giờ hẹn với Mochi',
+      body: '🐾 Bài ôn TOEIC 5 phút đang chờ bạn. Cùng Mochi giữ phong độ nào~'
+    });
     return choices[rotationIndex % choices.length];
   }
 
@@ -2752,9 +2792,10 @@ if (syncNowBtn) {
 
       const mainAt = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hour, minute, 0, 0);
       if (mainAt.getTime() > now.getTime()) {
-        const content = getReminderContent(studyProgress, date, rotationIndex);
+        const content = getReminderContent(studyProgress, date, rotationIndex, 'main');
         notifications.push({
           id: notificationIdFor(date, 'main'),
+          channelId: CHANNEL_ID,
           title: content.title,
           body: content.body,
           schedule: { at: mainAt },
@@ -2766,9 +2807,10 @@ if (syncNowBtn) {
       if (settings.rescueEnabled) {
         const rescueAt = new Date(date.getFullYear(), date.getMonth(), date.getDate(), rescueHour, rescueMinute, 0, 0);
         if (rescueAt.getTime() > now.getTime()) {
-          const content = getReminderContent(studyProgress, date, rotationIndex);
+          const content = getReminderContent(studyProgress, date, rotationIndex, 'rescue');
           notifications.push({
             id: notificationIdFor(date, 'rescue'),
+            channelId: CHANNEL_ID,
             title: content.title,
             body: content.body,
             schedule: { at: rescueAt },
@@ -2780,6 +2822,7 @@ if (syncNowBtn) {
     }
 
     if (notifications.length > 0) {
+      await ensureNotificationChannel(plugin);
       await plugin.schedule({ notifications });
     }
     settings.scheduledIds = notifications.map((notification) => notification.id);
@@ -2858,9 +2901,11 @@ if (syncNowBtn) {
     }
 
     const id = Math.floor(Date.now() / 1000);
+    await ensureNotificationChannel(plugin);
     await plugin.schedule({
       notifications: [{
         id,
+        channelId: CHANNEL_ID,
         title: '🐾 Mochi gửi lời nhắn thử',
         body: 'Thông báo thử đã đến! Mochi sẵn sàng nhắc bạn học TOEIC nhé~',
         schedule: { at: new Date(Date.now() + 5000) },
