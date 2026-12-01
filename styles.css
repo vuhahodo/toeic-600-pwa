@@ -822,6 +822,7 @@ html.dark .mnemonic-badge {
 }
 
 .nav-tab {
+  position: relative;
   background: var(--surface-alt);
   color: var(--text-muted);
   border: 1px solid var(--border);
@@ -831,6 +832,56 @@ html.dark .mnemonic-badge {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+}
+
+.task-badge {
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  border: 1.5px solid var(--surface);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45);
+  pointer-events: none;
+}
+
+.task-dot {
+  position: absolute;
+  top: -3px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #ef4444;
+  border: 1.5px solid var(--surface);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.5);
+  pointer-events: none;
+}
+
+.btn {
+  position: relative;
+}
+
+.btn[data-has-task="true"]::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #ef4444;
+  border: 2px solid var(--surface);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.55);
+  pointer-events: none;
 }
 
 @media (max-width: 580px) {

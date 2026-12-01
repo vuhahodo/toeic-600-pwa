@@ -7,11 +7,11 @@
     stages: { egg: 0, crack: 25, hatch: 60, juvenile: 150, growing: 350, scholar: 650, completed: 1000 },
     sleepAfterDays: 2,
     species: [
-      { id: 'cat', name: 'Mèo', emoji: '🐱', defaultNick: 'Mochi' },
+      { id: 'panda', name: 'Gấu trúc', emoji: '🐼', defaultNick: 'Pao' },
+      { id: 'cat', name: 'Mèo', emoji: '🐱', defaultNick: 'Mít' },
       { id: 'dog', name: 'Chó', emoji: '🐶', defaultNick: 'Bông' },
       { id: 'rabbit', name: 'Thỏ', emoji: '🐰', defaultNick: 'Bánh Bao' },
       { id: 'hamster', name: 'Hamster', emoji: '🐹', defaultNick: 'Hạt Dẻ' },
-      { id: 'panda', name: 'Gấu trúc', emoji: '🐼', defaultNick: 'Măng' },
       { id: 'fox', name: 'Cáo', emoji: '🦊', defaultNick: 'Cam' },
       { id: 'penguin', name: 'Chim cánh cụt', emoji: '🐧', defaultNick: 'Băng' },
       { id: 'turtle', name: 'Rùa', emoji: '🐢', defaultNick: 'Cốm' },
@@ -36,13 +36,16 @@
     if (!Array.isArray(progress.pet.collection)) progress.pet.collection = [];
 
     if (!progress.pet.current) {
-      const sp = pickRandomSpecies();
+      const sp = PET_CONFIG.species[0];
       progress.pet.current = {
         id: `pet-${Date.now()}`,
         species: sp.id,
         name: sp.defaultNick,
         startedAt: new Date(0).toISOString() // Tính cả các lượt học đã có ở giai đoạn 1
       };
+    } else if (progress.pet.current.name === 'Mochi') {
+      progress.pet.current.species = 'panda';
+      progress.pet.current.name = 'Pao';
     }
     return progress.pet;
   }

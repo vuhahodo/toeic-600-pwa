@@ -966,6 +966,52 @@ document.getElementById('goFlashcardBtn').addEventListener('click', () => switch
 document.getElementById('goGrammarBtn').addEventListener('click', () => switchTab('grammar'));
 document.getElementById('goMistakesBtn').addEventListener('click', () => switchTab('mistakes'));
 
+function updateTaskBadges({ vocabPending, activeMistakes, needsDailyStudy, needsPart5Today }) {
+  const navBadgeDash = document.getElementById('navBadgeDash');
+  const navBadgeVocab = document.getElementById('navBadgeVocab');
+  const navBadgePart5 = document.getElementById('navBadgePart5');
+  const navBadgeMistakes = document.getElementById('navBadgeMistakes');
+  const startDailyBtn = document.getElementById('startDailyBtn');
+  const goFlashcardBtn = document.getElementById('goFlashcardBtn');
+  const goGrammarBtn = document.getElementById('goGrammarBtn');
+  const goMistakesBtn = document.getElementById('goMistakesBtn');
+
+  if (navBadgeDash) navBadgeDash.classList.toggle('hidden', !needsDailyStudy);
+  if (navBadgePart5) navBadgePart5.classList.toggle('hidden', !needsPart5Today);
+
+  if (navBadgeVocab) {
+    if (vocabPending > 0) {
+      navBadgeVocab.textContent = vocabPending > 99 ? '99+' : String(vocabPending);
+      navBadgeVocab.classList.remove('hidden');
+    } else {
+      navBadgeVocab.classList.add('hidden');
+    }
+  }
+  if (navBadgeMistakes) {
+    if (activeMistakes > 0) {
+      navBadgeMistakes.textContent = activeMistakes > 99 ? '99+' : String(activeMistakes);
+      navBadgeMistakes.classList.remove('hidden');
+    } else {
+      navBadgeMistakes.classList.add('hidden');
+    }
+  }
+
+  if (startDailyBtn) startDailyBtn.dataset.hasTask = needsDailyStudy ? 'true' : 'false';
+  if (goFlashcardBtn) goFlashcardBtn.dataset.hasTask = vocabPending > 0 ? 'true' : 'false';
+  if (goGrammarBtn) goGrammarBtn.dataset.hasTask = needsPart5Today ? 'true' : 'false';
+  if (goMistakesBtn) goMistakesBtn.dataset.hasTask = activeMistakes > 0 ? 'true' : 'false';
+
+  // Badge số trên icon màn hình chính iPhone PWA (iOS 16.4+) / trình duyệt hỗ trợ Badging API
+  const totalTasks = (needsDailyStudy ? 1 : 0) + (vocabPending > 0 ? 1 : 0) + (activeMistakes > 0 ? 1 : 0);
+  if (typeof navigator !== 'undefined') {
+    if (totalTasks > 0 && typeof navigator.setAppBadge === 'function') {
+      navigator.setAppBadge(totalTasks).catch(() => {});
+    } else if (totalTasks === 0 && typeof navigator.clearAppBadge === 'function') {
+      navigator.clearAppBadge().catch(() => {});
+    }
+  }
+}
+
 function renderDashboard() {
   if (!progress) return;
   ensureDailyStats();
@@ -1104,6 +1150,18 @@ function renderDashboard() {
   } else {
     dashStageBadge.textContent = 'Đang học Giai đoạn 1';
   }
+
+  const studiedGrammarToday = (progress.attempts || []).some(
+    (a) => a && a.itemType !== 'vocab' && (a.answeredAt || '').slice(0, 10) === today
+  );
+  const needsDailyStudy = realMins < 30 && progress.streak?.lastActiveDate !== today;
+  updateTaskBadges({
+    vocabPending: dueCount + newLeft,
+    activeMistakes,
+    needsDailyStudy,
+    needsPart5Today: !studiedGrammarToday
+  });
+
   if (typeof renderPetCard === 'function') renderPetCard();
   if (typeof updateSyncStatusUI === 'function') updateSyncStatusUI();
 }
@@ -2496,7 +2554,7 @@ if (syncNowBtn) {
 (function registerStudyReminders(global) {
   const SETTINGS_KEY = 'toeic_study_reminders_v1';
   const ICS_TIME_KEY = 'toeic_study_ics_time_v1';
-  const CHANNEL_ID = 'toeic_mochi_reminders_v2';
+  const CHANNEL_ID = 'toeic_pao_reminders_v3';
   const HORIZON_DAYS = 14;
   const DEFAULT_SETTINGS = {
     enabled: false,
@@ -2530,7 +2588,7 @@ if (syncNowBtn) {
     try {
       await plugin.createChannel({
         id: CHANNEL_ID,
-        name: 'Nhắc học TOEIC cùng Mochi',
+        name: 'Nhắc học TOEIC cùng Gấu trúc Pao',
         description: 'Thông báo nhắc giờ học hằng ngày và nhắc cứu chuỗi',
         importance: 4,
         visibility: 1,
@@ -2646,7 +2704,7 @@ if (syncNowBtn) {
     if (shouldShow) {
       message.textContent = streakStillAtRisk
         ? 'Sắp mất chuỗi ' + streak + ' ngày rồi! Dành 3 phút ôn nhanh giữ lửa nha~'
-        : 'Tối rồi nè, ôn nhẹ 3 phút với Mochi để bắt đầu chuỗi mới nhé~';
+        : 'Tối rồi nè, ôn nhẹ 3 phút với Pao để bắt đầu chuỗi mới nhé~';
     }
   }
 
@@ -2690,6 +2748,15 @@ if (syncNowBtn) {
     }
   }
 
+  function getPendingBadgeCount(studyProgress, dateKey) {
+    const dueMistakes = (studyProgress?.mistakes || []).filter((m) => !m.resolved).length;
+    const dueVocabulary = (Array.isArray(vocabList) ? vocabList : []).filter((item) => {
+      const record = studyProgress?.vocab?.[item.id];
+      return Boolean(record?.nextReview && record.nextReview <= dateKey);
+    }).length;
+    return Math.max(1, dueMistakes + dueVocabulary);
+  }
+
   function getReminderContent(studyProgress, date, rotationIndex, kind) {
     const dateKey = localDateKey(date);
     const streak = Number(studyProgress?.streak?.current || 0);
@@ -2709,23 +2776,23 @@ if (syncNowBtn) {
       if (streakStillAlive) {
         rescueChoices.push(
           {
-            title: '🔥 Mochi cứu chuỗi',
-            body: '🔥 Mochi nhắc nhẹ: Sắp mất chuỗi ' + streak + ' ngày rồi! Dành 3 phút ôn nhanh giữ lửa nha~'
+            title: '🔥🐼 Pao cứu chuỗi!',
+            body: '🔥 Gấu trúc Pao nhắc nhẹ: Sắp mất chuỗi ' + streak + ' ngày rồi! Dành 3 phút ôn nhanh giữ lửa nha~'
           },
           {
             title: '⏳ Sắp hết ngày rồi!',
-            body: '⏳ Cả ngày nay bạn chưa vào học, mở Mochi làm 3 câu kẻo đứt chuỗi ' + streak + ' ngày nhé~'
+            body: '⏳ Cả ngày nay bạn chưa vào học, mở app cùng Pao làm 3 câu kẻo đứt chuỗi ' + streak + ' ngày nhé~'
           }
         );
       } else {
         rescueChoices.push(
           {
-            title: '🐾 Cuối ngày rồi nè',
-            body: '🐾 Mochi nhắc nhỏ: Dành 3 phút ôn nhanh trước khi ngủ để mở chuỗi mới nha~'
+            title: '🐼 Cuối ngày rồi nè',
+            body: '🐼 Pao nhắc nhỏ: Dành 3 phút ôn nhanh trước khi ngủ để mở chuỗi mới nha~'
           },
           {
-            title: '🌙 Mochi chờ bạn xíu',
-            body: '🌙 Trước khi đi ngủ, ôn 5 thẻ từ vựng cùng Mochi nhé!'
+            title: '🌙 Pao chờ bạn xíu',
+            body: '🌙 Trước khi đi ngủ, ôn 5 thẻ từ vựng cùng gấu trúc Pao nhé!'
           }
         );
       }
@@ -2735,19 +2802,19 @@ if (syncNowBtn) {
     const choices = [];
     if (dueMistakes > 0) {
       choices.push({
-        title: '📒 Mochi nhắc Sổ lỗi',
-        body: '📒 Mochi thấy Sổ lỗi còn ' + dueMistakes + ' câu đến lượt ôn. Cùng xử lý vài câu nhé~'
+        title: '📒 Pao nhắc Sổ lỗi',
+        body: '📒 Pao thấy Sổ lỗi còn ' + dueMistakes + ' câu đến lượt ôn. Cùng xử lý vài câu nhé~'
       });
     }
     if (dueVocabulary > 0) {
       choices.push({
-        title: '📚 Mochi nhắc từ vựng',
-        body: '📚 Mochi thấy có ' + dueVocabulary + ' từ đến hạn. Mình ôn vài phút nhé~'
+        title: '📚 Pao nhắc từ vựng',
+        body: '📚 Pao thấy có ' + dueVocabulary + ' từ đến hạn. Mình ôn vài phút nhé~'
       });
     }
     choices.push({
-      title: '🐾 Đến giờ hẹn với Mochi',
-      body: '🐾 Bài ôn TOEIC 5 phút đang chờ bạn. Cùng Mochi giữ phong độ nào~'
+      title: '🐼 Đến giờ hẹn với Pao',
+      body: '🐼 Bài ôn TOEIC 5 phút đang chờ bạn. Cùng gấu trúc Pao giữ phong độ nào~'
     });
     return choices[rotationIndex % choices.length];
   }
@@ -2831,6 +2898,7 @@ if (syncNowBtn) {
     }
 
     if (notifications.length > 0) {
+      const badgeCount = getPendingBadgeCount(studyProgress, localDateKey(now));
       const bridge = nativeRemindersBridge();
       if (bridge && typeof bridge.scheduleExact === 'function') {
         const payload = notifications.map((n) => ({
@@ -2838,7 +2906,8 @@ if (syncNowBtn) {
           title: n.title,
           body: n.body,
           atMs: n.schedule.at.getTime(),
-          mode: n.extra?.mode || 'busy'
+          mode: n.extra?.mode || 'busy',
+          count: badgeCount
         }));
         bridge.scheduleExact(JSON.stringify(payload));
       } else {
@@ -2926,8 +2995,8 @@ if (syncNowBtn) {
     }
 
     const id = Math.floor(Date.now() / 1000);
-    const title = '🐾 Mochi gửi lời nhắn thử';
-    const body = 'Thông báo thử đã đến! Mochi sẵn sàng nhắc bạn học TOEIC nhé~';
+    const title = '🐼 Pao gửi lời nhắn thử';
+    const body = 'Thông báo cam Gấu trúc Pao đã đến! Chấm đỏ ngoài icon cũng bật lên rồi nhé~';
     const triggerMs = Date.now() + 5000;
     const bridge = nativeRemindersBridge();
 
@@ -2937,9 +3006,10 @@ if (syncNowBtn) {
         title,
         body,
         atMs: triggerMs,
-        mode: 'test'
+        mode: 'test',
+        count: 1
       }]));
-      setStatus('Mochi sẽ gửi thông báo thử sau 5 giây.');
+      setStatus('Gấu trúc Pao sẽ gửi thông báo thử sau 5 giây.');
       return;
     }
 
@@ -2955,7 +3025,7 @@ if (syncNowBtn) {
         }]
       }).catch((err) => console.warn('Fallback immediate test notification failed:', err));
     }, 5000);
-    setStatus('Mochi sẽ gửi thông báo thử sau 5 giây.');
+    setStatus('Gấu trúc Pao sẽ gửi thông báo thử sau 5 giây.');
   }
 
   function escapeIcs(value) {
@@ -3003,12 +3073,12 @@ if (syncNowBtn) {
       'DTSTART:' + formatIcsLocalDate(startsAt),
       'DURATION:PT5M',
       'RRULE:FREQ=DAILY',
-      'SUMMARY:' + escapeIcs('Mochi nhắc bạn ôn TOEIC 5 phút'),
-      'DESCRIPTION:' + escapeIcs('Mochi chờ bạn ôn từ vựng đến hạn và câu sai nhé~'),
+      'SUMMARY:' + escapeIcs('🐼 Pao nhắc bạn ôn TOEIC 5 phút'),
+      'DESCRIPTION:' + escapeIcs('Gấu trúc Pao chờ bạn ôn từ vựng đến hạn và câu sai nhé~'),
       'BEGIN:VALARM',
       'TRIGGER:PT0M',
       'ACTION:DISPLAY',
-      'DESCRIPTION:' + escapeIcs('Mochi nhắc bạn học TOEIC'),
+      'DESCRIPTION:' + escapeIcs('🐼 Pao nhắc bạn học TOEIC'),
       'END:VALARM',
       'END:VEVENT',
       'END:VCALENDAR'
@@ -3017,7 +3087,7 @@ if (syncNowBtn) {
     const url = URL.createObjectURL(blob);
     const anchor = global.document.createElement('a');
     anchor.href = url;
-    anchor.download = 'toeic-mochi-reminder.ics';
+    anchor.download = 'toeic-pao-reminder.ics';
     anchor.style.display = 'none';
     global.document.body.appendChild(anchor);
     anchor.click();
@@ -3043,7 +3113,7 @@ if (syncNowBtn) {
     writeSettings(settings);
 
     if (settings.enabled) {
-      setStatus('Bạn đã học hôm nay; lời nhắc hôm nay của Mochi đã được bỏ qua.');
+      setStatus('Bạn đã học hôm nay; lời nhắc hôm nay của Pao đã được bỏ qua.');
       if (lastActivityRefreshDate !== today) {
         lastActivityRefreshDate = today;
         await refreshSchedule();

@@ -1,12 +1,12 @@
 {
-  "name": "TOEIC 600+ Personal Coach",
+  "name": "TOEIC 600+ • Gấu Trúc Pao",
   "short_name": "TOEIC 600+",
-  "description": "Ứng dụng luyện thi TOEIC 600+ cá nhân hóa với 600 từ vựng cốt lõi và 360 câu ngữ pháp trọng tâm",
+  "description": "Ứng dụng luyện thi TOEIC 600+ cùng bé Gấu Trúc Pao với 600 từ vựng minh họa và 360 câu ngữ pháp trọng tâm",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0f172a",
-  "theme_color": "#2563eb",
+  "theme_color": "#ea580c",
   "icons": [
     {
       "src": "assets/icons/icon-192.png",

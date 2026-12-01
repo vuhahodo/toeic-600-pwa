@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TOEIC 600+" />
-  <meta name="theme-color" content="#2563eb" />
+  <meta name="theme-color" content="#ea580c" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css?v=9" />
   <script>
     if (localStorage.getItem('toeic_dark_mode') === 'true') {
       document.documentElement.classList.add('dark');
@@ -32,10 +32,10 @@
       </button>
     </div>
     <nav class="main-nav" aria-label="Điều hướng chính">
-      <button class="nav-tab active" data-tab="dashboard" type="button">Tổng quan</button>
-      <button class="nav-tab" data-tab="vocab" type="button">Flashcard</button>
-      <button class="nav-tab" data-tab="grammar" type="button">Part 5</button>
-      <button class="nav-tab" data-tab="mistakes" type="button">Sổ lỗi</button>
+      <button class="nav-tab active" data-tab="dashboard" type="button">Tổng quan<span id="navBadgeDash" class="task-dot hidden" aria-hidden="true"></span></button>
+      <button class="nav-tab" data-tab="vocab" type="button">Flashcard<span id="navBadgeVocab" class="task-badge hidden" aria-hidden="true"></span></button>
+      <button class="nav-tab" data-tab="grammar" type="button">Part 5<span id="navBadgePart5" class="task-dot hidden" aria-hidden="true"></span></button>
+      <button class="nav-tab" data-tab="mistakes" type="button">Sổ lỗi<span id="navBadgeMistakes" class="task-badge hidden" aria-hidden="true"></span></button>
       <button class="nav-tab" data-tab="minitest" type="button">Mini test</button>
       <button class="nav-tab" data-tab="resources" type="button">Tài liệu</button>
     </nav>
@@ -80,14 +80,14 @@
 
       <div id="dashStreakRescueBanner" class="reminder-banner hidden" role="status" aria-live="polite">
         <div class="reminder-banner-copy">
-          <strong>🔥🐾 Mochi nhắc nhẹ</strong>
+          <strong>🔥🐼 Pao nhắc nhẹ</strong>
           <p id="dashStreakRescueText">Sắp mất chuỗi rồi! Dành 3 phút ôn nhanh giữ lửa nha~</p>
         </div>
         <button id="dashStreakRescueStartBtn" class="btn btn-primary btn-sm" type="button">Ôn 3 phút</button>
       </div>
 
       <div id="dashReminderNudge" class="reminder-nudge hidden">
-        <span>🐾 Bật nhắc học để Mochi ghé gọi bạn đúng giờ.</span>
+        <span>🐼 Bật nhắc học để Pao ghé gọi bạn đúng giờ.</span>
         <button id="openReminderSettingsBtn" class="btn btn-secondary btn-sm" type="button">Chọn giờ</button>
       </div>
 
@@ -680,10 +680,10 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="storage.js?v=8"></script>
-  <script src="pet.js?v=7"></script>
+  <script src="pet.js?v=8"></script>
   <script src="grammar-ui.js?v=7"></script>
   <script src="reminders.bundle.js?v=1"></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
