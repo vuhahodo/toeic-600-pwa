@@ -3034,6 +3034,72 @@ const pcSyncBody = document.getElementById('pcSyncBody');
 const exportBackupBtn = document.getElementById('exportBackupBtn');
 const importBackupBtn = document.getElementById('importBackupBtn');
 const importBackupInput = document.getElementById('importBackupInput');
+const cloudProfileBanner = document.getElementById('cloudProfileBanner');
+const syncCompactSummary = document.getElementById('syncCompactSummary');
+const cloudSyncStatusText = document.getElementById('cloudSyncStatusText');
+const syncCloudNowBtn = document.getElementById('syncCloudNowBtn');
+
+function formatProfileLabel(id) {
+  if (id === 'ha') return 'Hà';
+  if (id === 'nhung') return 'Nhung';
+  return id || '';
+}
+
+function updateCloudSyncUI(statusMsg = '') {
+  const profile = ToeicStorage.getCloudProfile();
+  const label = formatProfileLabel(profile);
+  if (cloudProfileBanner) {
+    cloudProfileBanner.classList.toggle('hidden', Boolean(profile));
+  }
+  document.querySelectorAll('.cloud-profile-pick').forEach((btn) => {
+    const active = btn.dataset.cloudProfile === profile;
+    btn.classList.toggle('is-active-profile', active);
+  });
+  const lastAt = ToeicStorage.getLastCloudSyncAt();
+  const timeText = lastAt ? new Date(lastAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
+  if (syncCompactSummary) {
+    if (!profile) {
+      syncCompactSummary.textContent = 'Chưa chọn hồ sơ (Hà / Nhung) • Tự lưu trên máy';
+    } else {
+      syncCompactSummary.textContent = `☁️ Hồ sơ: ${label}` + (statusMsg ? ` • ${statusMsg}` : (timeText ? ` • Đã đồng bộ lúc ${timeText}` : ' • Tự đồng bộ 24/7'));
+    }
+  }
+  if (cloudSyncStatusText) {
+    if (!profile) {
+      cloudSyncStatusText.textContent = 'Chọn Hà hoặc Nhung để tự đồng bộ giữa Android, iPhone và Web.';
+    } else {
+      cloudSyncStatusText.textContent = `Đang dùng hồ sơ ${label}` + (statusMsg ? ` • ${statusMsg}` : (timeText ? ` • Đồng bộ gần nhất: ${timeText}` : ''));
+    }
+  }
+}
+
+async function runCloudSync(profileOverride = null, silent = false) {
+  updateCloudSyncUI('Đang đồng bộ...');
+  const res = await ToeicStorage.syncCloudNow(profileOverride);
+  if (res.ok) {
+    if (res.progress) progress = res.progress;
+    renderDashboard();
+    renderMistakes();
+    renderVocabView();
+    updateCloudSyncUI('Đã đồng bộ xong');
+    if (!silent) showToast(`Đã đồng bộ hồ sơ ${formatProfileLabel(res.profileId)}!`);
+  } else {
+    updateCloudSyncUI(res.error);
+    if (!silent) showToast(res.error);
+  }
+}
+
+document.querySelectorAll('.cloud-profile-pick').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.cloudProfile;
+    if (!id) return;
+    runCloudSync(id, false);
+  });
+});
+
+if (syncCloudNowBtn) {
+  syncCloudNowBtn.addEventListener('click', () => runCloudSync(null, false));
+}
 
 if (toggleSyncCardBtn && pcSyncBody) {
   toggleSyncCardBtn.addEventListener('click', () => {
@@ -3997,6 +4063,10 @@ async function init() {
     await loadGrammarTopics();
     renderDashboard();
     updateSyncStatusUI();
+    updateCloudSyncUI();
+    if (ToeicStorage.getCloudProfile()) {
+      runCloudSync(null, true);
+    }
     window.ToeicReminders?.initialize().catch((err) => console.warn('Study reminder initialization failed:', err));
     window.ToeicReminders?.setAppReady();
   } catch (err) {

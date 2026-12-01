@@ -15,7 +15,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="styles.css?v=22" />
   <script>
     if (localStorage.getItem('toeic_dark_mode') === 'true') {
       document.documentElement.classList.add('dark');
@@ -280,17 +280,35 @@
         </ul>
       </section>
 
-      <!-- Sao lưu & Đồng bộ (mặc định thu gọn, app lưu 100% trên máy) -->
+      <!-- Chọn nhanh hồ sơ Cloud (Hà / Nhung) nếu chưa chọn -->
+      <div id="cloudProfileBanner" class="reminder-nudge hidden">
+        <span>☁️ Chọn hồ sơ để tự đồng bộ tiến độ mọi lúc:</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm cloud-profile-pick" data-cloud-profile="ha" type="button">👤 Hà</button>
+          <button class="btn btn-secondary btn-sm cloud-profile-pick" data-cloud-profile="nhung" type="button">👤 Nhung</button>
+        </div>
+      </div>
+
+      <!-- Đồng bộ Cloud & Sao lưu -->
       <section class="dash-card" id="pcSyncCard">
         <div class="reminder-card-head">
           <div>
-            <h3>Sao lưu &amp; Đồng bộ</h3>
-            <p id="syncCompactSummary" class="muted-text" style="margin:4px 0 0;font-size:0.86rem;">Dữ liệu tự lưu trên máy • Không cần bật PC</p>
+            <h3>Đồng bộ Cloud &amp; Sao lưu</h3>
+            <p id="syncCompactSummary" class="muted-text" style="margin:4px 0 0;font-size:0.86rem;">Chưa chọn hồ sơ (Hà / Nhung) • Dữ liệu tự lưu trên máy</p>
           </div>
           <button id="toggleSyncCardBtn" class="btn btn-secondary btn-sm" type="button" aria-expanded="false" aria-controls="pcSyncBody">Mở rộng</button>
         </div>
 
         <div id="pcSyncBody" class="hidden" style="margin-top:10px;">
+          <div class="label-sm" style="margin-bottom:6px;">Hồ sơ đồng bộ tự động 24/7 (không cần bật PC):</div>
+          <div class="sync-preset-row" style="margin-top:0;margin-bottom:10px;">
+            <button class="hero-chip sync-preset-btn cloud-profile-pick" data-cloud-profile="ha" type="button">👤 Hà</button>
+            <button class="hero-chip sync-preset-btn cloud-profile-pick" data-cloud-profile="nhung" type="button">👤 Nhung</button>
+            <button id="syncCloudNowBtn" class="btn btn-primary btn-sm" type="button">☁️ Đồng bộ Cloud ngay</button>
+          </div>
+          <p class="muted-text" id="cloudSyncStatusText" style="margin-bottom:12px;">Chọn Hà hoặc Nhung để tự đồng bộ giữa Android, iPhone và Web.</p>
+
+          <div class="week-goal-divider" style="margin:10px 0;"></div>
           <div class="actions-row" style="margin-bottom:12px;">
             <button id="exportBackupBtn" class="btn btn-secondary btn-sm" type="button">📤 Tải file sao lưu (.json)</button>
             <button id="importBackupBtn" class="btn btn-secondary btn-sm" type="button">📥 Khôi phục từ file</button>
@@ -810,11 +828,11 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="storage.js?v=12"></script>
+  <script src="storage.js?v=13"></script>
   <script src="pet.js?v=9"></script>
   <script src="grammar-ui.js?v=7"></script>
   <script src="reminders.bundle.js?v=1"></script>
-  <script src="app.js?v=23"></script>
+  <script src="app.js?v=24"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

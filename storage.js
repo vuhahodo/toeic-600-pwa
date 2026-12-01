@@ -106,6 +106,10 @@
   }
 
   const DEFAULT_PC_URL = 'http://172.16.0.46:3000';
+  const FIREBASE_DB_URL = 'https://toeic-ha-nhung-default-rtdb.asia-southeast1.firebasedatabase.app';
+  const CLOUD_PROFILE_KEY = 'toeic_cloud_profile_v1';
+  const CLOUD_LAST_SYNC_KEY = 'toeic_cloud_last_sync_v1';
+  let cloudSyncTimer = null;
 
   function isNative() {
     return Boolean(global.Capacitor && global.Capacitor.isNativePlatform && global.Capacitor.isNativePlatform());
@@ -477,6 +481,7 @@
       progress.streak.goal30Days.push(today);
     }
 
+    scheduleCloudSync();
     return writeLocalProgress(progress);
   }
 
@@ -506,6 +511,7 @@
 
   async function saveProgress(progress) {
     const saved = writeLocalProgress(progress);
+    scheduleCloudSync();
     const serverUrl = getServerUrl();
     if (!serverUrl) return saved;
     try {
@@ -783,6 +789,166 @@
     return normalized;
   }
 
+  function getCloudProfile() {
+    return (localStorage.getItem(CLOUD_PROFILE_KEY) || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  }
+
+  function setCloudProfile(profileId) {
+    const cleaned = (profileId || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    if (cleaned) localStorage.setItem(CLOUD_PROFILE_KEY, cleaned);
+    else localStorage.removeItem(CLOUD_PROFILE_KEY);
+    return cleaned;
+  }
+
+  function getLastCloudSyncAt() {
+    return localStorage.getItem(CLOUD_LAST_SYNC_KEY) || '';
+  }
+
+  function mergeProgress(localRaw, remoteRaw) {
+    const local = normalizeProgress(localRaw || {});
+    if (!remoteRaw || typeof remoteRaw !== 'object') return local;
+    const remote = normalizeProgress(remoteRaw);
+
+    const vocab = { ...remote.vocab };
+    for (const [id, lRec] of Object.entries(local.vocab || {})) {
+      const rRec = vocab[id];
+      if (!rRec) {
+        vocab[id] = lRec;
+        continue;
+      }
+      const lScore = (lRec.correctCount || 0) + (lRec.wrongCount || 0);
+      const rScore = (rRec.correctCount || 0) + (rRec.wrongCount || 0);
+      if (lScore > rScore || (lScore === rScore && ((lRec.box || 1) > (rRec.box || 1) || (lRec.lastReview || '') >= (rRec.lastReview || '')))) {
+        vocab[id] = lRec;
+      }
+    }
+
+    const grammar = { ...remote.grammar };
+    for (const [tid, lG] of Object.entries(local.grammar || {})) {
+      const rG = grammar[tid];
+      if (!rG || (lG.attempts || 0) > (rG.attempts || 0) || ((lG.attempts || 0) === (rG.attempts || 0) && (lG.bestScore || 0) >= (rG.bestScore || 0))) {
+        grammar[tid] = lG;
+      }
+    }
+
+    const attMap = new Map();
+    [...(remote.attempts || []), ...(local.attempts || [])].forEach((a) => {
+      if (!a) return;
+      const key = a.attemptId || `${a.answeredAt || ''}|${a.itemId || ''}|${a.questionId || ''}`;
+      if (!attMap.has(key)) attMap.set(key, a);
+    });
+    const attempts = Array.from(attMap.values())
+      .sort((a, b) => String(a.answeredAt || '').localeCompare(String(b.answeredAt || '')))
+      .slice(-1200);
+
+    const mistakeMap = new Map();
+    [...(remote.mistakes || []), ...(local.mistakes || [])].forEach((m) => {
+      if (!m) return;
+      const key = m.questionId || m.id;
+      const prev = mistakeMap.get(key);
+      if (!prev) {
+        mistakeMap.set(key, m);
+      } else if (m.resolved && !prev.resolved) {
+        mistakeMap.set(key, m);
+      } else if (!prev.resolved && !m.resolved && (m.retryCorrectStreak || 0) >= (prev.retryCorrectStreak || 0)) {
+        mistakeMap.set(key, { ...prev, ...m });
+      }
+    });
+    const mistakes = Array.from(mistakeMap.values());
+
+    const mtMap = new Map();
+    [...(remote.miniTests || []), ...(local.miniTests || [])].forEach((mt) => {
+      if (!mt) return;
+      const key = `${mt.date || ''}|${mt.score || 0}|${mt.total || 0}`;
+      if (!mtMap.has(key)) mtMap.set(key, mt);
+    });
+    const miniTests = Array.from(mtMap.values()).sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+
+    let dailyStats = local.dailyStats;
+    if (remote.dailyStats?.date && local.dailyStats?.date) {
+      if (remote.dailyStats.date === local.dailyStats.date) {
+        dailyStats = {
+          ...local.dailyStats,
+          newWordsLearned: Math.max(local.dailyStats.newWordsLearned || 0, remote.dailyStats.newWordsLearned || 0),
+          reviewedCount: Math.max(local.dailyStats.reviewedCount || 0, remote.dailyStats.reviewedCount || 0),
+          realSecondsToday: Math.max(local.dailyStats.realSecondsToday || 0, remote.dailyStats.realSecondsToday || 0),
+          estimatedMinutesToday: Math.max(local.dailyStats.estimatedMinutesToday || 0, remote.dailyStats.estimatedMinutesToday || 0)
+        };
+      } else if (remote.dailyStats.date > local.dailyStats.date) {
+        dailyStats = remote.dailyStats;
+      }
+    }
+
+    const lLast = local.streak?.lastActiveDate || '';
+    const rLast = remote.streak?.lastActiveDate || '';
+    const streakCurrent = lLast === rLast
+      ? Math.max(local.streak?.current || 0, remote.streak?.current || 0)
+      : (rLast > lLast ? (remote.streak?.current || 0) : (local.streak?.current || 0));
+    const streak = {
+      current: streakCurrent,
+      longest: Math.max(local.streak?.longest || 0, remote.streak?.longest || 0, streakCurrent),
+      lastActiveDate: rLast > lLast ? rLast : lLast || null,
+      goal30Days: Array.from(new Set([...(remote.streak?.goal30Days || []), ...(local.streak?.goal30Days || [])])).sort(),
+      freezeUsedDates: Array.from(new Set([...(remote.streak?.freezeUsedDates || []), ...(local.streak?.freezeUsedDates || [])])).sort()
+    };
+
+    const isCustomPet = (p) => p && p.current && ((p.collection && p.collection.length > 0) || p.current.name !== 'Pao' || p.current.species !== 'panda');
+    const pet = isCustomPet(local.pet) ? local.pet : (isCustomPet(remote.pet) ? remote.pet : (local.pet || remote.pet));
+
+    return normalizeProgress({
+      ...local,
+      vocab,
+      grammar,
+      attempts,
+      mistakes,
+      miniTests,
+      dailyStats,
+      streak,
+      pet,
+      activeSession: local.activeSession || remote.activeSession || null
+    });
+  }
+
+  async function syncCloudNow(profileOverride = null) {
+    const profileId = profileOverride ? setCloudProfile(profileOverride) : getCloudProfile();
+    if (!profileId) {
+      return { ok: false, error: 'Chưa chọn hồ sơ đồng bộ (Hà / Nhung)' };
+    }
+    const endpoint = `${FIREBASE_DB_URL}/profiles/${encodeURIComponent(profileId)}.json`;
+    try {
+      const getRes = await fetchWithTimeout(endpoint, { method: 'GET' }, 6000);
+      if (!getRes.ok) {
+        return { ok: false, error: `Cloud trả về lỗi (${getRes.status})` };
+      }
+      const remoteWrapper = await getRes.json();
+      const local = readLocalProgress();
+      const merged = mergeProgress(local, remoteWrapper?.progress || remoteWrapper || null);
+      writeLocalProgress(merged);
+
+      const syncedAt = new Date().toISOString();
+      const putRes = await fetchWithTimeout(endpoint, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ progress: merged, updatedAt: syncedAt })
+      }, 6000);
+      if (!putRes.ok) {
+        return { ok: false, error: `Không thể lưu lên Cloud (${putRes.status})` };
+      }
+      localStorage.setItem(CLOUD_LAST_SYNC_KEY, syncedAt);
+      return { ok: true, profileId, progress: merged, syncedAt };
+    } catch (_) {
+      return { ok: false, error: 'Không có mạng hoặc không kết nối được Cloud' };
+    }
+  }
+
+  function scheduleCloudSync() {
+    if (!getCloudProfile()) return;
+    if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = setTimeout(() => {
+      syncCloudNow().catch(() => {});
+    }, 1500);
+  }
+
   global.ToeicStorage = {
     isNative,
     DEFAULT_PC_URL,
@@ -791,6 +957,11 @@
     setServerUrl,
     autoDetectServer,
     importProgressBackup,
+    getCloudProfile,
+    setCloudProfile,
+    getLastCloudSyncAt,
+    syncCloudNow,
+    scheduleCloudSync,
     getPendingCount: () => readPendingQueue().length + readPendingBlocks().length,
     previewAnkiIntervals,
     isVocabDue,

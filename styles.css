@@ -1374,6 +1374,12 @@ html.dark .mnemonic-badge {
   background: var(--badge-topic-bg);
 }
 
+.cloud-profile-pick.is-active-profile {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
 .sync-row {
   margin-top: 10px;
   display: flex;
