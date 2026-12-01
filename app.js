@@ -157,6 +157,46 @@ function renderVocabExtras(card, { ipaId, imageWrapId, imageId, collocBlockId, c
   }
 }
 
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderSentenceDiffHtml(orig, fixed) {
+  const a = String(orig || '').trim().split(/\s+/).filter(Boolean);
+  const b = String(fixed || '').trim().split(/\s+/).filter(Boolean);
+  const m = a.length;
+  const n = b.length;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = m - 1; i >= 0; i -= 1) {
+    for (let j = n - 1; j >= 0; j -= 1) {
+      dp[i][j] = a[i] === b[j] ? 1 + dp[i + 1][j + 1] : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+  const parts = [];
+  let i = 0;
+  let j = 0;
+  while (i < m && j < n) {
+    if (a[i] === b[j]) {
+      parts.push(escapeHtml(a[i]));
+      i += 1;
+      j += 1;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+      parts.push(`<del class="diff-del">${escapeHtml(a[i])}</del>`);
+      i += 1;
+    } else {
+      parts.push(`<ins class="diff-add">${escapeHtml(b[j])}</ins>`);
+      j += 1;
+    }
+  }
+  while (i < m) parts.push(`<del class="diff-del">${escapeHtml(a[i++])}</del>`);
+  while (j < n) parts.push(`<ins class="diff-add">${escapeHtml(b[j++])}</ins>`);
+  return parts.join(' ');
+}
+
 function buildTargetWordForms(card) {
   const forms = new Set();
   const addForms = (w) => {
@@ -229,34 +269,56 @@ function setupSentencePractice(card, { panelId, toggleId, bodyId, inputId, check
     if (!/[.!?]$/.test(raw)) issues.push('• Nên kết thúc câu bằng dấu chấm (.).');
 
     const collocHit = (card.collocations || []).find((c) => c?.en && raw.toLowerCase().includes(c.en.toLowerCase()));
-    const refLine = card.exampleEn ? `\n\n📌 Câu mẫu tham khảo: "${card.exampleEn}"\n(${card.exampleVi || ''})` : '';
     const hasKey = Boolean(ToeicStorage.getGeminiKey());
 
-    if (issues.length === 0) {
-      fb.className = 'make-sentence-fb ok';
-      fb.textContent = `✅ Đạt kiểm tra nhanh! Bạn đã dùng đúng từ "${card.word}".` +
-        (collocHit ? `\n🌟 Điểm cộng: dùng đúng cụm "${collocHit.en}"!` : '') +
-        (hasKey ? '\n\n🤖 Pao đang chấm chi tiết theo đúng ngữ cảnh của bạn...' : refLine);
-    } else {
-      fb.className = 'make-sentence-fb err';
-      fb.textContent = `⚠️ Kiểm tra nhanh:\n${issues.join('\n')}` +
-        (hasKey ? '\n\n🤖 Pao đang chấm & gợi ý sửa theo đúng ý của bạn...' : refLine);
+    let localCorrected = raw;
+    if (!/^[A-Z]/.test(localCorrected)) {
+      localCorrected = localCorrected.charAt(0).toUpperCase() + localCorrected.slice(1);
+    }
+    if (!/[.!?]$/.test(localCorrected)) {
+      localCorrected += '.';
     }
 
-    if (hasKey) {
-      checkBtn.disabled = true;
-      ToeicStorage.askPaoAI(
-        `Người học TOEIC viết câu sau để luyện từ "${card.word}" (nghĩa: ${card.meaningVi || card.meaning || ''}):\n"${raw}"\nHãy giữ nguyên ngữ cảnh và ý định riêng của người học (KHÔNG ép sang tình huống khác), trả lời thật ngắn gọn bằng tiếng Việt theo 2 dòng:\n1) Nhận xét ngữ pháp & cách dùng từ trong ngữ cảnh này.\n2) Câu sửa chuẩn & tự nhiên nhất theo đúng ý người học.`
-      ).then((res) => {
-        checkBtn.disabled = false;
-        if (res.ok) {
-          fb.className = 'make-sentence-fb ok';
-          fb.textContent = `🤖 Nhận xét theo ngữ cảnh của bạn:\n${res.text}`;
-        } else {
-          fb.textContent += `\n\n⚠️ ${res.error}`;
-        }
-      });
+    const showDiffResult = (isOk, correctedText, noteText) => {
+      fb.className = `make-sentence-fb ${isOk ? 'ok' : 'err'}`;
+      const diffHtml = renderSentenceDiffHtml(raw, correctedText || raw);
+      const badge = isOk ? '✅' : '✏️';
+      fb.innerHTML = `<div>${badge} ${diffHtml}</div>` +
+        (noteText ? `<div class="make-sentence-note">${escapeHtml(noteText)}</div>` : '');
+    };
+
+    if (!hasKey) {
+      const shortNote = issues.length === 0
+        ? (collocHit ? `Đúng từ & cụm "${collocHit.en}".` : `Đúng từ "${card.word}" theo nghĩa "${card.meaningVi || card.meaning || ''}".`)
+        : issues.join(' ');
+      showDiffResult(issues.length === 0, localCorrected, shortNote);
+      return;
     }
+
+    fb.className = 'make-sentence-fb';
+    fb.textContent = '🤖 Đang kiểm tra câu...';
+    checkBtn.disabled = true;
+    ToeicStorage.askPaoAI(
+      `Kiểm tra câu tiếng Anh sau của người học dùng từ "${card.word}" (nghĩa: ${card.meaningVi || card.meaning || ''}):
+"${raw}"
+Chỉ dựa vào nghĩa của từ và ngữ pháp tiếng Anh (KHÔNG đổi sang ngữ cảnh khác, giữ nguyên ý người học).
+Trả về ĐÚNG 1 JSON hợp lệ (không markdown): {"ok":true/false,"corrected":"câu tiếng Anh chuẩn nhất theo đúng ý người học","note":"1 câu ngắn tiếng Việt giải thích lỗi nếu có, hoặc khen ngắn nếu đúng"}`
+    ).then((res) => {
+      checkBtn.disabled = false;
+      if (res.ok) {
+        try {
+          const jsonText = res.text.replace(/```json|```/g, '').trim();
+          const parsed = JSON.parse(jsonText);
+          showDiffResult(Boolean(parsed.ok), parsed.corrected || raw, parsed.note || '');
+          return;
+        } catch (_) {
+          fb.className = 'make-sentence-fb ok';
+          fb.textContent = res.text;
+          return;
+        }
+      }
+      showDiffResult(issues.length === 0, localCorrected, res.error || issues.join(' '));
+    });
   };
 
   checkBtn.onclick = evaluate;

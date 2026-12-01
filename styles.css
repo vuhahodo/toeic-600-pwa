@@ -1573,6 +1573,31 @@ html.dark .header-profile-pill.is-active-profile {
   border-left-color: var(--hard);
 }
 
+.diff-del {
+  background: rgba(244, 63, 94, 0.16);
+  color: var(--danger-hover);
+  text-decoration: line-through;
+  padding: 1px 4px;
+  border-radius: 5px;
+  margin: 0 1px;
+}
+
+.diff-add {
+  background: rgba(16, 185, 129, 0.18);
+  color: var(--success-hover);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 5px;
+  margin: 0 1px;
+}
+
+.make-sentence-note {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 .sync-row {
   margin-top: 10px;
   display: flex;
