@@ -107,6 +107,9 @@
 
   const DEFAULT_PC_URL = 'http://172.16.0.46:3000';
   const FIREBASE_DB_URL = 'https://toeic-ha-nhung-default-rtdb.asia-southeast1.firebasedatabase.app';
+  const FIREBASE_PROJECT_ID = 'toeic-ha-nhung';
+  const FIREBASE_AI_API_KEY = 'AIzaSyDQs9Kw2L-JfMjAn_erSy-tG-kHKh-USzs';
+  const GEMINI_KEY_STORAGE = 'toeic_gemini_key_v1';
   const CLOUD_PROFILE_KEY = 'toeic_cloud_profile_v1';
   const CLOUD_LAST_SYNC_KEY = 'toeic_cloud_last_sync_v1';
   let cloudSyncTimer = null;
@@ -949,6 +952,119 @@
     }, 1500);
   }
 
+  function getGeminiKey() {
+    return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+  }
+
+  function setGeminiKey(key) {
+    const cleaned = (key || '').trim();
+    if (cleaned) localStorage.setItem(GEMINI_KEY_STORAGE, cleaned);
+    else localStorage.removeItem(GEMINI_KEY_STORAGE);
+    return cleaned;
+  }
+
+  async function askPaoAI(promptText) {
+    const customKey = getGeminiKey();
+    const endpoint = customKey
+      ? `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(customKey)}`
+      : `https://firebasevertexai.googleapis.com/v1beta/projects/${FIREBASE_PROJECT_ID}/locations/global/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(FIREBASE_AI_API_KEY)}`;
+    try {
+      const res = await fetchWithTimeout(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: { temperature: 0.4, maxOutputTokens: 320 }
+        })
+      }, 12000);
+      if (!res.ok) {
+        return {
+          ok: false,
+          needsKey: res.status === 403 || res.status === 401,
+          error: res.status === 403
+            ? 'Cần dán Gemini API Key miễn phí (từ aistudio.google.com/apikey) vào mục Đồng bộ Cloud & AI.'
+            : `AI tạm bận (HTTP ${res.status})`
+        };
+      }
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (!text) return { ok: false, error: 'AI chưa trả về nội dung.' };
+      return { ok: true, text };
+    } catch (_) {
+      return { ok: false, error: 'Không có mạng hoặc AI không phản hồi.' };
+    }
+  }
+
+  function getPartnerId(myId) {
+    if (myId === 'ha') return 'nhung';
+    if (myId === 'nhung') return 'ha';
+    return '';
+  }
+
+  async function publishBuddyStatus(progress) {
+    const myId = getCloudProfile();
+    if (!myId || !progress) return;
+    const today = todayStr();
+    const todayMins = progress.dailyStats?.date === today
+      ? Math.floor((progress.dailyStats?.realSecondsToday || 0) / 60)
+      : 0;
+    const payload = {
+      id: myId,
+      todayMinutes: todayMins,
+      streak: Number(progress.streak?.current || 0),
+      petName: progress.pet?.current?.name || 'Pao',
+      updatedAt: new Date().toISOString()
+    };
+    try {
+      await fetchWithTimeout(`${FIREBASE_DB_URL}/buddy/${encodeURIComponent(myId)}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }, 4000);
+    } catch (_) {}
+  }
+
+  async function fetchBuddyStatus() {
+    const myId = getCloudProfile();
+    const partnerId = getPartnerId(myId);
+    if (!myId || !partnerId) return null;
+    try {
+      const [bRes, cRes] = await Promise.all([
+        fetchWithTimeout(`${FIREBASE_DB_URL}/buddy/${encodeURIComponent(partnerId)}.json`, {}, 4000),
+        fetchWithTimeout(`${FIREBASE_DB_URL}/cheers/${encodeURIComponent(myId)}.json`, {}, 4000)
+      ]);
+      const buddy = bRes.ok ? await bRes.json() : null;
+      const cheer = cRes.ok ? await cRes.json() : null;
+      return { myId, partnerId, buddy, cheer };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function sendBuddyCheer(message = 'Cố lên nhé! Hôm nay giữ chuỗi cùng Pao nào 🔥🐼') {
+    const myId = getCloudProfile();
+    const partnerId = getPartnerId(myId);
+    if (!myId || !partnerId) return { ok: false };
+    try {
+      const res = await fetchWithTimeout(`${FIREBASE_DB_URL}/cheers/${encodeURIComponent(partnerId)}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from: myId, message, sentAt: new Date().toISOString() })
+      }, 4000);
+      return { ok: res.ok };
+    } catch (_) {
+      return { ok: false };
+    }
+  }
+
+  async function clearBuddyCheer() {
+    const myId = getCloudProfile();
+    if (!myId) return;
+    try {
+      await fetchWithTimeout(`${FIREBASE_DB_URL}/cheers/${encodeURIComponent(myId)}.json`, { method: 'DELETE' }, 3000);
+    } catch (_) {}
+  }
+
   global.ToeicStorage = {
     isNative,
     DEFAULT_PC_URL,
@@ -962,6 +1078,13 @@
     getLastCloudSyncAt,
     syncCloudNow,
     scheduleCloudSync,
+    getGeminiKey,
+    setGeminiKey,
+    askPaoAI,
+    publishBuddyStatus,
+    fetchBuddyStatus,
+    sendBuddyCheer,
+    clearBuddyCheer,
     getPendingCount: () => readPendingQueue().length + readPendingBlocks().length,
     previewAnkiIntervals,
     isVocabDue,

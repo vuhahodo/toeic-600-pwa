@@ -3078,15 +3078,149 @@ async function runCloudSync(profileOverride = null, silent = false) {
   const res = await ToeicStorage.syncCloudNow(profileOverride);
   if (res.ok) {
     if (res.progress) progress = res.progress;
+    ToeicStorage.publishBuddyStatus(progress).catch(() => {});
     renderDashboard();
     renderMistakes();
     renderVocabView();
+    renderBuddyCard().catch(() => {});
     updateCloudSyncUI('Đã đồng bộ xong');
     if (!silent) showToast(`Đã đồng bộ hồ sơ ${formatProfileLabel(res.profileId)}!`);
   } else {
     updateCloudSyncUI(res.error);
     if (!silent) showToast(res.error);
   }
+}
+
+async function renderBuddyCard() {
+  const card = document.getElementById('buddyCard');
+  const titleEl = document.getElementById('buddyTitle');
+  const statsEl = document.getElementById('buddyStatsText');
+  const cheerBanner = document.getElementById('buddyCheerBanner');
+  const cheerText = document.getElementById('buddyCheerText');
+  if (!card || !titleEl || !statsEl) return;
+
+  const myProfile = ToeicStorage.getCloudProfile();
+  if (myProfile !== 'ha' && myProfile !== 'nhung') {
+    card.classList.add('hidden');
+    return;
+  }
+  card.classList.remove('hidden');
+  const partnerLabel = myProfile === 'ha' ? 'Nhung' : 'Hà';
+  titleEl.textContent = `Bạn học cùng: ${partnerLabel}`;
+
+  const data = await ToeicStorage.fetchBuddyStatus();
+  if (!data || !data.buddy) {
+    statsEl.textContent = `${partnerLabel} chưa đồng bộ hôm nay.`;
+  } else {
+    const mins = data.buddy.todayMinutes || 0;
+    const st = data.buddy.streak || 0;
+    statsEl.textContent = `Hôm nay: ${mins} phút • 🔥 Chuỗi ${st} ngày`;
+  }
+  if (cheerBanner && cheerText) {
+    if (data?.cheer?.message) {
+      cheerText.textContent = `💌 ${partnerLabel}: "${data.cheer.message}"`;
+      cheerBanner.classList.remove('hidden');
+    } else {
+      cheerBanner.classList.add('hidden');
+    }
+  }
+}
+
+const sendBuddyCheerBtn = document.getElementById('sendBuddyCheerBtn');
+if (sendBuddyCheerBtn) {
+  sendBuddyCheerBtn.addEventListener('click', async () => {
+    sendBuddyCheerBtn.disabled = true;
+    const res = await ToeicStorage.sendBuddyCheer();
+    sendBuddyCheerBtn.disabled = false;
+    showToast(res.ok ? 'Đã gửi lời cổ vũ!' : 'Không gửi được lời cổ vũ');
+  });
+}
+
+const dismissCheerBtn = document.getElementById('dismissCheerBtn');
+if (dismissCheerBtn) {
+  dismissCheerBtn.addEventListener('click', async () => {
+    const banner = document.getElementById('buddyCheerBanner');
+    if (banner) banner.classList.add('hidden');
+    await ToeicStorage.clearBuddyCheer();
+  });
+}
+
+const geminiKeyInput = document.getElementById('geminiKeyInput');
+const saveGeminiKeyBtn = document.getElementById('saveGeminiKeyBtn');
+if (geminiKeyInput) {
+  geminiKeyInput.value = ToeicStorage.getGeminiKey();
+}
+if (saveGeminiKeyBtn && geminiKeyInput) {
+  saveGeminiKeyBtn.addEventListener('click', () => {
+    ToeicStorage.setGeminiKey(geminiKeyInput.value);
+    showToast(geminiKeyInput.value.trim() ? 'Đã lưu Gemini API Key!' : 'Đã xóa Gemini API Key');
+  });
+}
+
+async function runPaoAiIntoBox(btnEl, boxEl, promptText) {
+  if (!boxEl) return;
+  if (btnEl) btnEl.disabled = true;
+  boxEl.classList.remove('hidden');
+  boxEl.textContent = '🐼 Pao đang suy nghĩ...';
+  const res = await ToeicStorage.askPaoAI(promptText);
+  if (btnEl) btnEl.disabled = false;
+  boxEl.textContent = res.ok ? res.text : `⚠️ ${res.error}`;
+}
+
+const askAiVocabBtn = document.getElementById('askAiVocabBtn');
+if (askAiVocabBtn) {
+  askAiVocabBtn.addEventListener('click', () => {
+    const word = document.getElementById('cardWord')?.textContent?.trim();
+    const meaning = document.getElementById('cardMeaning')?.textContent?.trim();
+    if (!word || word === '—') return;
+    runPaoAiIntoBox(
+      askAiVocabBtn,
+      document.getElementById('paoAiVocabBox'),
+      `Đặt 1 câu tiếng Anh ngắn theo ngữ cảnh văn phòng TOEIC dùng từ "${word}" (nghĩa: ${meaning}) và dịch tiếng Việt bên dưới. Trả lời thật ngắn gọn trong 2 dòng.`
+    );
+  });
+}
+
+const sessAskAiVocabBtn = document.getElementById('sessAskAiVocabBtn');
+if (sessAskAiVocabBtn) {
+  sessAskAiVocabBtn.addEventListener('click', () => {
+    const word = document.getElementById('sessCardWord')?.textContent?.trim();
+    const meaning = document.getElementById('sessCardMeaning')?.textContent?.trim();
+    if (!word || word === '—') return;
+    runPaoAiIntoBox(
+      sessAskAiVocabBtn,
+      document.getElementById('sessPaoAiVocabBox'),
+      `Đặt 1 câu tiếng Anh ngắn theo ngữ cảnh văn phòng TOEIC dùng từ "${word}" (nghĩa: ${meaning}) và dịch tiếng Việt bên dưới. Trả lời thật ngắn gọn trong 2 dòng.`
+    );
+  });
+}
+
+const askAiGrammarBtn = document.getElementById('askAiGrammarBtn');
+if (askAiGrammarBtn) {
+  askAiGrammarBtn.addEventListener('click', () => {
+    const qText = document.getElementById('quizQuestionText')?.textContent?.trim();
+    const fb = document.getElementById('feedbackExplain')?.textContent?.trim();
+    if (!qText) return;
+    runPaoAiIntoBox(
+      askAiGrammarBtn,
+      document.getElementById('paoAiGrammarBox'),
+      `Giải thích ngắn gọn bằng tiếng Việt (tối đa 3 gạch đầu dòng) mẹo làm nhanh câu TOEIC Part 5 sau:\n"${qText}"\nGợi ý có sẵn: ${fb || ''}`
+    );
+  });
+}
+
+const askAiMistakeBtn = document.getElementById('askAiMistakeBtn');
+if (askAiMistakeBtn) {
+  askAiMistakeBtn.addEventListener('click', () => {
+    const qText = document.getElementById('mistakeRetryQuestion')?.textContent?.trim();
+    const fb = document.getElementById('mistakeRetryFbExplain')?.textContent?.trim();
+    if (!qText) return;
+    runPaoAiIntoBox(
+      askAiMistakeBtn,
+      document.getElementById('paoAiMistakeBox'),
+      `Giải thích ngắn gọn bằng tiếng Việt (tối đa 3 gạch đầu dòng) cách tránh sai lại câu TOEIC Part 5 sau:\n"${qText}"\nGợi ý có sẵn: ${fb || ''}`
+    );
+  });
 }
 
 document.querySelectorAll('.cloud-profile-pick').forEach((btn) => {
