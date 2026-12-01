@@ -1977,28 +1977,80 @@ html.dark .header-profile-pill.is-active-profile {
 }
 
 /* Bố cục rộng hơn và cân đối 2 cột trên Desktop (>= 1024px) */
+@media (min-width: 768px) {
+  .header-inner,
+  .main-nav,
+  .container {
+    max-width: 880px;
+  }
+
+  .dash-hero.dash-hero-modern {
+    padding: 24px 26px;
+  }
+
+  .hero-headline {
+    font-size: 1.6rem;
+  }
+
+  .hero-cta-area {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .btn-hero-primary {
+    width: auto;
+    min-width: 240px;
+    padding: 12px 24px;
+  }
+
+  .hero-mode-row {
+    width: auto;
+    min-width: 290px;
+  }
+
+  .topic-list,
+  .resource-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .flashcard-wrap,
+  #grammarDetailView,
+  #minitestQuizArea,
+  #minitestStartBox,
+  #minitestResultBox {
+    max-width: 760px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
 @media (min-width: 1024px) {
 
   .header-inner,
   .main-nav,
   .container {
-    max-width: 960px;
+    max-width: 1040px;
   }
 
   #tabDashboard:not(.hidden) {
     display: grid;
-    grid-template-columns: 1.2fr 0.85fr;
+    grid-template-columns: 1.18fr 0.82fr;
     gap: 16px;
     align-items: start;
   }
 
-  #tabDashboard .dash-hero {
+  #tabDashboard .dash-hero,
+  #tabDashboard #cloudProfileBanner,
+  #tabDashboard #dashStreakRescueBanner,
+  #tabDashboard #dashReminderNudge {
     grid-column: 1 / -1;
   }
 
   #tabDashboard .dash-week-card,
-  #tabDashboard #dashStreakRescueBanner,
-  #tabDashboard #dashReminderNudge,
   #tabDashboard #studyReminderCard,
   #tabDashboard #pcSyncCard {
     grid-column: 1;
@@ -2006,8 +2058,10 @@ html.dark .header-profile-pill.is-active-profile {
 
   #tabDashboard #petCard,
   #tabDashboard #petDisabledBar,
+  #tabDashboard #buddyCard,
   #tabDashboard .dash-progress-grid,
-  #tabDashboard>section.dash-card:not(#studyReminderCard):not(#pcSyncCard):not(#petCard):not(.dash-week-card) {
+  #tabDashboard .dash-compact-details,
+  #tabDashboard>section.dash-card:not(#studyReminderCard):not(#pcSyncCard):not(#petCard):not(#buddyCard):not(.dash-week-card) {
     grid-column: 2;
   }
 }
