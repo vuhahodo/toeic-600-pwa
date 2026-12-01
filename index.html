@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
   <script>
     if (localStorage.getItem('toeic_dark_mode') === 'true') {
       document.documentElement.classList.add('dark');
@@ -32,7 +32,7 @@
       </button>
     </div>
     <nav class="main-nav" aria-label="Điều hướng chính">
-      <button class="nav-tab active" data-tab="dashboard" type="button">Tổng quan<span id="navBadgeDash" class="task-dot hidden" aria-hidden="true"></span></button>
+      <button class="nav-tab active" data-tab="dashboard" type="button">Tổng quan</button>
       <button class="nav-tab" data-tab="vocab" type="button">Flashcard<span id="navBadgeVocab" class="task-badge hidden" aria-hidden="true"></span></button>
       <button class="nav-tab" data-tab="grammar" type="button">Part 5<span id="navBadgePart5" class="task-dot hidden" aria-hidden="true"></span></button>
       <button class="nav-tab" data-tab="mistakes" type="button">Sổ lỗi<span id="navBadgeMistakes" class="task-badge hidden" aria-hidden="true"></span></button>
@@ -70,10 +70,11 @@
             </div>
           </div>
           <ul id="dashTodoList" class="todo-list" style="margin-top:10px;"></ul>
-          <div class="actions-row" style="margin-top:12px;flex-wrap:wrap;">
-            <button id="goFlashcardBtn" class="btn btn-secondary btn-sm" type="button">Kho Flashcard</button>
-            <button id="goGrammarBtn" class="btn btn-secondary btn-sm" type="button">12 Chủ điểm Part 5</button>
-            <button id="goMistakesBtn" class="btn btn-secondary btn-sm" type="button">Sổ lỗi</button>
+          <div class="dash-quick-links">
+            <span class="label-sm">Mở nhanh:</span>
+            <button id="goFlashcardBtn" class="btn-tts" type="button">Flashcard</button>
+            <button id="goGrammarBtn" class="btn-tts" type="button">Part 5</button>
+            <button id="goMistakesBtn" class="btn-tts" type="button">Sổ lỗi</button>
           </div>
         </div>
       </section>
