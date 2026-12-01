@@ -15,7 +15,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="styles.css?v=29" />
   <script>
     if (localStorage.getItem('toeic_dark_mode') === 'true') {
       document.documentElement.classList.add('dark');
@@ -336,17 +336,6 @@
             <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
           </div>
 
-          <details class="dash-sub-details" style="margin-bottom:8px;">
-            <summary class="label-sm" style="cursor:pointer;">Gia sư AI Pao (tùy chọn, cần API Key) ▾</summary>
-            <div style="margin-top:8px;">
-              <div class="sync-row" style="margin-top:0;margin-bottom:6px;">
-                <input id="geminiKeyInput" type="password" placeholder="Dán Gemini API Key (aistudio.google.com/apikey)" autocomplete="off" />
-                <button id="saveGeminiKeyBtn" class="btn btn-secondary btn-sm" type="button">Lưu Key</button>
-              </div>
-              <p class="muted-text" style="margin:0;font-size:0.8rem;">Lấy key miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> (tạo project mới).</p>
-            </div>
-          </details>
-
           <details class="dash-sub-details">
             <summary class="label-sm" style="cursor:pointer;">Đồng bộ Wi-Fi khi bật PC (tùy chọn) ▾</summary>
             <div style="margin-top:8px;">
@@ -432,10 +421,6 @@
               <button id="sessMnemonicToggleBtn" class="mnemonic-toggle" type="button" aria-expanded="false">💡 Xem mẹo
                 nhớ</button>
               <div id="sessMnemonicContent" class="mnemonic-content hidden"></div>
-            </div>
-            <div class="ai-feature-wrap hidden" style="margin-top:10px;">
-              <button id="sessAskAiVocabBtn" class="btn-tts" type="button">✨ Pao đặt câu TOEIC (AI)</button>
-              <div id="sessPaoAiVocabBox" class="feedback-box hidden" style="margin-top:8px;"></div>
             </div>
           </div>
         </div>
@@ -629,10 +614,6 @@
                 nhớ</button>
               <div id="mnemonicContent" class="mnemonic-content hidden"></div>
             </div>
-            <div class="ai-feature-wrap hidden" style="margin-top:10px;">
-              <button id="askAiVocabBtn" class="btn-tts" type="button">✨ Pao đặt câu TOEIC (AI)</button>
-              <div id="paoAiVocabBox" class="feedback-box hidden" style="margin-top:8px;"></div>
-            </div>
           </div>
         </div>
 
@@ -721,10 +702,6 @@
             <div id="feedbackTitle" class="feedback-title"></div>
             <p id="feedbackExplain" class="feedback-explain"></p>
             <div id="quizFeedbackExtras" class="feedback-extras hidden"></div>
-            <div class="ai-feature-wrap hidden" style="margin-top:8px;">
-              <button id="askAiGrammarBtn" class="btn-tts" type="button">✨ Hỏi Pao giải thích sâu (AI)</button>
-              <div id="paoAiGrammarBox" class="muted-text hidden" style="margin-top:6px;white-space:pre-line;"></div>
-            </div>
           </div>
 
           <div class="quiz-nav-row">
@@ -778,10 +755,6 @@
         <div id="mistakeRetryFeedback" class="feedback-box hidden">
           <div id="mistakeRetryFbTitle" class="feedback-title"></div>
           <p id="mistakeRetryFbExplain" class="feedback-explain"></p>
-          <div class="ai-feature-wrap hidden" style="margin-top:8px;">
-            <button id="askAiMistakeBtn" class="btn-tts" type="button">✨ Hỏi Pao giải thích sâu (AI)</button>
-            <div id="paoAiMistakeBox" class="muted-text hidden" style="margin-top:6px;white-space:pre-line;"></div>
-          </div>
         </div>
         <div class="quiz-nav-row">
           <span></span>
@@ -917,7 +890,7 @@
   <script src="pet.js?v=9"></script>
   <script src="grammar-ui.js?v=7"></script>
   <script src="reminders.bundle.js?v=1"></script>
-  <script src="app.js?v=29"></script>
+  <script src="app.js?v=30"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

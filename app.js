@@ -3040,13 +3040,6 @@ const cloudSyncStatusText = document.getElementById('cloudSyncStatusText');
 const syncCloudNowBtn = document.getElementById('syncCloudNowBtn');
 const headerProfilePill = document.getElementById('headerProfilePill');
 
-function syncAiButtonsVisibility() {
-  const hasKey = Boolean(ToeicStorage.getGeminiKey());
-  document.querySelectorAll('.ai-feature-wrap').forEach((el) => {
-    el.classList.toggle('hidden', !hasKey);
-  });
-}
-
 if (headerProfilePill) {
   headerProfilePill.addEventListener('click', () => {
     if (pcSyncBody && toggleSyncCardBtn) {
@@ -3169,86 +3162,6 @@ if (dismissCheerBtn) {
   });
 }
 
-const geminiKeyInput = document.getElementById('geminiKeyInput');
-const saveGeminiKeyBtn = document.getElementById('saveGeminiKeyBtn');
-if (geminiKeyInput) {
-  geminiKeyInput.value = ToeicStorage.getGeminiKey();
-  syncAiButtonsVisibility();
-}
-if (saveGeminiKeyBtn && geminiKeyInput) {
-  saveGeminiKeyBtn.addEventListener('click', () => {
-    ToeicStorage.setGeminiKey(geminiKeyInput.value);
-    syncAiButtonsVisibility();
-    showToast(geminiKeyInput.value.trim() ? 'Đã lưu Gemini API Key!' : 'Đã xóa Gemini API Key');
-  });
-}
-
-async function runPaoAiIntoBox(btnEl, boxEl, promptText) {
-  if (!boxEl) return;
-  if (btnEl) btnEl.disabled = true;
-  boxEl.classList.remove('hidden');
-  boxEl.textContent = '🐼 Pao đang suy nghĩ...';
-  const res = await ToeicStorage.askPaoAI(promptText);
-  if (btnEl) btnEl.disabled = false;
-  boxEl.textContent = res.ok ? res.text : `⚠️ ${res.error}`;
-}
-
-const askAiVocabBtn = document.getElementById('askAiVocabBtn');
-if (askAiVocabBtn) {
-  askAiVocabBtn.addEventListener('click', () => {
-    const word = document.getElementById('cardWord')?.textContent?.trim();
-    const meaning = document.getElementById('cardMeaning')?.textContent?.trim();
-    if (!word || word === '—') return;
-    runPaoAiIntoBox(
-      askAiVocabBtn,
-      document.getElementById('paoAiVocabBox'),
-      `Đặt 1 câu tiếng Anh ngắn theo ngữ cảnh văn phòng TOEIC dùng từ "${word}" (nghĩa: ${meaning}) và dịch tiếng Việt bên dưới. Trả lời thật ngắn gọn trong 2 dòng.`
-    );
-  });
-}
-
-const sessAskAiVocabBtn = document.getElementById('sessAskAiVocabBtn');
-if (sessAskAiVocabBtn) {
-  sessAskAiVocabBtn.addEventListener('click', () => {
-    const word = document.getElementById('sessCardWord')?.textContent?.trim();
-    const meaning = document.getElementById('sessCardMeaning')?.textContent?.trim();
-    if (!word || word === '—') return;
-    runPaoAiIntoBox(
-      sessAskAiVocabBtn,
-      document.getElementById('sessPaoAiVocabBox'),
-      `Đặt 1 câu tiếng Anh ngắn theo ngữ cảnh văn phòng TOEIC dùng từ "${word}" (nghĩa: ${meaning}) và dịch tiếng Việt bên dưới. Trả lời thật ngắn gọn trong 2 dòng.`
-    );
-  });
-}
-
-const askAiGrammarBtn = document.getElementById('askAiGrammarBtn');
-if (askAiGrammarBtn) {
-  askAiGrammarBtn.addEventListener('click', () => {
-    const qText = document.getElementById('quizQuestionText')?.textContent?.trim();
-    const fb = document.getElementById('feedbackExplain')?.textContent?.trim();
-    if (!qText) return;
-    runPaoAiIntoBox(
-      askAiGrammarBtn,
-      document.getElementById('paoAiGrammarBox'),
-      `Giải thích ngắn gọn bằng tiếng Việt (tối đa 3 gạch đầu dòng) mẹo làm nhanh câu TOEIC Part 5 sau:\n"${qText}"\nGợi ý có sẵn: ${fb || ''}`
-    );
-  });
-}
-
-const askAiMistakeBtn = document.getElementById('askAiMistakeBtn');
-if (askAiMistakeBtn) {
-  askAiMistakeBtn.addEventListener('click', () => {
-    const qText = document.getElementById('mistakeRetryQuestion')?.textContent?.trim();
-    const fb = document.getElementById('mistakeRetryFbExplain')?.textContent?.trim();
-    if (!qText) return;
-    runPaoAiIntoBox(
-      askAiMistakeBtn,
-      document.getElementById('paoAiMistakeBox'),
-      `Giải thích ngắn gọn bằng tiếng Việt (tối đa 3 gạch đầu dòng) cách tránh sai lại câu TOEIC Part 5 sau:\n"${qText}"\nGợi ý có sẵn: ${fb || ''}`
-    );
-  });
-}
-
 // ---------- TRỢ LÝ PAO COACH (GIAI ĐOẠN 1) ----------
 const paoCoachFab = document.getElementById('paoCoachFab');
 const paoCoachModal = document.getElementById('paoCoachModal');
@@ -3286,7 +3199,6 @@ if (paoCoachModal) {
 
 async function runPaoCoach(mode) {
   if (!paoCoachOutput || !progress) return;
-  const hasKey = Boolean(ToeicStorage.getGeminiKey());
   if (paoCoachQuickAction) paoCoachQuickAction.classList.add('hidden');
 
   const showJump = (tab, label) => {
@@ -3313,16 +3225,7 @@ async function runPaoCoach(mode) {
     }
 
     const localLines = stubborn.map((s) => `• ${s.word} (${s.meaning}) — Hộp ${s.box}${s.mnemonic ? ` • Mẹo: ${s.mnemonic}` : ''}`).join('\n');
-    if (!hasKey) {
-      paoCoachOutput.textContent = `🧠 Top từ cần chú ý nhất của bạn:\n${localLines}\n\n💡 Mẹo: Nếu muốn Pao AI tạo câu chuyện liên tưởng & cặp từ dễ nhầm TOEIC cho các từ này, dán Gemini Key miễn phí vào Đồng bộ Cloud & Sao lưu.`;
-      showJump('vocab', '👉 Ôn Flashcard ngay →');
-      return;
-    }
-    paoCoachOutput.textContent = '🐼 Pao đang phân tích từ hay quên...';
-    const res = await ToeicStorage.askPaoAI(
-      `Với người học TOEIC Giai đoạn 1, hãy tạo mẹo nhớ 1 dòng hoặc chỉ ra cặp từ dễ nhầm TOEIC cho mỗi từ sau (ngắn gọn bằng tiếng Việt):\n${stubborn.map((s) => `${s.word} (${s.meaning})`).join(', ')}`
-    );
-    paoCoachOutput.textContent = res.ok ? res.text : `🧠 Top từ cần chú ý:\n${localLines}\n\n⚠️ ${res.error}`;
+    paoCoachOutput.textContent = `🧠 Top từ cần chú ý nhất của bạn:\n${localLines}`;
     showJump('vocab', '👉 Ôn Flashcard ngay →');
     return;
   }
@@ -3341,18 +3244,7 @@ async function runPaoCoach(mode) {
     });
     const topTopics = Object.entries(topicCounts).sort((a, b) => b[1] - a[1]).slice(0, 3);
     const sample = dueMistakes[0];
-    const localSummary = `🎯 Bạn đang có ${dueMistakes.length} câu cần làm lại, nhiều nhất ở:\n${topTopics.map(([t, c]) => `• ${t}: ${c} câu`).join('\n')}\n\nVí dụ câu cần chú ý:\n"${sample.question}"\n→ Bạn chọn: ${sample.userAnswer} | Đúng: ${sample.correctAnswer}`;
-
-    if (!hasKey) {
-      paoCoachOutput.textContent = localSummary;
-      showJump('mistakes', '👉 Vào mục Cần ôn ngay →');
-      return;
-    }
-    paoCoachOutput.textContent = '🐼 Pao đang soi bẫy câu sai...';
-    const res = await ToeicStorage.askPaoAI(
-      `Chỉ ra đúng 1 cái bẫy khiến người học chọn "${sample.userAnswer}" thay vì "${sample.correctAnswer}" trong câu TOEIC Part 5 sau, và 1 mẹo nhận biết nhanh (tối đa 3 dòng tiếng Việt):\n"${sample.question}"\nGiải thích: ${sample.explanation || ''}`
-    );
-    paoCoachOutput.textContent = res.ok ? `${localSummary}\n\n✨ Phân tích Pao:\n${res.text}` : `${localSummary}\n\n⚠️ ${res.error}`;
+    paoCoachOutput.textContent = `🎯 Bạn đang có ${dueMistakes.length} câu cần làm lại, nhiều nhất ở:\n${topTopics.map(([t, c]) => `• ${t}: ${c} câu`).join('\n')}\n\nVí dụ câu cần chú ý:\n"${sample.question}"\n→ Bạn chọn: ${sample.userAnswer} | Đúng: ${sample.correctAnswer}`;
     showJump('mistakes', '👉 Vào mục Cần ôn ngay →');
     return;
   }
@@ -3374,16 +3266,7 @@ async function runPaoCoach(mode) {
   const lastTest = tests.length > 0 ? `${tests[tests.length - 1].score}/30` : 'chưa làm';
 
   const localPlan = `📈 Tình hình Giai đoạn 1:\n• Từ thuộc (Hộp 4–5): ${mastered}/${totalVocab} (${masteredPct}% / mục tiêu 80%)\n• Mini Test gần nhất: ${lastTest} (mục tiêu ≥ 22/30 × 2 lần)\n• Chủ điểm yếu: ${weakTopics.length ? weakTopics.join(', ') : 'Chưa có chủ điểm dưới 70%'}`;
-
-  if (!hasKey) {
-    paoCoachOutput.textContent = `${localPlan}\n\n👉 Gợi ý 3 ngày tới:\n1. Dọn hết câu Cần ôn mỗi ngày.\n2. Ôn chủ điểm yếu nhất trong Part 5.\n3. Khi tự tin làm lại Mini Test 30 câu.`;
-    return;
-  }
-  paoCoachOutput.textContent = '🐼 Pao đang lập kế hoạch 3 ngày tới...';
-  const res = await ToeicStorage.askPaoAI(
-    `Người học TOEIC Giai đoạn 1 có số liệu: thuộc ${mastered}/${totalVocab} từ (${masteredPct}%, mục tiêu 80%), Mini Test gần nhất ${lastTest} (mục tiêu >=22/30 2 lần), chủ điểm yếu: ${weakTopics.join(', ') || 'không'}. Hãy chốt đúng 3 gạch đầu dòng ngắn gọn việc cần làm trong 3 ngày tới bằng tiếng Việt.`
-  );
-  paoCoachOutput.textContent = res.ok ? `${localPlan}\n\n✨ Kế hoạch Pao gợi ý:\n${res.text}` : `${localPlan}\n\n⚠️ ${res.error}`;
+  paoCoachOutput.textContent = `${localPlan}\n\n👉 Gợi ý 3 ngày tới:\n1. Dọn hết câu Cần ôn mỗi ngày.\n2. Ôn chủ điểm yếu nhất trong Part 5.\n3. Khi tự tin làm lại Mini Test 30 câu.`;
 }
 
 if (coachStubbornWordsBtn) coachStubbornWordsBtn.addEventListener('click', () => runPaoCoach('stubborn'));
@@ -4366,9 +4249,7 @@ async function init() {
     renderDashboard();
     updateSyncStatusUI();
     updateCloudSyncUI();
-    ToeicStorage.fetchRemoteConfig().then((cfg) => {
-      if (cfg?.geminiKey) syncAiButtonsVisibility();
-    }).catch(() => {});
+    ToeicStorage.fetchRemoteConfig().catch(() => {});
     if (ToeicStorage.getCloudProfile()) {
       runCloudSync(null, true);
     }
