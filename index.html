@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
   <script>
     if (localStorage.getItem('toeic_dark_mode') === 'true') {
       document.documentElement.classList.add('dark');
@@ -78,6 +78,19 @@
         </div>
       </section>
 
+      <div id="dashStreakRescueBanner" class="reminder-banner hidden" role="status" aria-live="polite">
+        <div class="reminder-banner-copy">
+          <strong>🔥🐾 Mochi nhắc nhẹ</strong>
+          <p id="dashStreakRescueText">Sắp mất chuỗi rồi! Dành 3 phút ôn nhanh giữ lửa nha~</p>
+        </div>
+        <button id="dashStreakRescueStartBtn" class="btn btn-primary btn-sm" type="button">Ôn 3 phút</button>
+      </div>
+
+      <div id="dashReminderNudge" class="reminder-nudge hidden">
+        <span>🐾 Bật nhắc học để Mochi ghé gọi bạn đúng giờ.</span>
+        <button id="openReminderSettingsBtn" class="btn btn-secondary btn-sm" type="button">Chọn giờ</button>
+      </div>
+
       <!-- Study Companion: Bạn đồng hành học tập (hiển thị ngay trên màn hình đầu) -->
       <section class="dash-card pet-card" id="petCard">
         <div class="pet-row">
@@ -119,19 +132,19 @@
         <button id="petRestoreBtn" class="btn-tts" type="button">🥚 Bật lại Bạn đồng hành học tập</button>
       </div>
 
-      <section class="dash-card" id="studyReminderCard">
+            <section class="dash-card" id="studyReminderCard">
         <h3>Nhắc mình học</h3>
-        <p class="muted-text">Chọn ngày và giờ học quen thuộc. Trên Android, app sẽ nhắc một lần vào những ngày bạn chọn và bỏ qua ngày đã học.</p>
+        <p class="muted-text">Chọn giờ và ngày học quen thuộc. Android sẽ tự bỏ qua ngày bạn đã học và có thể nhắc cứu chuỗi vào buổi tối.</p>
         <div id="reminderNativeControls" class="hidden">
-          <label style="display:flex;align-items:center;gap:8px;margin:10px 0;">
+          <label class="reminder-setting-row">
             <input id="reminderEnabled" type="checkbox" />
             Bật nhắc học trên thiết bị này
           </label>
           <div id="reminderScheduleFields" class="hidden">
-            <label for="reminderTime" class="label-sm">Giờ nhắc</label>
-            <input id="reminderTime" type="time" value="20:00" style="display:block;margin:6px 0 12px;" />
-            <div class="label-sm" style="margin-bottom:6px;">Ngày học</div>
-            <div style="display:flex;flex-wrap:wrap;gap:10px 14px;margin-bottom:12px;">
+            <label for="reminderTime" class="label-sm">Giờ nhắc chính</label>
+            <input id="reminderTime" class="reminder-time-input" type="time" value="20:00" />
+            <div class="label-sm reminder-days-heading">Ngày học</div>
+            <div class="reminder-days">
               <label><input class="reminder-day" data-reminder-day="2" type="checkbox" checked /> T2</label>
               <label><input class="reminder-day" data-reminder-day="3" type="checkbox" checked /> T3</label>
               <label><input class="reminder-day" data-reminder-day="4" type="checkbox" checked /> T4</label>
@@ -140,11 +153,35 @@
               <label><input class="reminder-day" data-reminder-day="7" type="checkbox" /> T7</label>
               <label><input class="reminder-day" data-reminder-day="1" type="checkbox" /> CN</label>
             </div>
+
+            <div class="reminder-rescue-setting">
+              <label class="reminder-setting-row">
+                <input id="reminderRescueEnabled" type="checkbox" checked />
+                Nhắc cứu chuỗi buổi tối
+              </label>
+              <div id="reminderRescueFields">
+                <label for="reminderRescueTime" class="label-sm">Giờ nhắc cứu chuỗi</label>
+                <input id="reminderRescueTime" class="reminder-time-input" type="time" value="21:30" />
+                <p class="muted-text reminder-help">Chỉ gửi nếu hôm đó bạn vẫn chưa học. Giờ cứu chuỗi cần sau giờ nhắc chính.</p>
+              </div>
+            </div>
           </div>
-          <button id="saveStudyReminderBtn" class="btn btn-primary btn-sm" type="button">Lưu lịch nhắc</button>
+          <div class="actions-row reminder-actions">
+            <button id="saveStudyReminderBtn" class="btn btn-primary btn-sm" type="button">Lưu lịch nhắc</button>
+            <button id="testStudyReminderBtn" class="btn btn-secondary btn-sm" type="button">Thử thông báo (5s)</button>
+          </div>
           <p id="studyReminderStatus" class="muted-text" role="status" aria-live="polite">Chưa bật lịch nhắc.</p>
         </div>
-        <p id="reminderWebInfo" class="muted-text hidden">Bản cài trên iPhone vẫn học được như app và hỗ trợ offline. Thông báo nền cho iPhone cần dịch vụ Web Push; GitHub Pages hiện là bản web tĩnh.</p>
+
+        <div id="reminderWebInfo" class="hidden">
+          <p class="muted-text">Safari trên GitHub Pages không gửi thông báo nền tự động. Bạn có thể thêm nhắc lặp hằng ngày vào Lịch iPhone bằng file .ics.</p>
+          <label class="reminder-ics-time-row" for="reminderIcsTime">
+            Giờ nhắc trong Lịch
+            <input id="reminderIcsTime" class="reminder-time-input" type="time" value="20:00" />
+          </label>
+          <button id="downloadReminderIcsBtn" class="btn btn-primary btn-sm" type="button">Thêm nhắc hằng ngày vào Lịch iPhone (.ics)</button>
+          <p id="reminderIcsStatus" class="muted-text" role="status" aria-live="polite">Lịch sẽ lặp mỗi ngày và nhắc đúng giờ đã chọn.</p>
+        </div>
       </section>
 
       <section class="dash-progress-grid">
@@ -646,7 +683,7 @@
   <script src="pet.js?v=7"></script>
   <script src="grammar-ui.js?v=7"></script>
   <script src="reminders.bundle.js?v=1"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

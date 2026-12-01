@@ -1426,3 +1426,118 @@ html.dark .mnemonic-badge {
 }
 
 
+
+
+/* Study reminders and Mochi rescue banners */
+.reminder-banner,
+.reminder-nudge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.reminder-banner {
+  border-color: var(--hard);
+  background: var(--surface-alt);
+}
+
+.reminder-banner-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.reminder-banner-copy p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+}
+
+.reminder-nudge {
+  padding: 10px 14px;
+  background: var(--surface-alt);
+  box-shadow: none;
+  font-size: 0.9rem;
+}
+
+.reminder-setting-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+.reminder-time-input {
+  display: block;
+  margin: 6px 0 12px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-alt);
+  color: var(--text);
+  font: inherit;
+}
+
+.reminder-days-heading {
+  margin-bottom: 6px;
+}
+
+.reminder-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.reminder-rescue-setting {
+  margin-top: 10px;
+  padding: 8px 12px 2px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-alt);
+}
+
+.reminder-help {
+  margin: 2px 0 10px;
+}
+
+.reminder-actions {
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.reminder-ics-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0 14px;
+}
+
+.reminder-ics-time-row .reminder-time-input {
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .reminder-banner,
+  .reminder-nudge {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .reminder-banner .btn,
+  .reminder-nudge .btn,
+  #downloadReminderIcsBtn {
+    width: 100%;
+  }
+
+  .reminder-ics-time-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
