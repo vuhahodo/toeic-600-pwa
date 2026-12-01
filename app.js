@@ -1610,6 +1610,7 @@ let sessIsGuessing = false;
 let sessRetryUsed = false;
 let sessCombo = 0;
 let sessLastQuestionId = null;
+let sessSpellCurrentWord = '';
 let sessRuntime = {
   sessionId: null,
   mode: 'daily',
@@ -1659,18 +1660,29 @@ function updateSessionTimerUI() {
     sessionTimerBadge.classList.toggle('done', reached);
     if (reached && !sessRuntime.milestoneShown && !sessRuntime.milestoneDismissed && sessDoneBox.classList.contains('hidden')) {
       sessRuntime.milestoneShown = true;
+      if (progress.activeSession) {
+        progress.activeSession.milestoneShown = true;
+        progress.activeSession.elapsedMs = getCurrentSessionElapsedSeconds() * 1000;
+        ToeicStorage.saveProgress(progress).catch(() => {});
+      }
       if (sessionTimeMilestoneText) {
         sessionTimeMilestoneText.textContent = mode === 'busy'
           ? '🎉 Chúc mừng! Bạn đã học đủ 5 phút rồi — bấm để kết thúc ngay hoặc làm nốt câu này.'
-          : '🔥 Chúc mừng! Bạn đã học đủ 30 phút Tăng tốc rồi!';
+          : '🔥 Chúc mừng! Bạn đã học đủ 30 phút Tăng tốc rồi — bấm để kết thúc hoặc làm tiếp!';
       }
       if (sessionTimeMilestoneBanner) sessionTimeMilestoneBanner.classList.remove('hidden');
-      showToast(mode === 'busy' ? '🎉 Đủ 5 phút rồi! Giữ vững phong độ nhé!' : '🔥 Chúc mừng bạn đã đạt mốc 30 phút Tăng tốc!');
     }
   } else {
     sessionTimerBadge.classList.remove('done');
     sessionTimerBadge.textContent = `⏱ ${formatSeconds(elapsedSec)}`;
   }
+}
+
+function setSessionNextBtnState(btn, isLast, normalText) {
+  if (!btn) return;
+  btn.textContent = isLast ? '🎉 Hoàn thành & Chúc mừng (Enter) →' : normalText;
+  btn.classList.toggle('btn-primary', !isLast);
+  btn.classList.toggle('btn-success', isLast);
 }
 
 function showSessionCompletionScreen(modeOverride) {
@@ -1833,10 +1845,16 @@ async function startGuidedSession(mode = 'daily', forceNew = false) {
       resumedAtMs: Date.now(),
       answeredQuestions: Number(activeSess.answeredQuestions || 0),
       correctQuestions: Number(activeSess.correctQuestions || 0),
-      milestoneShown: false,
-      milestoneDismissed: false
+      milestoneShown: Boolean(activeSess.milestoneShown),
+      milestoneDismissed: Boolean(activeSess.milestoneDismissed)
     };
-    if (sessionTimeMilestoneBanner) sessionTimeMilestoneBanner.classList.add('hidden');
+    if (sessionTimeMilestoneBanner) {
+      if (sessRuntime.milestoneShown && !sessRuntime.milestoneDismissed && getSessionTargetSeconds(sessRuntime.mode) > 0) {
+        sessionTimeMilestoneBanner.classList.remove('hidden');
+      } else {
+        sessionTimeMilestoneBanner.classList.add('hidden');
+      }
+    }
 
     tabDashboard.classList.add('hidden');
     sessionPlayerView.classList.remove('hidden');
@@ -1870,6 +1888,7 @@ function renderSessionItem() {
     sessSpellBox.classList.remove('hidden');
     const v = item.data;
     sessSpellAnswered = false;
+    sessSpellCurrentWord = v.word || '';
     sessSpellPos.textContent = `(${v.pos})`;
     sessSpellMeaning.textContent = v.meaning;
     sessSpellHint.textContent = maskWordHint(v.word);
@@ -2064,9 +2083,7 @@ async function handleSessionQuestionChoice(letter, correctLetter, item, btnIdx) 
       ? (isLastItem ? 'Chính xác! 🎉 (Câu cuối — bấm bên dưới để hoàn thành!)' : 'Chính xác! 🎉')
       : `Chưa đúng — Đáp án là ${correctLetter}. ${q.options[correctLetter]}${isLastItem ? ' (Câu cuối)' : ''}`;
     sessQFbExplain.textContent = q.explanation || '';
-    if (sessQNextBtn) {
-      sessQNextBtn.textContent = isLastItem ? '🎉 Hoàn thành & Chúc mừng (Enter) →' : 'Câu tiếp (Enter) →';
-    }
+    setSessionNextBtnState(sessQNextBtn, isLastItem, 'Câu tiếp (Enter) →');
     sessQNextDock.classList.remove('hidden');
     return;
   }
@@ -2180,9 +2197,7 @@ async function handleSessionQuestionChoice(letter, correctLetter, item, btnIdx) 
     sessPinMistakeBtn.classList.remove('hidden');
     sessPinMistakeBtn.textContent = '📌 Mai hỏi lại mình câu này';
   }
-  if (sessQNextBtn) {
-    sessQNextBtn.textContent = isLastItem ? '🎉 Hoàn thành & Chúc mừng (Enter) →' : 'Câu tiếp (Enter) →';
-  }
+  setSessionNextBtnState(sessQNextBtn, isLastItem, 'Câu tiếp (Enter) →');
   sessQNextDock.classList.remove('hidden');
 }
 
@@ -2218,9 +2233,7 @@ if (sessRevealExplainBtn) {
     sessLastQuestionId = item.id;
     await ToeicStorage.saveProgress(progress);
     if (sessPinMistakeBtn) sessPinMistakeBtn.classList.remove('hidden');
-    if (sessQNextBtn) {
-      sessQNextBtn.textContent = isLastItem ? '🎉 Hoàn thành & Chúc mừng (Enter) →' : 'Câu tiếp (Enter) →';
-    }
+    setSessionNextBtnState(sessQNextBtn, isLastItem, 'Câu tiếp (Enter) →');
     sessQNextDock.classList.remove('hidden');
   });
 }
@@ -2271,6 +2284,10 @@ if (sessionTimeFinishBtn) {
 if (sessionTimeDismissBtn) {
   sessionTimeDismissBtn.addEventListener('click', () => {
     sessRuntime.milestoneDismissed = true;
+    if (progress.activeSession) {
+      progress.activeSession.milestoneDismissed = true;
+      ToeicStorage.saveProgress(progress).catch(() => {});
+    }
     if (sessionTimeMilestoneBanner) sessionTimeMilestoneBanner.classList.add('hidden');
   });
 }
@@ -2294,7 +2311,7 @@ if (sessSpeakExBtn) {
   });
 }
 
-function checkSessionSpell() {
+async function checkSessionSpell() {
   if (sessSpellAnswered) return;
   const sess = progress.activeSession;
   const item = sess?.items?.[sess.currentIndex];
@@ -2311,7 +2328,18 @@ function checkSessionSpell() {
   const isOk = typed === v.word.trim().toLowerCase();
   sessRuntime.answeredQuestions += 1;
   if (isOk) sessRuntime.correctQuestions += 1;
-  const isLastItem = !sess || sess.currentIndex + 1 >= sess.items.length;
+  const nextIndex = sess.currentIndex + 1;
+  const isLastItem = nextIndex >= sess.items.length;
+
+  sess.currentIndex = nextIndex;
+  sess.answeredQuestions = sessRuntime.answeredQuestions;
+  sess.correctQuestions = sessRuntime.correctQuestions;
+  if (isLastItem) {
+    progress.activeSession = null;
+  }
+  await ToeicStorage.saveProgress(progress);
+  window.dispatchEvent(new window.CustomEvent('toeic:study-activity'));
+
   const imgSrc = v.mnemonic?.image || '';
   if (imgSrc) {
     sessSpellImg.src = imgSrc;
@@ -2319,19 +2347,19 @@ function checkSessionSpell() {
   }
   sessSpellFeedback.classList.remove('hidden', 'ok', 'err');
   sessSpellFeedback.classList.add(isOk ? 'ok' : 'err');
-  sessSpellFbTitle.textContent = isOk ? `Chính xác! (${v.word})` : `Chưa đúng — Đáp án: ${v.word}`;
+  sessSpellFbTitle.textContent = isOk
+    ? `Chính xác! (${v.word})${isLastItem ? ' • Câu cuối!' : ''}`
+    : `Chưa đúng — Đáp án: ${v.word}${isLastItem ? ' (Câu cuối)' : ''}`;
   sessSpellFbDetail.textContent = `${v.ipaUs || ''} • ${v.meaning}`;
-  if (sessSpellNextBtn) {
-    sessSpellNextBtn.textContent = isLastItem ? '🎉 Hoàn thành & Chúc mừng (Enter) →' : 'Tiếp tục (Enter) →';
-  }
+  setSessionNextBtnState(sessSpellNextBtn, isLastItem, 'Tiếp tục (Enter) →');
   sessSpellNextDock.classList.remove('hidden');
   speakEn(v.word);
 }
 
 if (sessSpellSpeakBtn) {
   sessSpellSpeakBtn.addEventListener('click', () => {
-    const item = progress.activeSession?.items?.[progress.activeSession.currentIndex];
-    if (item?.data?.word) speakEn(item.data.word);
+    const word = sessSpellCurrentWord || progress.activeSession?.items?.[progress.activeSession.currentIndex]?.data?.word;
+    if (word) speakEn(word);
   });
 }
 if (sessSpellCheckBtn) sessSpellCheckBtn.addEventListener('click', checkSessionSpell);
@@ -2345,23 +2373,12 @@ if (sessSpellInput) {
   });
 }
 if (sessSpellNextBtn) {
-  sessSpellNextBtn.addEventListener('click', async () => {
-    if (progress.activeSession) {
-      progress.activeSession.currentIndex += 1;
-      progress.activeSession.answeredQuestions = sessRuntime.answeredQuestions;
-      progress.activeSession.correctQuestions = sessRuntime.correctQuestions;
-      if (progress.activeSession.currentIndex >= progress.activeSession.items.length) {
-        const finishedMode = progress.activeSession.mode || sessRuntime.mode;
-        progress.activeSession = null;
-        await ToeicStorage.saveProgress(progress);
-        showSessionCompletionScreen(finishedMode);
-        return;
-      }
-      await ToeicStorage.saveProgress(progress);
-      renderSessionItem();
-    } else {
+  sessSpellNextBtn.addEventListener('click', () => {
+    if (!progress.activeSession || progress.activeSession.currentIndex >= progress.activeSession.items.length) {
       showSessionCompletionScreen();
+      return;
     }
+    renderSessionItem();
   });
 }
 
@@ -2445,6 +2462,12 @@ function stopFocusTracking(shouldSync = false) {
     sessRuntime.resumedAtMs = 0;
   }
   flushActiveTimeBlock();
+  if (progress.activeSession) {
+    progress.activeSession.elapsedMs = sessRuntime.elapsedBeforeMs;
+    progress.activeSession.milestoneShown = sessRuntime.milestoneShown;
+    progress.activeSession.milestoneDismissed = sessRuntime.milestoneDismissed;
+    ToeicStorage.saveProgress(progress).catch(() => {});
+  }
   activeTimeBlock = null;
   if (focusToggleBtn) focusToggleBtn.textContent = 'Bật 30p';
   renderDashboard();
