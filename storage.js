@@ -770,6 +770,19 @@
     }
   }
 
+  function importProgressBackup(raw) {
+    if (!raw || typeof raw !== 'object') {
+      throw new Error('File sao lưu không hợp lệ');
+    }
+    const payload = raw.progress && typeof raw.progress === 'object' ? raw.progress : raw;
+    if (!payload.vocab && !payload.grammar && !Array.isArray(payload.attempts)) {
+      throw new Error('File không chứa dữ liệu học TOEIC');
+    }
+    const normalized = normalizeProgress(payload);
+    writeLocalProgress(normalized);
+    return normalized;
+  }
+
   global.ToeicStorage = {
     isNative,
     DEFAULT_PC_URL,
@@ -777,6 +790,7 @@
     getServerUrl,
     setServerUrl,
     autoDetectServer,
+    importProgressBackup,
     getPendingCount: () => readPendingQueue().length + readPendingBlocks().length,
     previewAnkiIntervals,
     isVocabDue,

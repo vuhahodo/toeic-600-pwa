@@ -280,21 +280,38 @@
         </ul>
       </section>
 
-      <!-- Đồng bộ Wi-Fi với PC -->
+      <!-- Sao lưu & Đồng bộ (mặc định thu gọn, app lưu 100% trên máy) -->
       <section class="dash-card" id="pcSyncCard">
         <div class="reminder-card-head">
-          <h3>Kết nối với PC (Đồng bộ Wi-Fi)</h3>
-          <button id="autoDetectPcBtn" class="btn btn-secondary btn-sm" type="button">🔍 Tự dò PC</button>
+          <div>
+            <h3>Sao lưu &amp; Đồng bộ</h3>
+            <p id="syncCompactSummary" class="muted-text" style="margin:4px 0 0;font-size:0.86rem;">Dữ liệu tự lưu trên máy • Không cần bật PC</p>
+          </div>
+          <button id="toggleSyncCardBtn" class="btn btn-secondary btn-sm" type="button" aria-expanded="false" aria-controls="pcSyncBody">Mở rộng</button>
         </div>
-        <p class="muted-text" id="syncStatusText" style="margin-top:6px;">Còn 0 lượt học đang chờ gửi.</p>
-        <div class="sync-preset-row">
-          <button class="hero-chip sync-preset-btn" data-pc-url="http://172.16.0.46:3000" type="button">📡 Wi-Fi PC (172.16.0.46)</button>
-          <button class="hero-chip sync-preset-btn" data-pc-url="http://127.0.0.1:3000" type="button">🔌 Cáp USB / Local</button>
-        </div>
-        <div class="sync-row">
-          <input id="pcUrlInput" type="url" value="http://172.16.0.46:3000" placeholder="Nhập IP PC (vd: 172.16.0.46)" autocomplete="off" />
-          <button id="testPcConnBtn" class="btn btn-secondary btn-sm" type="button">Kiểm tra</button>
-          <button id="syncNowBtn" class="btn btn-primary btn-sm" type="button">🔄 Đồng bộ ngay</button>
+
+        <div id="pcSyncBody" class="hidden" style="margin-top:10px;">
+          <div class="actions-row" style="margin-bottom:12px;">
+            <button id="exportBackupBtn" class="btn btn-secondary btn-sm" type="button">📤 Tải file sao lưu (.json)</button>
+            <button id="importBackupBtn" class="btn btn-secondary btn-sm" type="button">📥 Khôi phục từ file</button>
+            <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
+          </div>
+
+          <div class="week-goal-divider" style="margin:10px 0;"></div>
+          <div class="reminder-card-head" style="margin-bottom:6px;">
+            <span class="label-sm">Đồng bộ Wi-Fi khi bật PC (tùy chọn)</span>
+            <button id="autoDetectPcBtn" class="btn btn-secondary btn-sm" type="button">🔍 Tự dò PC</button>
+          </div>
+          <p class="muted-text" id="syncStatusText">Còn 0 lượt học đang chờ gửi.</p>
+          <div class="sync-preset-row">
+            <button class="hero-chip sync-preset-btn" data-pc-url="http://172.16.0.46:3000" type="button">📡 Wi-Fi PC (172.16.0.46)</button>
+            <button class="hero-chip sync-preset-btn" data-pc-url="http://127.0.0.1:3000" type="button">🔌 Cáp USB / Local</button>
+          </div>
+          <div class="sync-row">
+            <input id="pcUrlInput" type="url" value="http://172.16.0.46:3000" placeholder="Nhập IP PC (vd: 172.16.0.46)" autocomplete="off" />
+            <button id="testPcConnBtn" class="btn btn-secondary btn-sm" type="button">Kiểm tra</button>
+            <button id="syncNowBtn" class="btn btn-primary btn-sm" type="button">🔄 Đồng bộ ngay</button>
+          </div>
         </div>
       </section>
     </div>
@@ -793,11 +810,11 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="storage.js?v=11"></script>
+  <script src="storage.js?v=12"></script>
   <script src="pet.js?v=9"></script>
   <script src="grammar-ui.js?v=7"></script>
   <script src="reminders.bundle.js?v=1"></script>
-  <script src="app.js?v=22"></script>
+  <script src="app.js?v=23"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

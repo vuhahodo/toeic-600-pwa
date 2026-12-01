@@ -3029,6 +3029,64 @@ const testPcConnBtn = document.getElementById('testPcConnBtn');
 const syncNowBtn = document.getElementById('syncNowBtn');
 const autoDetectPcBtn = document.getElementById('autoDetectPcBtn');
 const syncStatusText = document.getElementById('syncStatusText');
+const toggleSyncCardBtn = document.getElementById('toggleSyncCardBtn');
+const pcSyncBody = document.getElementById('pcSyncBody');
+const exportBackupBtn = document.getElementById('exportBackupBtn');
+const importBackupBtn = document.getElementById('importBackupBtn');
+const importBackupInput = document.getElementById('importBackupInput');
+
+if (toggleSyncCardBtn && pcSyncBody) {
+  toggleSyncCardBtn.addEventListener('click', () => {
+    const isHidden = pcSyncBody.classList.toggle('hidden');
+    toggleSyncCardBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    toggleSyncCardBtn.textContent = isHidden ? 'Mở rộng' : 'Thu gọn';
+  });
+}
+
+if (exportBackupBtn) {
+  exportBackupBtn.addEventListener('click', () => {
+    try {
+      const payload = {
+        app: 'toeic-600-plus',
+        exportedAt: new Date().toISOString(),
+        progress: progress || {}
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `toeic-600-backup-${getTodayStr()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải file sao lưu tiến độ!');
+    } catch (_) {
+      showToast('Không thể tạo file sao lưu');
+    }
+  });
+}
+
+if (importBackupBtn && importBackupInput) {
+  importBackupBtn.addEventListener('click', () => importBackupInput.click());
+  importBackupInput.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      progress = ToeicStorage.importProgressBackup(parsed);
+      renderDashboard();
+      renderMistakes();
+      renderVocabView();
+      showToast('Đã khôi phục tiến độ từ file sao lưu!');
+    } catch (err) {
+      showToast(err?.message || 'File sao lưu không hợp lệ');
+    } finally {
+      importBackupInput.value = '';
+    }
+  });
+}
 
 function updateSyncStatusUI(extraMsg = '') {
   if (!syncStatusText) return;
