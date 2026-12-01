@@ -3096,6 +3096,48 @@ if (syncNowBtn) {
     setWebStatus('Đã tạo lịch hằng ngày lúc ' + time + '. Mở tệp .ics để thêm vào Lịch iPhone.');
   }
 
+  async function testWebNotification() {
+    if (typeof global.Notification === 'undefined') {
+      setWebStatus('iPhone cần thêm app ra Màn hình chính (Chia sẻ → Thêm vào MH chính, iOS 16.4+) mới thử được thông báo; hoặc dùng Lịch (.ics) bên cạnh.');
+      return;
+    }
+
+    let perm = global.Notification.permission;
+    if (perm !== 'granted') {
+      perm = await global.Notification.requestPermission();
+    }
+    if (perm !== 'granted') {
+      setWebStatus('Chưa cấp quyền thông báo. Vào Cài đặt → TOEIC 600+ → Thông báo để bật cho phép.');
+      return;
+    }
+
+    setWebStatus('Gấu trúc Pao sẽ gửi thông báo thử sau 5 giây (giữ app mở trong 5s nhé)...');
+    global.setTimeout(async () => {
+      const title = '🐼 Pao gửi lời nhắn thử';
+      const opts = {
+        body: 'Thông báo iPhone đã đến! Dùng kèm Lịch (.ics) để Pao nhắc mỗi ngày ngay cả khi đóng app nhé~',
+        icon: 'assets/icons/icon-192.png',
+        badge: 'assets/icons/icon-192.png',
+        tag: 'toeic-pao-test'
+      };
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg && typeof reg.showNotification === 'function') {
+            await reg.showNotification(title, opts);
+            setWebStatus('Đã gửi thông báo thử qua Gấu trúc Pao!');
+            return;
+          }
+        }
+        new global.Notification(title, opts);
+        setWebStatus('Đã gửi thông báo thử qua Gấu trúc Pao!');
+      } catch (err) {
+        console.warn('Web test notification failed:', err);
+        setWebStatus('Không hiện được thông báo trên trình duyệt này. Hãy dùng Lịch iPhone (.ics) để nhắc chuẩn nhất.');
+      }
+    }, 5000);
+  }
+
   async function markStudiedToday() {
     lastLocalStudyDate = localDateKey(new Date());
     updateDashboard();
@@ -3141,6 +3183,15 @@ if (syncNowBtn) {
   if (icsButton && !icsButton.dataset.bound) {
     icsButton.addEventListener('click', downloadCalendarReminder);
     icsButton.dataset.bound = 'true';
+  }
+  const webTestButton = global.document.getElementById('testWebReminderBtn');
+  if (webTestButton && !webTestButton.dataset.bound) {
+    webTestButton.addEventListener('click', () => {
+      testWebNotification().catch(() => {
+        setWebStatus('Không thử được thông báo trên thiết bị này.');
+      });
+    });
+    webTestButton.dataset.bound = 'true';
   }
 
   const nudgeButton = global.document.getElementById('openReminderSettingsBtn');

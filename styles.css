@@ -65,6 +65,7 @@ body {
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
+  padding-top: env(safe-area-inset-top);
   z-index: 20;
 }
 

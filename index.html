@@ -7,13 +7,13 @@
   
   <!-- PWA & iOS Safari Standalone Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="TOEIC 600+" />
   <meta name="theme-color" content="#ea580c" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
   <script>
     if (localStorage.getItem('toeic_dark_mode') === 'true') {
       document.documentElement.classList.add('dark');
@@ -132,10 +132,10 @@
         <button id="petRestoreBtn" class="btn-tts" type="button">🥚 Bật lại Bạn đồng hành học tập</button>
       </div>
 
-            <section class="dash-card" id="studyReminderCard">
+      <section class="dash-card" id="studyReminderCard">
         <h3>Nhắc mình học</h3>
-        <p class="muted-text">Chọn giờ và ngày học quen thuộc. Android sẽ tự bỏ qua ngày bạn đã học và có thể nhắc cứu chuỗi vào buổi tối.</p>
         <div id="reminderNativeControls" class="hidden">
+          <p class="muted-text">Chọn giờ và ngày học quen thuộc. App sẽ tự bỏ qua ngày bạn đã học và có thể nhắc cứu chuỗi vào buổi tối.</p>
           <label class="reminder-setting-row">
             <input id="reminderEnabled" type="checkbox" />
             Bật nhắc học trên thiết bị này
@@ -174,12 +174,15 @@
         </div>
 
         <div id="reminderWebInfo" class="hidden">
-          <p class="muted-text">Safari trên GitHub Pages không gửi thông báo nền tự động. Bạn có thể thêm nhắc lặp hằng ngày vào Lịch iPhone bằng file .ics.</p>
+          <p class="muted-text">iPhone tự động nhắc giờ học mỗi ngày qua <strong>Lịch iPhone (.ics)</strong> ngay cả khi tắt app. Nút thử thông báo hoạt động sau khi bạn thêm app ra Màn hình chính (iOS 16.4+).</p>
           <label class="reminder-ics-time-row" for="reminderIcsTime">
             Giờ nhắc trong Lịch
             <input id="reminderIcsTime" class="reminder-time-input" type="time" value="20:00" />
           </label>
-          <button id="downloadReminderIcsBtn" class="btn btn-primary btn-sm" type="button">Thêm nhắc hằng ngày vào Lịch iPhone (.ics)</button>
+          <div class="actions-row reminder-actions">
+            <button id="downloadReminderIcsBtn" class="btn btn-primary btn-sm" type="button">Thêm vào Lịch iPhone (.ics)</button>
+            <button id="testWebReminderBtn" class="btn btn-secondary btn-sm" type="button">Thử thông báo (5s)</button>
+          </div>
           <p id="reminderIcsStatus" class="muted-text" role="status" aria-live="polite">Lịch sẽ lặp mỗi ngày và nhắc đúng giờ đã chọn.</p>
         </div>
       </section>
@@ -683,7 +686,7 @@
   <script src="pet.js?v=8"></script>
   <script src="grammar-ui.js?v=7"></script>
   <script src="reminders.bundle.js?v=1"></script>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

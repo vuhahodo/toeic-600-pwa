@@ -1,4 +1,4 @@
-const CACHE_NAME = 'toeic600-cache-v8';
+const CACHE_NAME = 'toeic600-cache-v9';
 const IMAGE_CACHE_NAME = 'toeic600-images-v1';
 
 const STATIC_ASSETS = [
@@ -125,6 +125,18 @@ self.addEventListener('fetch', (event) => {
             return caches.match('./index.html');
           }
         });
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      for (const client of clients) {
+        if ('focus' in client) return client.focus();
+      }
+      if (self.clients.openWindow) return self.clients.openWindow('./');
     })
   );
 });
