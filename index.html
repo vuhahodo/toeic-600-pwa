@@ -336,6 +336,17 @@
             <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
           </div>
 
+          <details class="dash-sub-details" style="margin-bottom:8px;">
+            <summary class="label-sm" style="cursor:pointer;">🔑 Bật chấm câu AI theo ngữ cảnh (tùy chọn) ▾</summary>
+            <div style="margin-top:8px;">
+              <div class="sync-row" style="margin-top:0;margin-bottom:6px;">
+                <input id="geminiKeyInput" type="password" placeholder="Dán Gemini API Key có gói Free" autocomplete="off" />
+                <button id="saveGeminiKeyBtn" class="btn btn-secondary btn-sm" type="button">Lưu Key</button>
+              </div>
+              <p class="muted-text" style="margin:0;font-size:0.8rem;">Dùng để chấm &amp; sửa câu bạn tự đặt ở Flashcard theo đúng ngữ cảnh bạn viết.</p>
+            </div>
+          </details>
+
           <details class="dash-sub-details">
             <summary class="label-sm" style="cursor:pointer;">Đồng bộ Wi-Fi khi bật PC (tùy chọn) ▾</summary>
             <div style="margin-top:8px;">
@@ -910,7 +921,7 @@
   <script src="pet.js?v=9"></script>
   <script src="grammar-ui.js?v=7"></script>
   <script src="reminders.bundle.js?v=1"></script>
-  <script src="app.js?v=31"></script>
+  <script src="app.js?v=32"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
