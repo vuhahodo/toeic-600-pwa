@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
   <script>
     if (localStorage.getItem('toeic_dark_mode') === 'true') {
       document.documentElement.classList.add('dark');
@@ -56,6 +56,13 @@
         </div>
 
         <div class="dash-todo">
+          <div id="dashNextStepBanner" class="dash-next-step">
+            <div class="dash-next-top">
+              <strong>Hôm nay học gì?</strong>
+              <span id="dashWeekBadge" class="topic-badge ready">Tuần 1/5</span>
+            </div>
+            <div id="dashNextStepText" class="muted-text">Đang tải kế hoạch hôm nay...</div>
+          </div>
           <h3>Mục tiêu ≥ 30 phút/ngày</h3>
           <div class="progress-track"><div id="dashMinutesBar" class="progress-fill"></div></div>
           <div class="muted-text" id="dashMinutesText">Hôm nay: 0 / 30 phút</div>
@@ -371,6 +378,8 @@
         <div class="done-icon">🎉</div>
         <h2 id="sessDoneTitle">Chúc mừng! Hoàn thành lượt học!</h2>
         <p id="sessDoneSummary">Bạn đã hoàn thành bài học và giữ vững nhịp độ.</p>
+        <div id="sessDoneStats" class="sess-done-stats hidden"></div>
+        <div id="sessDonePao" class="sess-done-pao hidden"></div>
         <div class="actions-row" style="margin-top:14px;">
           <button id="sessFinishBtn" class="btn btn-primary btn-lg" type="button">Xong hôm nay</button>
           <button id="sessMoreBtn" class="btn btn-secondary btn-lg" type="button">Học thêm một lượt</button>
@@ -698,7 +707,7 @@
   <script src="pet.js?v=8"></script>
   <script src="grammar-ui.js?v=7"></script>
   <script src="reminders.bundle.js?v=1"></script>
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

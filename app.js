@@ -437,6 +437,7 @@ async function gradeCurrentCard(rating = 'good') {
   isGradingCard = true;
   const gradeBtns = document.querySelectorAll('[data-vocab-anki]');
   gradeBtns.forEach((b) => { b.disabled = true; });
+
   try {
     const data = await ToeicStorage.recordAttempt({
       attemptId: genAttemptId(),
@@ -1074,6 +1075,7 @@ function renderDashboard() {
   const dashMinutesText = document.getElementById('dashMinutesText');
   if (dashMinutesBar && dashMinutesText) {
     dashMinutesBar.style.width = `${Math.min(100, Math.round((realSec / 1800) * 100))}%`;
+    dashMinutesBar.classList.toggle('done', realMins >= 30);
     let text = `${realMins}/30 phút · còn ${remainMins} phút`;
     if (realMins >= 30) text = `${realMins}/30 phút · ✅ Đạt mục tiêu hôm nay!`;
     else if (realSec === 0 && estOld > 0) text += ` (ước lượng cũ: ${estOld}p)`;
@@ -1103,7 +1105,7 @@ function renderDashboard() {
     const isReturningAfterBreak = Boolean(progress.streak?.lastActiveDate && progress.streak.lastActiveDate <= twoDaysAgo && hasFamiliar);
 
     if (sess && Array.isArray(sess.items) && sess.currentIndex < sess.items.length) {
-      startDailyBtn.textContent = `Học tiếp từ mục ${sess.currentIndex + 1}/${sess.items.length}`;
+      startDailyBtn.textContent = `Tiếp tục học (${sess.currentIndex + 1}/${sess.items.length})`;
       startDailyBtn.dataset.nextMode = 'resume';
     } else if (isReturningAfterBreak) {
       startDailyBtn.textContent = 'Ôn 3 từ quen · ~2 phút';
@@ -1159,6 +1161,21 @@ function renderDashboard() {
   }
 
   const activeMistakes = (progress.mistakes || []).filter((m) => !m.resolved).length;
+  const dashNextStepBanner = document.getElementById('dashNextStepBanner');
+  const dashWeekBadge = document.getElementById('dashWeekBadge');
+  const dashNextStepText = document.getElementById('dashNextStepText');
+  if (dashWeekBadge && dashNextStepText && dashNextStepBanner) {
+    const stageRatio = (learnedCount / totalVocab) * 0.6 + (grammarDoneCount / 12) * 0.4;
+    const weekNum = Math.min(5, Math.max(1, Math.ceil(Math.max(0.01, stageRatio) * 5)));
+    dashWeekBadge.textContent = `Lộ trình Tuần ${weekNum}/5`;
+    if (dueCount === 0 && activeMistakes === 0) {
+      dashNextStepBanner.classList.add('all-clear');
+      dashNextStepText.innerHTML = `✅ Đã xong phần ôn đến hạn hôm nay • Đang có <strong>${newLeft}</strong> từ mới sẵn sàng học.`;
+    } else {
+      dashNextStepBanner.classList.remove('all-clear');
+      dashNextStepText.innerHTML = `<strong>${dueCount}</strong> từ đến hạn · <strong>${activeMistakes}</strong> câu sai cần ôn · <strong>${realMins}/30</strong> phút hôm nay`;
+    }
+  }
   dashTodoList.innerHTML = `
     <li>Ôn <strong>${dueCount}</strong> thẻ flashcard đến hạn + học <strong>${newLeft}</strong> từ mới.</li>
     <li>Ngữ pháp Part 5 gợi ý: <strong>${suggestedTopic}</strong>.</li>
@@ -1629,6 +1646,8 @@ const sessQNextBtn = document.getElementById('sessQNextBtn');
 const sessDoneBox = document.getElementById('sessDoneBox');
 const sessDoneTitle = document.getElementById('sessDoneTitle');
 const sessDoneSummary = document.getElementById('sessDoneSummary');
+const sessDoneStats = document.getElementById('sessDoneStats');
+const sessDonePao = document.getElementById('sessDonePao');
 const sessFinishBtn = document.getElementById('sessFinishBtn');
 const sessMoreBtn = document.getElementById('sessMoreBtn');
 
@@ -1646,6 +1665,9 @@ let sessRuntime = {
   resumedAtMs: 0,
   answeredQuestions: 0,
   correctQuestions: 0,
+  vocabRemembered: 0,
+  vocabToReview: 0,
+  mistakesResolvedInSession: 0,
   milestoneShown: false,
   milestoneDismissed: false
 };
@@ -1744,10 +1766,43 @@ function showSessionCompletionScreen(modeOverride) {
   const realSecToday = progress.dailyStats?.date === today ? (progress.dailyStats?.realSecondsToday || 0) : 0;
   const minsToday = Math.floor(realSecToday / 60);
   const streakDays = progress.streak?.current || 1;
-  const accPart = sessRuntime.answeredQuestions > 0
-    ? ` • Trả lời đúng ${sessRuntime.correctQuestions}/${sessRuntime.answeredQuestions} câu`
-    : '';
-  sessDoneSummary.textContent = `Bạn đã hoàn thành "${modeLabel}" trong ${formatSeconds(sessionSec)}${accPart}. Hôm nay: ${minsToday}/30 phút • Chuỗi: ${streakDays} ngày!`;
+  sessDoneSummary.textContent = `Hoàn thành "${modeLabel}" trong ${formatSeconds(sessionSec)} • Hôm nay: ${minsToday}/30 phút • Chuỗi: ${streakDays} ngày`;
+
+  if (sessDoneStats) {
+    const pills = [];
+    if (sessRuntime.vocabRemembered > 0 || sessRuntime.vocabToReview > 0) {
+      pills.push(`<span class="sess-done-pill">✅ Nhớ tốt: ${sessRuntime.vocabRemembered} từ</span>`);
+      if (sessRuntime.vocabToReview > 0) {
+        pills.push(`<span class="sess-done-pill">🔁 Cần ôn lại: ${sessRuntime.vocabToReview} từ</span>`);
+      }
+    }
+    if (sessRuntime.answeredQuestions > 0) {
+      const acc = Math.round((sessRuntime.correctQuestions / sessRuntime.answeredQuestions) * 100);
+      pills.push(`<span class="sess-done-pill">🎯 Đúng ${sessRuntime.correctQuestions}/${sessRuntime.answeredQuestions} câu (${acc}%)</span>`);
+    }
+    if (sessRuntime.mistakesResolvedInSession > 0) {
+      pills.push(`<span class="sess-done-pill">🧹 Sửa xong ${sessRuntime.mistakesResolvedInSession} lỗi cũ</span>`);
+    }
+    sessDoneStats.innerHTML = pills.join('');
+    sessDoneStats.classList.toggle('hidden', pills.length === 0);
+  }
+
+  if (sessDonePao) {
+    const acc = sessRuntime.answeredQuestions > 0
+      ? Math.round((sessRuntime.correctQuestions / sessRuntime.answeredQuestions) * 100)
+      : 100;
+    let paoMsg = `🐼 Pao: Tuyệt lắm! Bạn vừa giữ vững chuỗi ${streakDays} ngày — mỗi ngày một chút là lên 600+ thôi~`;
+    if (sessRuntime.mistakesResolvedInSession > 0) {
+      paoMsg = `🐼 Pao: Quá đỉnh! Bạn vừa dọn sạch ${sessRuntime.mistakesResolvedInSession} câu trong Sổ lỗi hôm nay luôn đó!`;
+    } else if (acc >= 85 && sessRuntime.vocabToReview === 0) {
+      paoMsg = '🐼 Pao: Phong độ xuất sắc! Bạn nhớ rất chắc và trả lời cực chuẩn trong lượt này~';
+    } else if (sessRuntime.vocabToReview > 0) {
+      paoMsg = `🐼 Pao: Làm tốt lắm! ${sessRuntime.vocabToReview} từ còn phân vân mình đã xếp lịch để mai bạn gặp lại nhé~`;
+    }
+    sessDonePao.textContent = paoMsg;
+    sessDonePao.classList.remove('hidden');
+  }
+
   showToast(`🎉 Chúc mừng! Hoàn thành "${modeLabel}"!`);
 }
 
@@ -1873,6 +1928,9 @@ async function startGuidedSession(mode = 'daily', forceNew = false) {
       resumedAtMs: Date.now(),
       answeredQuestions: Number(activeSess.answeredQuestions || 0),
       correctQuestions: Number(activeSess.correctQuestions || 0),
+      vocabRemembered: Number(activeSess.vocabRemembered || 0),
+      vocabToReview: Number(activeSess.vocabToReview || 0),
+      mistakesResolvedInSession: Number(activeSess.mistakesResolvedInSession || 0),
       milestoneShown: Boolean(activeSess.milestoneShown),
       milestoneDismissed: Boolean(activeSess.milestoneDismissed)
     };
@@ -2048,6 +2106,16 @@ async function gradeSessionVocab(rating = 'good') {
   const curState = progress.vocab?.[item.id]?.state || 'learning';
   const shouldRequeue = (rating === 'again' || (rating === 'hard' && curState !== 'review')) && (item.sessionRequeues || 0) < 2;
 
+  if (rating === 'again') {
+    sessRuntime.vocabToReview += 1;
+  } else {
+    sessRuntime.vocabRemembered += 1;
+  }
+  if (progress.activeSession) {
+    progress.activeSession.vocabRemembered = sessRuntime.vocabRemembered;
+    progress.activeSession.vocabToReview = sessRuntime.vocabToReview;
+  }
+
   try {
     const data = await ToeicStorage.recordAttempt({
       attemptId: genAttemptId(),
@@ -2186,6 +2254,9 @@ async function handleSessionQuestionChoice(letter, correctLetter, item, btnIdx) 
   sess.answeredQuestions = sessRuntime.answeredQuestions;
   sess.correctQuestions = sessRuntime.correctQuestions;
 
+  const wasMistakeActive = item.type === 'mistake'
+    && (progress.mistakes || []).some((m) => m.questionId === item.id && !m.resolved);
+
   try {
     const data = await ToeicStorage.recordAttempt({
       attemptId: genAttemptId(),
@@ -2207,6 +2278,12 @@ async function handleSessionQuestionChoice(letter, correctLetter, item, btnIdx) 
       nextIndex
     });
     if (data.ok && data.progress) progress = data.progress;
+    if (wasMistakeActive && (progress.mistakes || []).some((m) => m.questionId === item.id && m.resolved)) {
+      sessRuntime.mistakesResolvedInSession += 1;
+      if (progress.activeSession) {
+        progress.activeSession.mistakesResolvedInSession = sessRuntime.mistakesResolvedInSession;
+      }
+    }
   } catch (_) {
     showToast('Lỗi lưu câu trả lời');
   }
