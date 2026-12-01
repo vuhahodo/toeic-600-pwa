@@ -3038,6 +3038,26 @@ const cloudProfileBanner = document.getElementById('cloudProfileBanner');
 const syncCompactSummary = document.getElementById('syncCompactSummary');
 const cloudSyncStatusText = document.getElementById('cloudSyncStatusText');
 const syncCloudNowBtn = document.getElementById('syncCloudNowBtn');
+const headerProfilePill = document.getElementById('headerProfilePill');
+
+function syncAiButtonsVisibility() {
+  const hasKey = Boolean(ToeicStorage.getGeminiKey());
+  document.querySelectorAll('.ai-feature-wrap').forEach((el) => {
+    el.classList.toggle('hidden', !hasKey);
+  });
+}
+
+if (headerProfilePill) {
+  headerProfilePill.addEventListener('click', () => {
+    if (pcSyncBody && toggleSyncCardBtn) {
+      pcSyncBody.classList.remove('hidden');
+      toggleSyncCardBtn.setAttribute('aria-expanded', 'true');
+      toggleSyncCardBtn.textContent = 'Thu gọn';
+    }
+    const card = document.getElementById('pcSyncCard');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
 
 function formatProfileLabel(id) {
   if (id === 'ha') return 'Hà';
@@ -3048,6 +3068,10 @@ function formatProfileLabel(id) {
 function updateCloudSyncUI(statusMsg = '') {
   const profile = ToeicStorage.getCloudProfile();
   const label = formatProfileLabel(profile);
+  if (headerProfilePill) {
+    headerProfilePill.textContent = profile ? `☁️ ${label}` : '☁️ Chọn tên';
+    headerProfilePill.classList.toggle('is-active-profile', Boolean(profile));
+  }
   if (cloudProfileBanner) {
     cloudProfileBanner.classList.toggle('hidden', Boolean(profile));
   }
@@ -3149,10 +3173,12 @@ const geminiKeyInput = document.getElementById('geminiKeyInput');
 const saveGeminiKeyBtn = document.getElementById('saveGeminiKeyBtn');
 if (geminiKeyInput) {
   geminiKeyInput.value = ToeicStorage.getGeminiKey();
+  syncAiButtonsVisibility();
 }
 if (saveGeminiKeyBtn && geminiKeyInput) {
   saveGeminiKeyBtn.addEventListener('click', () => {
     ToeicStorage.setGeminiKey(geminiKeyInput.value);
+    syncAiButtonsVisibility();
     showToast(geminiKeyInput.value.trim() ? 'Đã lưu Gemini API Key!' : 'Đã xóa Gemini API Key');
   });
 }

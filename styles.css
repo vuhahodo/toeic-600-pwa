@@ -1399,6 +1399,30 @@ html.dark .cloud-profile-pick.is-active-profile {
   border-color: var(--primary);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-profile-pill {
+  padding: 6px 11px;
+  font-size: 0.78rem;
+  border-radius: 999px;
+}
+
+.header-profile-pill.is-active-profile {
+  background: var(--badge-topic-bg);
+  color: var(--badge-topic-text);
+  border-color: rgba(91, 75, 219, 0.25);
+}
+
+html.dark .header-profile-pill.is-active-profile {
+  background: rgba(124, 111, 246, 0.22);
+  color: #e0e7ff;
+  border-color: rgba(124, 111, 246, 0.45);
+}
+
 .dash-details-summary {
   list-style: none;
   display: flex;
