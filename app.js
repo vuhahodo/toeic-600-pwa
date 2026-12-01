@@ -237,18 +237,34 @@ function ensureDailyStats() {
 function updateStreakOnActivity() {
   const today = getTodayStr();
   const yesterday = addDays(today, -1);
+  const twoDaysAgo = addDays(today, -2);
   if (!progress.streak) {
-    progress.streak = { current: 0, lastActiveDate: null };
+    progress.streak = { current: 0, lastActiveDate: null, freezeUsedDates: [], goal30Days: [] };
   }
-  if (progress.streak.lastActiveDate === today) {
-    return;
+  if (!Array.isArray(progress.streak.freezeUsedDates)) progress.streak.freezeUsedDates = [];
+  if (!Array.isArray(progress.streak.goal30Days)) progress.streak.goal30Days = [];
+
+  if (progress.streak.lastActiveDate !== today) {
+    if (progress.streak.lastActiveDate === yesterday) {
+      progress.streak.current += 1;
+    } else if (progress.streak.lastActiveDate === twoDaysAgo) {
+      const weekAgo = addDays(today, -7);
+      const usedThisWeek = progress.streak.freezeUsedDates.some((d) => d > weekAgo);
+      if (!usedThisWeek && progress.streak.current > 0) {
+        progress.streak.freezeUsedDates.push(yesterday);
+        progress.streak.current += 1;
+      } else {
+        progress.streak.current = 1;
+      }
+    } else {
+      progress.streak.current = 1;
+    }
+    progress.streak.lastActiveDate = today;
   }
-  if (progress.streak.lastActiveDate === yesterday) {
-    progress.streak.current += 1;
-  } else {
-    progress.streak.current = 1;
+  if ((progress.dailyStats?.minutesToday || 0) >= 30 && !progress.streak.goal30Days.includes(today)) {
+    progress.streak.goal30Days.push(today);
   }
-  progress.streak.lastActiveDate = today;
+  window.dispatchEvent(new window.CustomEvent('toeic:study-activity'));
 }
 
 async function saveProgress() {
@@ -278,19 +294,21 @@ function buildQueue() {
   const dueCards = [];
   const newCards = [];
 
+  const nowMs = Date.now();
   for (const item of filtered) {
     const record = progress.vocab[item.id];
     if (record) {
-      if (record.nextReview <= today) {
-        dueCards.push({ ...item, isNew: false, box: record.box || 1 });
+      if (ToeicStorage.isVocabDue(record, today, nowMs)) {
+        const dueMs = record.dueAt ? Date.parse(record.dueAt) : NaN;
+        dueCards.push({ ...item, isNew: false, box: record.box || 1, _dueAtNow: !Number.isNaN(dueMs) && dueMs <= nowMs });
       }
     } else {
       newCards.push({ ...item, isNew: true, box: 0 });
     }
   }
 
-  // Sắp xếp thẻ đến hạn: ưu tiên hộp thấp trước
-  dueCards.sort((a, b) => a.box - b.box);
+  // Sắp xếp thẻ đến hạn: ưu tiên thẻ 1m/10m đã tới hạn trước, rồi tới hộp thấp
+  dueCards.sort((a, b) => (b._dueAtNow ? 1 : 0) - (a._dueAtNow ? 1 : 0) || a.box - b.box);
 
   const dailyLimit = (progress.settings?.dailyNewWords || 20) + extraNewBonus;
   const remainingNewQuota = Math.max(0, dailyLimit - progress.dailyStats.newWordsLearned);
@@ -308,13 +326,14 @@ function renderStats() {
   let totalDue = 0;
   let learnedCount = 0;
 
+  const nowMs = Date.now();
   for (const item of vocabList) {
     const rec = progress.vocab[item.id];
     if (rec) {
       learnedCount += 1;
       const b = Math.min(5, Math.max(1, rec.box || 1));
       boxCounts[b] += 1;
-      if (rec.nextReview <= today) {
+      if (ToeicStorage.isVocabDue(rec, today, nowMs)) {
         totalDue += 1;
       }
     }
@@ -411,8 +430,13 @@ function genAttemptId() {
   return `att-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
+let isGradingCard = false;
+
 async function gradeCurrentCard(rating = 'good') {
-  if (!currentCard) return;
+  if (!currentCard || isGradingCard) return;
+  isGradingCard = true;
+  const gradeBtns = document.querySelectorAll('[data-vocab-anki]');
+  gradeBtns.forEach((b) => { b.disabled = true; });
   try {
     const data = await ToeicStorage.recordAttempt({
       attemptId: genAttemptId(),
@@ -426,6 +450,9 @@ async function gradeCurrentCard(rating = 'good') {
     }
   } catch (err) {
     showToast('Không thể lưu tiến độ!');
+  } finally {
+    isGradingCard = false;
+    gradeBtns.forEach((b) => { b.disabled = false; });
   }
 
   buildQueue();
@@ -1024,7 +1051,7 @@ function renderDashboard() {
   const weekCutoff = addDays(today, -6);
   const activeDaysSet = new Set(
     (progress.attempts || [])
-      .map((a) => (a.answeredAt || '').slice(0, 10))
+      .map((a) => (a.answeredAt ? ToeicStorage.localDateStr(a.answeredAt) : ''))
       .filter((d) => d >= weekCutoff)
   );
   if (progress.streak?.lastActiveDate >= weekCutoff) {
@@ -1091,12 +1118,13 @@ function renderDashboard() {
   let dueCount = 0;
   let learnedCount = 0;
   let masteredCount = 0;
+  const nowMs = Date.now();
   for (const item of vocabList) {
     const rec = progress.vocab?.[item.id];
     if (rec) {
       learnedCount += 1;
       if ((rec.box || 1) >= 4) masteredCount += 1;
-      if (rec.nextReview <= today) dueCount += 1;
+      if (ToeicStorage.isVocabDue(rec, today, nowMs)) dueCount += 1;
     }
   }
   const totalVocab = vocabList.length || 600;
@@ -1152,7 +1180,7 @@ function renderDashboard() {
   }
 
   const studiedGrammarToday = (progress.attempts || []).some(
-    (a) => a && a.itemType !== 'vocab' && (a.answeredAt || '').slice(0, 10) === today
+    (a) => a && a.itemType !== 'vocab' && a.answeredAt && ToeicStorage.localDateStr(a.answeredAt) === today
   );
   const needsDailyStudy = realMins < 30 && progress.streak?.lastActiveDate !== today;
   updateTaskBadges({
@@ -1959,7 +1987,7 @@ function renderSessionItem() {
     const q = item.data;
     sessQAnswered = false;
     sessIsGuessing = false;
-    sessRetryUsed = false;
+    sessRetryUsed = Boolean(item.retryUsed);
     if (sessGuessBtn) {
       sessGuessBtn.classList.toggle('hidden', item.type === 'vocab_cloze');
       sessGuessBtn.classList.remove('active-guess');
@@ -2005,9 +2033,14 @@ function revealSessionVocab() {
   sessVocabGradeDock.classList.remove('hidden');
 }
 
+let isGradingSessionVocab = false;
+
 async function gradeSessionVocab(rating = 'good') {
   const sess = progress.activeSession;
-  if (!sess) return;
+  if (!sess || isGradingSessionVocab) return;
+  isGradingSessionVocab = true;
+  const gradeBtns = document.querySelectorAll('[data-anki]');
+  gradeBtns.forEach((b) => { b.disabled = true; });
   const item = sess.items[sess.currentIndex];
   const nextIndex = sess.currentIndex + 1;
 
@@ -2027,19 +2060,22 @@ async function gradeSessionVocab(rating = 'good') {
       nextIndex: shouldRequeue ? nextIndex : nextIndex
     });
     if (data.ok && data.progress) progress = data.progress;
+
+    if (shouldRequeue && progress.activeSession) {
+      const copy = {
+        ...item,
+        sessionForgetCount: (item.sessionForgetCount || 0) + (rating === 'again' ? 1 : 0),
+        sessionRequeues: (item.sessionRequeues || 0) + 1
+      };
+      const insertAt = Math.min(progress.activeSession.items.length, nextIndex + 2);
+      progress.activeSession.items.splice(insertAt, 0, copy);
+      await ToeicStorage.saveProgress(progress);
+    }
   } catch (_) {
     showToast('Lỗi lưu lượt học');
-  }
-
-  if (shouldRequeue && progress.activeSession) {
-    const copy = {
-      ...item,
-      sessionForgetCount: (item.sessionForgetCount || 0) + (rating === 'again' ? 1 : 0),
-      sessionRequeues: (item.sessionRequeues || 0) + 1
-    };
-    const insertAt = Math.min(progress.activeSession.items.length, nextIndex + 2);
-    progress.activeSession.items.splice(insertAt, 0, copy);
-    await ToeicStorage.saveProgress(progress);
+  } finally {
+    isGradingSessionVocab = false;
+    gradeBtns.forEach((b) => { b.disabled = false; });
   }
   renderSessionItem();
 }
@@ -2091,6 +2127,7 @@ async function handleSessionQuestionChoice(letter, correctLetter, item, btnIdx) 
   // Cho tự sửa 1 lần khi chọn sai lần đầu (trước khi hiện đáp án)
   if (!isOk && !sessRetryUsed) {
     sessRetryUsed = true;
+    item.retryUsed = true;
     sessCombo = 0;
     btns[btnIdx].classList.add('wrong');
     btns[btnIdx].disabled = true;
@@ -2119,6 +2156,7 @@ async function handleSessionQuestionChoice(letter, correctLetter, item, btnIdx) 
       sessionId: progress.activeSession?.id,
       itemIndex: progress.activeSession?.currentIndex
     });
+    await ToeicStorage.saveProgress(progress);
     return;
   }
 
@@ -2430,6 +2468,16 @@ function startFocusTracking() {
     if (document.hidden) return;
     const curNow = Date.now();
     const curToday = getTodayStr();
+    if (activeTimeBlock && activeTimeBlock.date !== curToday) {
+      flushActiveTimeBlock();
+      activeTimeBlock = {
+        blockId: `blk-${getDeviceTag()}-${curNow}`,
+        date: curToday,
+        startMs: curNow,
+        endMs: curNow
+      };
+      lastFlushMs = curNow;
+    }
     const liveDeltaSec = activeTimeBlock ? Math.floor((curNow - activeTimeBlock.startMs) / 1000) : 0;
     const baseSec = (progress.dailyStats?.date === curToday ? (progress.dailyStats?.realSecondsToday || 0) : 0);
     // Tính ước lượng trực tiếp trước khi flush

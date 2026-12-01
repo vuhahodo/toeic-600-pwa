@@ -125,9 +125,19 @@
     return cleaned;
   }
 
-  function todayStr() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  function todayStr(dateInput = null) {
+    const d = dateInput ? new Date(dateInput) : new Date();
+    const dt = Number.isNaN(d.getTime()) ? new Date() : d;
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  }
+
+  function isVocabDue(rec, today = todayStr(), nowMs = Date.now()) {
+    if (!rec) return false;
+    if (rec.dueAt) {
+      const dueMs = Date.parse(rec.dueAt);
+      if (!Number.isNaN(dueMs) && dueMs <= nowMs) return true;
+    }
+    return Boolean(rec.nextReview && rec.nextReview <= today);
   }
 
   function addDays(dateStr, days) {
@@ -330,7 +340,7 @@
     const { attemptId, type, itemId, correct, userAnswer, topicId, topicTitle, skillTag, guessing, selfCorrected, question, options, correctAnswer, explanation, sessionId, itemIndex, nextIndex, answeredAt } = payload;
     if (progress.attempts.some((a) => a.attemptId === attemptId)) return progress;
 
-    const today = (answeredAt && answeredAt.slice(0, 10)) || todayStr();
+    const today = answeredAt ? todayStr(answeredAt) : todayStr();
     if (!progress.dailyStats || progress.dailyStats.date !== today) {
       progress.dailyStats = { date: today, newWordsLearned: 0, reviewedCount: 0, minutesToday: 0, estimatedMinutesToday: 0, realSecondsToday: 0 };
     }
@@ -516,17 +526,21 @@
 
     // Fallback tạo phiên hoàn toàn offline trên điện thoại (kể cả lần đầu ở chế độ máy bay)
     const today = todayStr();
+    const nowMs = Date.now();
     const dueVocab = [];
     const newVocab = [];
     for (const v of vocabList) {
       const rec = local.vocab[v.id];
       if (rec) {
-        if (rec.nextReview <= today) dueVocab.push({ ...v, box: rec.box || 1, isNew: false });
+        if (isVocabDue(rec, today, nowMs)) {
+          const dueMs = rec.dueAt ? Date.parse(rec.dueAt) : NaN;
+          dueVocab.push({ ...v, box: rec.box || 1, isNew: false, _dueAtNow: !Number.isNaN(dueMs) && dueMs <= nowMs });
+        }
       } else {
         newVocab.push({ ...v, box: 0, isNew: true });
       }
     }
-    dueVocab.sort((a, b) => a.box - b.box);
+    dueVocab.sort((a, b) => (b._dueAtNow ? 1 : 0) - (a._dueAtNow ? 1 : 0) || a.box - b.box);
     if (mode === 'familiar3') {
       const familiar = vocabList
         .filter((v) => local.vocab[v.id] && ((local.vocab[v.id].box || 1) >= 3 || (local.vocab[v.id].correctCount || 0) > 0))
@@ -714,6 +728,8 @@
     setServerUrl,
     getPendingCount: () => readPendingQueue().length + readPendingBlocks().length,
     previewAnkiIntervals,
+    isVocabDue,
+    localDateStr: todayStr,
     recordTimeBlock,
     loadVocab,
     loadGrammarIndex,
