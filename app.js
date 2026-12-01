@@ -1005,7 +1005,7 @@ function updateTaskBadges({ vocabPending, activeMistakes, needsDailyStudy, needs
   const goMistakesBtn = document.getElementById('goMistakesBtn');
 
   if (navBadgeDash) navBadgeDash.classList.toggle('hidden', !needsDailyStudy);
-  if (navBadgePart5) navBadgePart5.classList.toggle('hidden', !needsPart5Today);
+  if (navBadgePart5) navBadgePart5.classList.add('hidden');
 
   if (navBadgeVocab) {
     if (vocabPending > 0) {
@@ -1061,7 +1061,32 @@ function renderDashboard() {
   const resolvedCount = (progress.mistakes || []).filter((m) => m.resolved).length;
   const dashWeeklySummary = document.getElementById('dashWeeklySummary');
   if (dashWeeklySummary) {
-    dashWeeklySummary.textContent = `Tuần này học ${activeDaysSet.size} ngày • Đã sửa ${resolvedCount} lỗi cũ`;
+    dashWeeklySummary.textContent = `Tuần này học ${activeDaysSet.size} ngày • Đã sửa ${resolvedCount} câu cũ`;
+  }
+
+  const dashWeekTargetBadge = document.getElementById('dashWeekTargetBadge');
+  if (dashWeekTargetBadge) {
+    dashWeekTargetBadge.textContent = `${activeDaysSet.size}/5 ngày`;
+  }
+
+  const dashWeekDots = document.getElementById('dashWeekDots');
+  if (dashWeekDots) {
+    const dayLabels = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    const dotsHtml = [];
+    for (let offset = -6; offset <= 0; offset += 1) {
+      const dateStr = addDays(today, offset);
+      const dObj = new Date(`${dateStr}T12:00:00`);
+      const label = dayLabels[dObj.getDay()] || '';
+      const isDone = activeDaysSet.has(dateStr);
+      const isTodayDot = offset === 0;
+      dotsHtml.push(
+        `<div class="week-day-col${isTodayDot ? ' is-today' : ''}">` +
+          `<span class="week-dot${isDone ? ' done' : ''}" aria-label="${label}: ${isDone ? 'đã học' : 'chưa học'}">${isDone ? '●' : '○'}</span>` +
+          `<span class="week-day-label">${label}</span>` +
+        `</div>`
+      );
+    }
+    dashWeekDots.innerHTML = dotsHtml.join('');
   }
 
   // Mục tiêu 30 phút/ngày (dùng chung realSecondsToday giữa Đồng hồ & Thanh tiến độ)
@@ -1096,26 +1121,6 @@ function renderDashboard() {
     dashStreakSub.textContent = `Đủ 30p: ${goal30Count} ngày • 🛡️ Bảo vệ chuỗi: ${usedFreeze ? 'Đã dùng tuần này' : 'Còn 1/tuần'}`;
   }
 
-  // 1 nút chính duy nhất ở đáy màn hình Hôm nay
-  const startDailyBtn = document.getElementById('startDailyBtn');
-  const sess = progress.activeSession;
-  if (startDailyBtn) {
-    const twoDaysAgo = addDays(today, -2);
-    const hasFamiliar = Object.values(progress.vocab || {}).some((v) => (v.box || 1) >= 3 || (v.correctCount || 0) > 0);
-    const isReturningAfterBreak = Boolean(progress.streak?.lastActiveDate && progress.streak.lastActiveDate <= twoDaysAgo && hasFamiliar);
-
-    if (sess && Array.isArray(sess.items) && sess.currentIndex < sess.items.length) {
-      startDailyBtn.textContent = `Tiếp tục học (${sess.currentIndex + 1}/${sess.items.length})`;
-      startDailyBtn.dataset.nextMode = 'resume';
-    } else if (isReturningAfterBreak) {
-      startDailyBtn.textContent = 'Ôn 3 từ quen · ~2 phút';
-      startDailyBtn.dataset.nextMode = 'familiar3';
-    } else {
-      startDailyBtn.textContent = 'Làm 1 câu · ~40 giây';
-      startDailyBtn.dataset.nextMode = 'one';
-    }
-  }
-
   // Tính thống kê từ vựng
   let dueCount = 0;
   let learnedCount = 0;
@@ -1144,13 +1149,16 @@ function renderDashboard() {
   dashGrammarDone.textContent = `${grammarDoneCount}/12`;
   dashGrammarBar.style.width = `${Math.round((grammarDoneCount / 12) * 100)}%`;
 
-  // Tìm chủ điểm gợi ý
+  // Đếm chủ điểm ngữ pháp cần ôn / gợi ý và câu cần làm lại duy nhất
+  let weakTopicsCount = 0;
   let suggestedTopic = 'Chủ điểm 1 (Từ loại và dạng từ)';
   if (grammarTopicsSummary.length > 0) {
-    const weak = grammarTopicsSummary.find((t) => {
+    const weakTopics = grammarTopicsSummary.filter((t) => {
       const g = progress.grammar?.[t.id];
       return g && g.attempts > 0 && g.lastAccuracy < 70;
     });
+    weakTopicsCount = weakTopics.length;
+    const weak = weakTopics[0];
     const nextNew = grammarTopicsSummary.find((t) => !progress.grammar?.[t.id]?.attempts);
     const picked = weak || nextNew;
     if (picked) {
@@ -1159,28 +1167,91 @@ function renderDashboard() {
       suggestedTopic = 'Đã luyện qua 12/12 chủ điểm — hãy làm Mini Test!';
     }
   }
+  const grammarDueCount = weakTopicsCount > 0 ? weakTopicsCount : (grammarDoneCount < 12 ? 1 : 0);
 
-  const activeMistakes = (progress.mistakes || []).filter((m) => !m.resolved).length;
-  const dashNextStepBanner = document.getElementById('dashNextStepBanner');
+  const pendingMistakeIds = new Set(
+    (progress.mistakes || [])
+      .filter((m) => !m.resolved)
+      .map((m) => m.itemId || m.id || `${m.itemType || 'item'}:${m.question || m.prompt || ''}`)
+  );
+  const activeMistakes = pendingMistakeIds.size;
+  const totalReviewDue = dueCount + activeMistakes + grammarDueCount;
+
+  // Cập nhật Hero "HỌC HÔM NAY"
   const dashWeekBadge = document.getElementById('dashWeekBadge');
-  const dashNextStepText = document.getElementById('dashNextStepText');
-  if (dashWeekBadge && dashNextStepText && dashNextStepBanner) {
+  if (dashWeekBadge) {
     const stageRatio = (learnedCount / totalVocab) * 0.6 + (grammarDoneCount / 12) * 0.4;
     const weekNum = Math.min(5, Math.max(1, Math.ceil(Math.max(0.01, stageRatio) * 5)));
-    dashWeekBadge.textContent = `Lộ trình Tuần ${weekNum}/5`;
-    if (dueCount === 0 && activeMistakes === 0) {
-      dashNextStepBanner.classList.add('all-clear');
-      dashNextStepText.innerHTML = `✅ Đã xong phần ôn đến hạn hôm nay • Đang có <strong>${newLeft}</strong> từ mới sẵn sàng học.`;
+    dashWeekBadge.textContent = `Tuần ${weekNum}/5`;
+  }
+
+  const dashReviewHeadline = document.getElementById('dashReviewHeadline');
+  const dashReviewSub = document.getElementById('dashReviewSub');
+  const heroPaoEmoji = document.getElementById('heroPaoEmoji');
+  const heroPaoName = document.getElementById('heroPaoName');
+  const petEmojiEl = document.getElementById('petEmoji');
+  const petNameEl = document.getElementById('petNameTitle');
+
+  if (dashReviewHeadline && dashReviewSub) {
+    if (totalReviewDue === 0) {
+      dashReviewHeadline.textContent = 'Bạn đã ôn xong hôm nay';
+      dashReviewSub.textContent = newLeft > 0
+        ? `🎉 Pao vỗ tay! Có ${newLeft} từ mới sẵn sàng học thêm`
+        : '🎉 Pao vỗ tay! Mọi mục đến hạn đều đã hoàn thành';
+      if (heroPaoEmoji) heroPaoEmoji.textContent = '🥳';
     } else {
-      dashNextStepBanner.classList.remove('all-clear');
-      dashNextStepText.innerHTML = `<strong>${dueCount}</strong> từ đến hạn · <strong>${activeMistakes}</strong> câu sai cần ôn · <strong>${realMins}/30</strong> phút hôm nay`;
+      dashReviewHeadline.textContent = `Hôm nay còn ${totalReviewDue} mục cần ôn`;
+      dashReviewSub.textContent = totalReviewDue <= 1
+        ? 'Khoảng 1 phút'
+        : `Khoảng ${Math.max(2, Math.round(totalReviewDue * 0.6))} phút`;
+      if (heroPaoEmoji) heroPaoEmoji.textContent = petEmojiEl?.textContent?.trim() || '🐼';
     }
   }
-  dashTodoList.innerHTML = `
-    <li>Ôn <strong>${dueCount}</strong> thẻ flashcard đến hạn + học <strong>${newLeft}</strong> từ mới.</li>
-    <li>Ngữ pháp Part 5 gợi ý: <strong>${suggestedTopic}</strong>.</li>
-    <li>Sổ lỗi: còn <strong>${activeMistakes}</strong> câu chưa nắm cần ôn lại.</li>
-  `;
+  if (heroPaoName && petNameEl) {
+    const rawPetName = petNameEl.textContent?.trim();
+    heroPaoName.textContent = rawPetName && rawPetName !== 'Trứng đồng hành' ? rawPetName : 'Pao';
+  }
+
+  const goFlashcardChip = document.getElementById('goFlashcardBtn');
+  const goMistakesChip = document.getElementById('goMistakesBtn');
+  const goGrammarChip = document.getElementById('goGrammarBtn');
+  if (goFlashcardChip) goFlashcardChip.textContent = `${dueCount} từ vựng`;
+  if (goMistakesChip) goMistakesChip.textContent = `${activeMistakes} câu cần làm lại`;
+  if (goGrammarChip) goGrammarChip.textContent = `${grammarDueCount} chủ điểm`;
+
+  // Cập nhật nút chính trong thẻ Hero
+  const startDailyBtn = document.getElementById('startDailyBtn');
+  const sess = progress.activeSession;
+  if (startDailyBtn) {
+    const twoDaysAgo = addDays(today, -2);
+    const hasFamiliar = Object.values(progress.vocab || {}).some((v) => (v.box || 1) >= 3 || (v.correctCount || 0) > 0);
+    const isReturningAfterBreak = Boolean(progress.streak?.lastActiveDate && progress.streak.lastActiveDate <= twoDaysAgo && hasFamiliar);
+
+    if (sess && Array.isArray(sess.items) && sess.currentIndex < sess.items.length) {
+      startDailyBtn.textContent = `Tiếp tục học (${sess.currentIndex + 1}/${sess.items.length}) →`;
+      startDailyBtn.dataset.nextMode = 'resume';
+    } else if (isReturningAfterBreak) {
+      startDailyBtn.textContent = 'Ôn 3 từ quen · ~2 phút →';
+      startDailyBtn.dataset.nextMode = 'familiar3';
+    } else if (totalReviewDue > 0) {
+      startDailyBtn.textContent = 'Bắt đầu ôn tập →';
+      startDailyBtn.dataset.nextMode = 'daily';
+    } else if (newLeft > 0) {
+      startDailyBtn.textContent = 'Học từ mới hôm nay →';
+      startDailyBtn.dataset.nextMode = 'daily';
+    } else {
+      startDailyBtn.textContent = 'Làm nhanh 1 câu →';
+      startDailyBtn.dataset.nextMode = 'one';
+    }
+  }
+
+  if (dashTodoList) {
+    dashTodoList.innerHTML = `
+      <li>Ôn <strong>${dueCount}</strong> thẻ flashcard đến hạn + học <strong>${newLeft}</strong> từ mới.</li>
+      <li>Ngữ pháp Part 5 gợi ý: <strong>${suggestedTopic}</strong>.</li>
+      <li>Câu cần làm lại: còn <strong>${activeMistakes}</strong> câu đang chờ ôn.</li>
+    `;
+  }
 
   // Điều kiện qua Giai đoạn 2
   const tests = progress.miniTests || [];
@@ -2373,6 +2444,15 @@ document.getElementById('startDailyBtn').addEventListener('click', () => {
 });
 document.getElementById('startBusyBtn').addEventListener('click', () => startGuidedSession('busy', true));
 document.getElementById('startBoostBtn').addEventListener('click', () => startGuidedSession('boost', true));
+const startOneBtn = document.getElementById('startOneBtn');
+if (startOneBtn) startOneBtn.addEventListener('click', () => startGuidedSession('one', true));
+const heroPaoPill = document.getElementById('heroPaoPill');
+if (heroPaoPill) {
+  heroPaoPill.addEventListener('click', () => {
+    const petCard = document.getElementById('petCard');
+    if (petCard) petCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
 exitSessionBtn.addEventListener('click', () => {
   if (sessRuntime.resumedAtMs) {
     sessRuntime.elapsedBeforeMs += Math.max(0, Date.now() - sessRuntime.resumedAtMs);

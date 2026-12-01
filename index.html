@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
   <script>
     if (localStorage.getItem('toeic_dark_mode') === 'true') {
       document.documentElement.classList.add('dark');
@@ -44,44 +44,75 @@
   <main class="container">
     <!-- TAB 0: TỔNG QUAN (DASHBOARD) -->
     <div id="tabDashboard" class="tab-panel">
-      <section class="dash-hero">
-        <div class="dash-streak-row">
-          <div>
-            <div class="label-sm">Chuỗi ngày học</div>
-            <div class="streak-value" id="dashStreak">0 ngày</div>
-            <div class="muted-text" id="dashWeeklySummary">Tuần này học 0 ngày • Đã sửa 0 lỗi cũ</div>
-            <div class="muted-text" id="dashStreakSub">Đủ 30p: 0 ngày • 🛡️ Bảo vệ chuỗi: Còn 1/tuần</div>
+      <section class="dash-hero dash-hero-modern">
+        <div class="hero-top-row">
+          <div class="hero-kicker-group">
+            <span class="hero-kicker">HỌC HÔM NAY</span>
+            <span id="dashWeekBadge" class="hero-pill">Tuần 1/5</span>
+            <span class="hero-pill" id="dashStageBadge">Giai đoạn 1</span>
           </div>
-          <div class="stage-badge" id="dashStageBadge">Đang học Giai đoạn 1</div>
+          <div class="hero-streak-pill" title="Chuỗi ngày học liên tiếp">
+            🔥 <span id="dashStreak">0 ngày</span>
+          </div>
         </div>
 
-        <div class="dash-todo">
-          <div id="dashNextStepBanner" class="dash-next-step">
-            <div class="dash-next-top">
-              <strong>Hôm nay học gì?</strong>
-              <span id="dashWeekBadge" class="topic-badge ready">Tuần 1/5</span>
-            </div>
-            <div id="dashNextStepText" class="muted-text">Đang tải kế hoạch hôm nay...</div>
-          </div>
-          <h3>Mục tiêu ≥ 30 phút/ngày</h3>
-          <div class="progress-track"><div id="dashMinutesBar" class="progress-fill"></div></div>
-          <div class="muted-text" id="dashMinutesText">Hôm nay: 0 / 30 phút</div>
-          <div class="focus-bar">
-            <div>
-              <span class="label-sm">Đồng hồ tập trung:</span>
-              <span id="focusClock" class="focus-clock">30:00</span>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button id="focusToggleBtn" class="btn btn-secondary btn-sm" type="button">Bật 30p</button>
-              <button id="focusResetBtn" class="btn btn-secondary btn-sm" type="button">Đặt lại</button>
+        <div class="hero-main-grid">
+          <div class="hero-main-copy">
+            <h2 id="dashReviewHeadline" class="hero-headline">Hôm nay còn 0 mục cần ôn</h2>
+            <p id="dashReviewSub" class="hero-sub">Khoảng 5 phút</p>
+
+            <div class="hero-breakdown-row" role="group" aria-label="Chi tiết mục cần ôn">
+              <button id="goFlashcardBtn" class="hero-chip" type="button">0 từ vựng</button>
+              <button id="goMistakesBtn" class="hero-chip" type="button">0 câu cần làm lại</button>
+              <button id="goGrammarBtn" class="hero-chip" type="button">0 chủ điểm</button>
             </div>
           </div>
-          <ul id="dashTodoList" class="todo-list" style="margin-top:10px;"></ul>
-          <div class="dash-quick-links">
-            <span class="label-sm">Mở nhanh:</span>
-            <button id="goFlashcardBtn" class="btn-tts" type="button">Flashcard</button>
-            <button id="goGrammarBtn" class="btn-tts" type="button">Part 5</button>
-            <button id="goMistakesBtn" class="btn-tts" type="button">Sổ lỗi</button>
+
+          <button id="heroPaoPill" class="hero-pao-box" type="button" title="Xem bạn đồng hành Pao">
+            <span id="heroPaoEmoji" class="hero-pao-emoji">🐼</span>
+            <span id="heroPaoName" class="hero-pao-label">Pao</span>
+          </button>
+        </div>
+
+        <div class="hero-cta-area">
+          <button id="startDailyBtn" class="btn-hero-primary" type="button">Bắt đầu ôn tập →</button>
+          <div class="hero-mode-row">
+            <button id="startBusyBtn" class="hero-mode-pill" type="button">⚡ 5 phút</button>
+            <button id="startBoostBtn" class="hero-mode-pill" type="button">🔥 30 phút</button>
+            <button id="startOneBtn" class="hero-mode-pill" type="button">🎯 1 câu</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="dash-card dash-week-card">
+        <div class="week-card-head">
+          <div>
+            <div class="label-sm">TUẦN NÀY</div>
+            <div class="muted-text" id="dashWeeklySummary">Tuần này học 0 ngày • Đã sửa 0 câu cũ</div>
+          </div>
+          <div id="dashWeekTargetBadge" class="topic-badge ready">0/5 ngày</div>
+        </div>
+
+        <div id="dashWeekDots" class="week-dots-row" aria-label="Tiến độ học 7 ngày trong tuần"></div>
+
+        <div class="muted-text" id="dashStreakSub">Đủ 30p: 0 ngày • 🛡️ Bảo vệ chuỗi: Còn 1/tuần</div>
+
+        <div class="week-goal-divider"></div>
+
+        <div class="week-goal-row">
+          <span class="label-sm">Mục tiêu ≥ 30 phút/ngày</span>
+          <span class="muted-text" id="dashMinutesText">Hôm nay: 0 / 30 phút</span>
+        </div>
+        <div class="progress-track"><div id="dashMinutesBar" class="progress-fill"></div></div>
+
+        <div class="focus-bar">
+          <div>
+            <span class="label-sm">Đồng hồ tập trung:</span>
+            <span id="focusClock" class="focus-clock">30:00</span>
+          </div>
+          <div class="focus-actions">
+            <button id="focusToggleBtn" class="btn btn-secondary btn-sm" type="button">Bật 30p</button>
+            <button id="focusResetBtn" class="btn btn-secondary btn-sm" type="button">Đặt lại</button>
           </div>
         </div>
       </section>
@@ -237,15 +268,6 @@
           <button id="syncNowBtn" class="btn btn-primary btn-sm" type="button">Đồng bộ ngay</button>
         </div>
       </section>
-
-      <!-- Thanh bấm 1 tay ở đáy màn hình Hôm nay -->
-      <div class="thumb-dock">
-        <div class="dock-sub-row">
-          <button id="startBusyBtn" class="btn btn-secondary btn-sm" type="button">⚡ Chỉ có 5 phút</button>
-          <button id="startBoostBtn" class="btn btn-secondary btn-sm" type="button">🔥 Tăng tốc 30 phút</button>
-        </div>
-        <button id="startDailyBtn" class="btn btn-primary btn-lg full-btn" type="button">Bắt đầu bài hôm nay</button>
-      </div>
     </div>
 
     <!-- TRÌNH HỌC THEO PHIÊN (1 CHẠM TỪ HÔM NAY) -->
@@ -715,7 +737,7 @@
   <script src="pet.js?v=8"></script>
   <script src="grammar-ui.js?v=7"></script>
   <script src="reminders.bundle.js?v=1"></script>
-  <script src="app.js?v=18"></script>
+  <script src="app.js?v=19"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

@@ -853,14 +853,14 @@ html.dark .mnemonic-badge {
   height: 18px;
   padding: 0 5px;
   border-radius: 999px;
-  background: #ef4444;
+  background: var(--primary);
   color: #ffffff;
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   font-weight: 700;
   line-height: 16px;
   text-align: center;
   border: 1.5px solid var(--surface);
-  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45);
+  box-shadow: 0 2px 6px rgba(91, 75, 219, 0.28);
   pointer-events: none;
 }
 
@@ -868,12 +868,11 @@ html.dark .mnemonic-badge {
   position: absolute;
   top: -3px;
   right: 3px;
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 999px;
-  background: #ef4444;
+  background: var(--primary);
   border: 1.5px solid var(--surface);
-  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.5);
   pointer-events: none;
 }
 
@@ -1771,11 +1770,7 @@ html.dark .mnemonic-badge {
     grid-column: 1 / -1;
   }
 
-  #tabDashboard #petCard,
-  #tabDashboard #petDisabledBar {
-    grid-column: 2;
-  }
-
+  #tabDashboard .dash-week-card,
   #tabDashboard #dashStreakRescueBanner,
   #tabDashboard #dashReminderNudge,
   #tabDashboard #studyReminderCard,
@@ -1783,15 +1778,285 @@ html.dark .mnemonic-badge {
     grid-column: 1;
   }
 
+  #tabDashboard #petCard,
+  #tabDashboard #petDisabledBar,
   #tabDashboard .dash-progress-grid,
-  #tabDashboard>section.dash-card:not(#studyReminderCard):not(#pcSyncCard):not(#petCard) {
+  #tabDashboard>section.dash-card:not(#studyReminderCard):not(#pcSyncCard):not(#petCard):not(.dash-week-card) {
     grid-column: 2;
   }
+}
 
-  #tabDashboard .thumb-dock {
-    grid-column: 1 / -1;
-    max-width: 520px;
+/* Modern Hero "HỌC HÔM NAY" & Weekly Dot Strip */
+.dash-hero.dash-hero-modern {
+  background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 58%, #7c3aed 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 14px 30px rgba(79, 70, 229, 0.22);
+}
+
+html.dark .dash-hero.dash-hero-modern {
+  background: linear-gradient(135deg, #312e81 0%, #4c1d95 62%, #5b21b6 100%);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.45);
+}
+
+.hero-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hero-kicker-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hero-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.hero-pill,
+.hero-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+.hero-main-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.hero-main-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-headline {
+  margin: 0;
+  font-size: 1.38rem;
+  line-height: 1.24;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.hero-sub {
+  margin: 5px 0 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.hero-breakdown-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.hero-chip {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 6px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.hero-chip:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+.hero-pao-box {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 68px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.hero-pao-emoji {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.hero-pao-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hero-cta-area {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-hero-primary {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #4f46e5;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 12px 16px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.btn-hero-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+}
+
+.hero-mode-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hero-mode-pill {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 8px 6px;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hero-mode-pill:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Weekly strip card */
+.dash-week-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.week-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.week-dots-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.week-day-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.week-dot {
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--border);
+}
+
+.week-dot.done {
+  color: var(--primary);
+}
+
+.week-day-col.is-today .week-day-label {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.week-day-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.week-goal-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 2px 0;
+}
+
+.week-goal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.focus-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 520px) {
+  .dash-hero.dash-hero-modern {
+    padding: 15px;
+    border-radius: 18px;
+  }
+
+  .hero-headline {
+    font-size: 1.22rem;
+  }
+
+  .hero-breakdown-row {
+    flex-direction: column;
+  }
+
+  .hero-chip {
     width: 100%;
-    margin: 4px auto 0;
+    text-align: left;
   }
 }
