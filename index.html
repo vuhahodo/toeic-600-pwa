@@ -15,7 +15,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=25" />
+  <link rel="stylesheet" href="styles.css?v=26" />
   <script>
     if (localStorage.getItem('toeic_dark_mode') === 'true') {
       document.documentElement.classList.add('dark');
@@ -879,11 +879,42 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+  <!-- Nút bot Pao Coach gọn đẹp -->
+  <button id="paoCoachFab" class="pao-coach-fab" type="button" aria-label="Mở Trợ lý Pao">
+    <span>🐼</span><span>Pao Coach</span>
+  </button>
+
+  <!-- Modal Trợ lý Pao (Giai đoạn 1) -->
+  <div id="paoCoachModal" class="pao-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="paoCoachTitle">
+    <div class="pao-modal-sheet">
+      <div class="reminder-card-head">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:1.35rem;">🐼</span>
+          <div>
+            <h3 id="paoCoachTitle" style="margin:0;font-size:1.02rem;">Trợ lý Pao • Giai đoạn 1</h3>
+            <p class="muted-text" style="font-size:0.78rem;margin:2px 0 0;">Gỡ từ lì, soi bẫy Part 5 &amp; chốt mục tiêu 22/30</p>
+          </div>
+        </div>
+        <button id="closePaoCoachBtn" class="btn btn-secondary btn-sm" type="button">Đóng</button>
+      </div>
+
+      <div class="pao-coach-actions">
+        <button id="coachStubbornWordsBtn" class="chip-btn pao-coach-chip" type="button">🧠 Gỡ từ hay quên</button>
+        <button id="coachTrapPart5Btn" class="chip-btn pao-coach-chip" type="button">🎯 Soi lỗi Part 5</button>
+        <button id="coachWeeklyPlanBtn" class="chip-btn pao-coach-chip" type="button">📈 Kế hoạch vượt 22/30</button>
+      </div>
+
+      <div id="paoCoachOutput" class="pao-coach-output">
+        Chọn 1 nút ở trên để Pao phân tích dữ liệu học thật của bạn nhé!
+      </div>
+    </div>
+  </div>
+
   <script src="storage.js?v=14"></script>
   <script src="pet.js?v=9"></script>
   <script src="grammar-ui.js?v=7"></script>
   <script src="reminders.bundle.js?v=1"></script>
-  <script src="app.js?v=27"></script>
+  <script src="app.js?v=28"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

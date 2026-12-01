@@ -3249,6 +3249,125 @@ if (askAiMistakeBtn) {
   });
 }
 
+// ---------- TRỢ LÝ PAO COACH (GIAI ĐOẠN 1) ----------
+const paoCoachFab = document.getElementById('paoCoachFab');
+const paoCoachModal = document.getElementById('paoCoachModal');
+const closePaoCoachBtn = document.getElementById('closePaoCoachBtn');
+const paoCoachOutput = document.getElementById('paoCoachOutput');
+const coachStubbornWordsBtn = document.getElementById('coachStubbornWordsBtn');
+const coachTrapPart5Btn = document.getElementById('coachTrapPart5Btn');
+const coachWeeklyPlanBtn = document.getElementById('coachWeeklyPlanBtn');
+
+if (paoCoachFab && paoCoachModal) {
+  paoCoachFab.addEventListener('click', () => {
+    paoCoachModal.classList.remove('hidden');
+  });
+}
+if (closePaoCoachBtn && paoCoachModal) {
+  closePaoCoachBtn.addEventListener('click', () => {
+    paoCoachModal.classList.add('hidden');
+  });
+}
+if (paoCoachModal) {
+  paoCoachModal.addEventListener('click', (e) => {
+    if (e.target === paoCoachModal) paoCoachModal.classList.add('hidden');
+  });
+}
+
+async function runPaoCoach(mode) {
+  if (!paoCoachOutput || !progress) return;
+  const hasKey = Boolean(ToeicStorage.getGeminiKey());
+
+  if (mode === 'stubborn') {
+    const stubborn = Object.entries(progress.vocab || {})
+      .filter(([, r]) => (r.wrongCount || 0) > 0 || (r.box || 1) <= 2)
+      .sort((a, b) => (b[1].wrongCount || 0) - (a[1].wrongCount || 0) || (a[1].box || 1) - (b[1].box || 1))
+      .slice(0, 4)
+      .map(([id, r]) => {
+        const w = vocabList.find((v) => v.id === id);
+        return w ? { word: w.word, meaning: w.meaningVi || w.meaning || '', mnemonic: w.mnemonic || '', wrong: r.wrongCount || 0, box: r.box || 1 } : null;
+      })
+      .filter(Boolean);
+
+    if (stubborn.length === 0) {
+      paoCoachOutput.textContent = '🎉 Hiện chưa có từ nào bị sai nhiều ở Hộp 1–2! Bạn cứ học tiếp từ mới hôm nay nhé.';
+      return;
+    }
+
+    const localLines = stubborn.map((s) => `• ${s.word} (${s.meaning}) — Hộp ${s.box}${s.mnemonic ? ` • Mẹo: ${s.mnemonic}` : ''}`).join('\n');
+    if (!hasKey) {
+      paoCoachOutput.textContent = `🧠 Top từ cần chú ý nhất của bạn:\n${localLines}\n\n💡 Mẹo: Nếu muốn Pao AI tạo câu chuyện liên tưởng & cặp từ dễ nhầm TOEIC cho các từ này, dán Gemini Key miễn phí vào Đồng bộ Cloud & Sao lưu.`;
+      return;
+    }
+    paoCoachOutput.textContent = '🐼 Pao đang phân tích từ hay quên...';
+    const res = await ToeicStorage.askPaoAI(
+      `Với người học TOEIC Giai đoạn 1, hãy tạo mẹo nhớ 1 dòng hoặc chỉ ra cặp từ dễ nhầm TOEIC cho mỗi từ sau (ngắn gọn bằng tiếng Việt):\n${stubborn.map((s) => `${s.word} (${s.meaning})`).join(', ')}`
+    );
+    paoCoachOutput.textContent = res.ok ? res.text : `🧠 Top từ cần chú ý:\n${localLines}\n\n⚠️ ${res.error}`;
+    return;
+  }
+
+  if (mode === 'traps') {
+    const today = getTodayStr();
+    const dueMistakes = (progress.mistakes || []).filter((m) => ToeicStorage.isMistakeDueToday(m, today));
+    if (dueMistakes.length === 0) {
+      paoCoachOutput.textContent = '✅ Hôm nay bạn không còn câu Part 5 nào cần làm lại!';
+      return;
+    }
+    const topicCounts = {};
+    dueMistakes.forEach((m) => {
+      const t = m.topicTitle || m.topicId || 'Part 5';
+      topicCounts[t] = (topicCounts[t] || 0) + 1;
+    });
+    const topTopics = Object.entries(topicCounts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const sample = dueMistakes[0];
+    const localSummary = `🎯 Bạn đang có ${dueMistakes.length} câu cần làm lại, nhiều nhất ở:\n${topTopics.map(([t, c]) => `• ${t}: ${c} câu`).join('\n')}\n\nVí dụ câu cần chú ý:\n"${sample.question}"\n→ Bạn chọn: ${sample.userAnswer} | Đúng: ${sample.correctAnswer}`;
+
+    if (!hasKey) {
+      paoCoachOutput.textContent = localSummary;
+      return;
+    }
+    paoCoachOutput.textContent = '🐼 Pao đang soi bẫy câu sai...';
+    const res = await ToeicStorage.askPaoAI(
+      `Chỉ ra đúng 1 cái bẫy khiến người học chọn "${sample.userAnswer}" thay vì "${sample.correctAnswer}" trong câu TOEIC Part 5 sau, và 1 mẹo nhận biết nhanh (tối đa 3 dòng tiếng Việt):\n"${sample.question}"\nGiải thích: ${sample.explanation || ''}`
+    );
+    paoCoachOutput.textContent = res.ok ? `${localSummary}\n\n✨ Phân tích Pao:\n${res.text}` : `${localSummary}\n\n⚠️ ${res.error}`;
+    return;
+  }
+
+  // mode === 'plan'
+  const totalVocab = vocabList.length || 600;
+  let mastered = 0;
+  Object.values(progress.vocab || {}).forEach((r) => {
+    if ((r.box || 1) >= 4) mastered += 1;
+  });
+  const masteredPct = Math.round((mastered / totalVocab) * 100);
+  const weakTopics = (grammarTopicsSummary || [])
+    .filter((t) => {
+      const g = progress.grammar?.[t.id];
+      return g && g.attempts > 0 && g.lastAccuracy < 70;
+    })
+    .map((t) => `${t.title} (${progress.grammar[t.id].lastAccuracy}%)`);
+  const tests = progress.miniTests || [];
+  const lastTest = tests.length > 0 ? `${tests[tests.length - 1].score}/30` : 'chưa làm';
+
+  const localPlan = `📈 Tình hình Giai đoạn 1:\n• Từ thuộc (Hộp 4–5): ${mastered}/${totalVocab} (${masteredPct}% / mục tiêu 80%)\n• Mini Test gần nhất: ${lastTest} (mục tiêu ≥ 22/30 × 2 lần)\n• Chủ điểm yếu: ${weakTopics.length ? weakTopics.join(', ') : 'Chưa có chủ điểm dưới 70%'}`;
+
+  if (!hasKey) {
+    paoCoachOutput.textContent = `${localPlan}\n\n👉 Gợi ý 3 ngày tới:\n1. Dọn hết câu Cần ôn mỗi ngày.\n2. Ôn chủ điểm yếu nhất trong Part 5.\n3. Khi tự tin làm lại Mini Test 30 câu.`;
+    return;
+  }
+  paoCoachOutput.textContent = '🐼 Pao đang lập kế hoạch 3 ngày tới...';
+  const res = await ToeicStorage.askPaoAI(
+    `Người học TOEIC Giai đoạn 1 có số liệu: thuộc ${mastered}/${totalVocab} từ (${masteredPct}%, mục tiêu 80%), Mini Test gần nhất ${lastTest} (mục tiêu >=22/30 2 lần), chủ điểm yếu: ${weakTopics.join(', ') || 'không'}. Hãy chốt đúng 3 gạch đầu dòng ngắn gọn việc cần làm trong 3 ngày tới bằng tiếng Việt.`
+  );
+  paoCoachOutput.textContent = res.ok ? `${localPlan}\n\n✨ Kế hoạch Pao gợi ý:\n${res.text}` : `${localPlan}\n\n⚠️ ${res.error}`;
+}
+
+if (coachStubbornWordsBtn) coachStubbornWordsBtn.addEventListener('click', () => runPaoCoach('stubborn'));
+if (coachTrapPart5Btn) coachTrapPart5Btn.addEventListener('click', () => runPaoCoach('traps'));
+if (coachWeeklyPlanBtn) coachWeeklyPlanBtn.addEventListener('click', () => runPaoCoach('plan'));
+
 document.querySelectorAll('.cloud-profile-pick').forEach((btn) => {
   btn.addEventListener('click', () => {
     const id = btn.dataset.cloudProfile;

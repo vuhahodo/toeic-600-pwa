@@ -1442,6 +1442,85 @@ html.dark .header-profile-pill.is-active-profile {
   border-top: 1px solid var(--border);
 }
 
+/* Trợ lý Pao Coach FAB & Bottom Sheet */
+.pao-coach-fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(79, 70, 229, 0.34);
+  transition: transform 0.14s ease, box-shadow 0.15s ease;
+}
+
+.pao-coach-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.42);
+}
+
+.pao-coach-fab:active {
+  transform: scale(0.97);
+}
+
+.pao-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+
+.pao-modal-sheet {
+  width: 100%;
+  max-width: 540px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.26);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 82vh;
+  overflow-y: auto;
+}
+
+.pao-coach-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pao-coach-chip {
+  font-size: 0.82rem;
+}
+
+.pao-coach-output {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 14px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
 .sync-row {
   margin-top: 10px;
   display: flex;
