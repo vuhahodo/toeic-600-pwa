@@ -58,21 +58,24 @@
   }
 
   function buildStageVisualHtml(stage, sp, isSleeping) {
-    const zzz = isSleeping ? '<text x="34" y="13" font-size="11">💤</text>' : '';
+    const sleepBadge = isSleeping ? '<span class="pet-sleep-badge" aria-hidden="true">💤</span>' : '';
+    const wrapImg = (src, alt, extraClass = '') =>
+      `<span class="pet-stage-wrap"><img class="pet-stage-img${extraClass ? ' ' + extraClass : ''}" src="${src}" alt="${alt}" />${sleepBadge}</span>`;
+
     if (stage === 'egg') {
-      return `<svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
-        <ellipse cx="24" cy="26" rx="13" ry="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-        <ellipse cx="20" cy="20" rx="3" ry="5" fill="#fffbeb" opacity="0.8"/>
-        ${zzz}
-      </svg>`;
+      return wrapImg('assets/pet/pao-egg.webp', 'Trứng đồng hành');
     }
     if (stage === 'crack') {
-      return `<svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
-        <ellipse cx="24" cy="26" rx="13" ry="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-        <path d="M16 21 L22 25 L19 30 L27 33 L32 27" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        ${zzz}
-      </svg>`;
+      return wrapImg('assets/pet/pao-crack.webp', 'Trứng bắt đầu nứt');
     }
+    if (sp.id === 'panda') {
+      if (stage === 'hatch' || stage === 'juvenile' || stage === 'growing') {
+        return wrapImg('assets/pet/pao-hatch.webp', sp.defaultNick);
+      }
+      return wrapImg('assets/pet/pao-scholar.webp', sp.defaultNick, 'is-scholar');
+    }
+
+    const zzz = isSleeping ? '<text x="34" y="13" font-size="11">💤</text>' : '';
     if (stage === 'hatch') {
       // Ló đầu ra từ vỏ trứng vỡ
       return `<svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">

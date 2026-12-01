@@ -1187,10 +1187,6 @@ function renderDashboard() {
 
   const dashReviewHeadline = document.getElementById('dashReviewHeadline');
   const dashReviewSub = document.getElementById('dashReviewSub');
-  const heroPaoEmoji = document.getElementById('heroPaoEmoji');
-  const heroPaoName = document.getElementById('heroPaoName');
-  const petEmojiEl = document.getElementById('petEmoji');
-  const petNameEl = document.getElementById('petNameTitle');
 
   if (dashReviewHeadline && dashReviewSub) {
     if (totalReviewDue === 0) {
@@ -1198,18 +1194,12 @@ function renderDashboard() {
       dashReviewSub.textContent = newLeft > 0
         ? `🎉 Pao vỗ tay! Có ${newLeft} từ mới sẵn sàng học thêm`
         : '🎉 Pao vỗ tay! Mọi mục đến hạn đều đã hoàn thành';
-      if (heroPaoEmoji) heroPaoEmoji.textContent = '🥳';
     } else {
       dashReviewHeadline.textContent = `Hôm nay còn ${totalReviewDue} mục cần ôn`;
       dashReviewSub.textContent = totalReviewDue <= 1
         ? 'Khoảng 1 phút'
         : `Khoảng ${Math.max(2, Math.round(totalReviewDue * 0.6))} phút`;
-      if (heroPaoEmoji) heroPaoEmoji.textContent = petEmojiEl?.textContent?.trim() || '🐼';
     }
-  }
-  if (heroPaoName && petNameEl) {
-    const rawPetName = petNameEl.textContent?.trim();
-    heroPaoName.textContent = rawPetName && rawPetName !== 'Trứng đồng hành' ? rawPetName : 'Pao';
   }
 
   const goFlashcardChip = document.getElementById('goFlashcardBtn');
@@ -2834,6 +2824,15 @@ function renderPetCard() {
     petEmoji.innerHTML = st.displayHtml;
   } else {
     petEmoji.textContent = st.displayEmoji;
+  }
+  const heroPaoEmojiEl = document.getElementById('heroPaoEmoji');
+  const heroPaoNameEl = document.getElementById('heroPaoName');
+  if (heroPaoEmojiEl) {
+    if (st.displayHtml) heroPaoEmojiEl.innerHTML = st.displayHtml;
+    else heroPaoEmojiEl.textContent = st.displayEmoji;
+  }
+  if (heroPaoNameEl) {
+    heroPaoNameEl.textContent = (st.stage === 'egg' || st.stage === 'crack') ? 'Trứng' : (st.current.name || 'Pao');
   }
   if (lastRenderedPetXp !== null && st.totalXp > lastRenderedPetXp) {
     petEmoji.classList.add('bounce');
