@@ -157,6 +157,100 @@ function renderVocabExtras(card, { ipaId, imageWrapId, imageId, collocBlockId, c
   }
 }
 
+function buildTargetWordForms(card) {
+  const forms = new Set();
+  const addForms = (w) => {
+    const clean = String(w || '').toLowerCase().replace(/[^a-z-]/g, '');
+    if (clean.length < 2) return;
+    forms.add(clean);
+    forms.add(`${clean}s`);
+    forms.add(`${clean}es`);
+    forms.add(`${clean}ed`);
+    forms.add(`${clean}d`);
+    forms.add(`${clean}ing`);
+    if (clean.endsWith('e') && clean.length > 2) {
+      forms.add(`${clean.slice(0, -1)}ing`);
+    }
+    if (clean.endsWith('y') && clean.length > 2) {
+      forms.add(`${clean.slice(0, -1)}ies`);
+      forms.add(`${clean.slice(0, -1)}ied`);
+    }
+  };
+  addForms(card?.word);
+  String(card?.wordFamily || '')
+    .split(/[,;/()]+/)
+    .map((part) => part.trim())
+    .filter((part) => /^[a-zA-Z-]{2,}$/.test(part))
+    .forEach(addForms);
+  return forms;
+}
+
+function setupSentencePractice(card, { panelId, toggleId, bodyId, inputId, checkBtnId, feedbackId }) {
+  const panel = document.getElementById(panelId);
+  const toggleBtn = document.getElementById(toggleId);
+  const body = document.getElementById(bodyId);
+  const input = document.getElementById(inputId);
+  const checkBtn = document.getElementById(checkBtnId);
+  const fb = document.getElementById(feedbackId);
+  if (!panel || !toggleBtn || !body || !input || !checkBtn || !fb || !card) return;
+
+  body.classList.add('hidden');
+  toggleBtn.setAttribute('aria-expanded', 'false');
+  input.value = '';
+  fb.classList.add('hidden');
+  fb.classList.remove('ok', 'err');
+  fb.textContent = '';
+
+  if (!panel.dataset.boundStop) {
+    panel.addEventListener('click', (e) => e.stopPropagation());
+    panel.dataset.boundStop = 'true';
+  }
+  toggleBtn.onclick = () => {
+    const isHidden = body.classList.toggle('hidden');
+    toggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    if (!isHidden) setTimeout(() => input.focus(), 40);
+  };
+
+  const evaluate = () => {
+    const raw = input.value.trim();
+    if (!raw) {
+      fb.className = 'make-sentence-fb err';
+      fb.textContent = 'Hãy gõ thử 1 câu tiếng Anh có chứa từ vừa học nhé.';
+      return;
+    }
+    const words = raw.split(/\s+/).filter(Boolean);
+    const tokens = raw.toLowerCase().split(/[^a-z-]+/).filter(Boolean);
+    const forms = buildTargetWordForms(card);
+    const usedTarget = tokens.some((t) => forms.has(t));
+    const issues = [];
+    if (!usedTarget) issues.push(`• Chưa thấy từ "${card.word}" (hoặc họ từ của nó) trong câu.`);
+    if (words.length < 4) issues.push('• Câu hơi ngắn — thử viết đủ Chủ ngữ + Động từ (từ 4 từ trở lên).');
+    if (!/^[A-Z]/.test(raw)) issues.push('• Nên viết hoa chữ cái đầu câu.');
+    if (!/[.!?]$/.test(raw)) issues.push('• Nên kết thúc câu bằng dấu chấm (.).');
+
+    const collocHit = (card.collocations || []).find((c) => c?.en && raw.toLowerCase().includes(c.en.toLowerCase()));
+    const refLine = card.exampleEn ? `\n\n📌 Câu mẫu chuẩn: "${card.exampleEn}"\n(${card.exampleVi || ''})` : '';
+
+    if (issues.length === 0) {
+      fb.className = 'make-sentence-fb ok';
+      fb.textContent = `✅ Chuẩn rồi! Bạn đã dùng đúng từ "${card.word}" trong câu hoàn chỉnh.` +
+        (collocHit ? `\n🌟 Điểm cộng: dùng đúng cụm "${collocHit.en}"!` : '') +
+        refLine;
+    } else {
+      fb.className = 'make-sentence-fb err';
+      fb.textContent = `⚠️ Cần chỉnh lại chút:\n${issues.join('\n')}${refLine}`;
+    }
+  };
+
+  checkBtn.onclick = evaluate;
+  input.onkeydown = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      evaluate();
+    }
+  };
+}
+
 function speakEn(text) {
   if (!text) return;
   if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
@@ -396,6 +490,14 @@ function renderCard() {
     mnemonicPanelId: 'mnemonicPanel',
     mnemonicToggleId: 'mnemonicToggleBtn',
     mnemonicContentId: 'mnemonicContent',
+  });
+  setupSentencePractice(currentCard, {
+    panelId: 'vocabSentencePanel',
+    toggleId: 'vocabSentenceToggleBtn',
+    bodyId: 'vocabSentenceBody',
+    inputId: 'vocabSentenceInput',
+    checkBtnId: 'vocabSentenceCheckBtn',
+    feedbackId: 'vocabSentenceFeedback',
   });
 
   const existing = progress.vocab?.[currentCard.id];
@@ -2140,6 +2242,14 @@ function renderSessionItem() {
       mnemonicPanelId: 'sessMnemonicPanel',
       mnemonicToggleId: 'sessMnemonicToggleBtn',
       mnemonicContentId: 'sessMnemonicContent',
+    });
+    setupSentencePractice(v, {
+      panelId: 'sessSentencePanel',
+      toggleId: 'sessSentenceToggleBtn',
+      bodyId: 'sessSentenceBody',
+      inputId: 'sessSentenceInput',
+      checkBtnId: 'sessSentenceCheckBtn',
+      feedbackId: 'sessSentenceFeedback',
     });
 
     const previews = ToeicStorage.previewAnkiIntervals(progress.vocab?.[v.id]);

@@ -15,7 +15,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=29" />
+  <link rel="stylesheet" href="styles.css?v=30" />
   <script>
     if (localStorage.getItem('toeic_dark_mode') === 'true') {
       document.documentElement.classList.add('dark');
@@ -422,6 +422,16 @@
                 nhớ</button>
               <div id="sessMnemonicContent" class="mnemonic-content hidden"></div>
             </div>
+            <div id="sessSentencePanel" class="make-sentence-panel">
+              <button id="sessSentenceToggleBtn" class="mnemonic-toggle" type="button" aria-expanded="false">✍️ Tự đặt câu nhớ lâu</button>
+              <div id="sessSentenceBody" class="make-sentence-body hidden">
+                <div class="make-sentence-row">
+                  <input id="sessSentenceInput" type="text" placeholder="Viết 1 câu tiếng Anh có từ này..." autocomplete="off" />
+                  <button id="sessSentenceCheckBtn" class="btn btn-primary btn-sm" type="button">Kiểm tra</button>
+                </div>
+                <div id="sessSentenceFeedback" class="make-sentence-fb hidden"></div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -613,6 +623,16 @@
               <button id="mnemonicToggleBtn" class="mnemonic-toggle" type="button" aria-expanded="false">💡 Xem mẹo
                 nhớ</button>
               <div id="mnemonicContent" class="mnemonic-content hidden"></div>
+            </div>
+            <div id="vocabSentencePanel" class="make-sentence-panel">
+              <button id="vocabSentenceToggleBtn" class="mnemonic-toggle" type="button" aria-expanded="false">✍️ Tự đặt câu nhớ lâu</button>
+              <div id="vocabSentenceBody" class="make-sentence-body hidden">
+                <div class="make-sentence-row">
+                  <input id="vocabSentenceInput" type="text" placeholder="Viết 1 câu tiếng Anh có từ này..." autocomplete="off" />
+                  <button id="vocabSentenceCheckBtn" class="btn btn-primary btn-sm" type="button">Kiểm tra</button>
+                </div>
+                <div id="vocabSentenceFeedback" class="make-sentence-fb hidden"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -890,7 +910,7 @@
   <script src="pet.js?v=9"></script>
   <script src="grammar-ui.js?v=7"></script>
   <script src="reminders.bundle.js?v=1"></script>
-  <script src="app.js?v=30"></script>
+  <script src="app.js?v=31"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

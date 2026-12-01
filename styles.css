@@ -1521,6 +1521,58 @@ html.dark .header-profile-pill.is-active-profile {
   white-space: pre-line;
 }
 
+/* Tự đặt câu trên Flashcard */
+.make-sentence-panel {
+  margin-top: 8px;
+}
+
+.make-sentence-body {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.make-sentence-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.make-sentence-row input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.make-sentence-fb {
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 0.85rem;
+  line-height: 1.48;
+  white-space: pre-line;
+  background: var(--surface);
+  border-left: 4px solid var(--primary);
+}
+
+.make-sentence-fb.ok {
+  border-left-color: var(--success);
+}
+
+.make-sentence-fb.err {
+  border-left-color: var(--hard);
+}
+
 .sync-row {
   margin-top: 10px;
   display: flex;
