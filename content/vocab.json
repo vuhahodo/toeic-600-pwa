@@ -67,7 +67,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Mở đầu cuộc họp, ai cũng nhìn vào tờ danh sách các mục cần bàn hôm nay.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 2, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 2, bật rung nhẹ âm /dʒ/.",
       "icon": "📋",
       "image": "assets/vocab/v002.webp"
     },
@@ -87,13 +87,13 @@
     "exampleVi": "Chúng tôi phải hoãn hội nghị vì một số diễn giả bị trễ chuyến.",
     "topic": "Văn phòng",
     "source": "ai_generated",
-    "ipaUs": "/poʊˈspoʊn/",
+    "ipaUs": "/poʊstˈpoʊn/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/postpone",
       "variants": [
-        "/poʊstˈpoʊn/"
+        "/poʊˈspoʊn/"
       ],
       "stressSyllable": 2
     },
@@ -259,7 +259,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"đính kèm\" trong công việc hành chính hằng ngày tại văn phòng.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 2, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 2, bật rõ âm /tʃ/ (ch).",
       "icon": "🗂️",
       "image": "assets/vocab/v007.webp"
     },
@@ -571,7 +571,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"quy trình, thủ tục\" trong công việc hành chính hằng ngày tại văn phòng.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 2, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 2, bật rung nhẹ âm /dʒ/.",
       "icon": "🗂️",
       "image": "assets/vocab/v015.webp"
     },
@@ -685,7 +685,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"một cách khẩn cấp\" trong công việc hành chính hằng ngày tại văn phòng.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "🗂️",
       "image": "assets/vocab/v018.webp"
     },
@@ -1303,7 +1303,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"chữ ký\" khi soạn thảo, ký kết và thực thi hợp đồng kinh doanh.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch).",
       "icon": "📜",
       "image": "assets/vocab/v034.webp"
     },
@@ -1379,7 +1379,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"lẫn nhau, song phương\" khi soạn thảo, ký kết và thực thi hợp đồng kinh doanh.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch).",
       "icon": "📜",
       "image": "assets/vocab/v036.webp"
     },
@@ -2425,7 +2425,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"đủ điều kiện\" trong quá trình tuyển dụng, đào tạo và quản lý nhân sự.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "👥",
       "image": "assets/vocab/v063.webp"
     },
@@ -2602,12 +2602,14 @@
     "exampleVi": "Ứng viên cho vị trí này phải thành thạo phân tích bảng tính.",
     "topic": "Nhân sự",
     "source": "ai_generated",
-    "ipaUs": "/prɑˈfɪʃənt/",
+    "ipaUs": "/prəˈfɪʃənt/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/proficient",
-      "variants": [],
+      "variants": [
+        "/prɑˈfɪʃənt/"
+      ],
       "stressSyllable": 2
     },
     "qa": {
@@ -2660,7 +2662,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"đúng giờ\" trong quá trình tuyển dụng, đào tạo và quản lý nhân sự.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch).",
       "icon": "👥",
       "image": "assets/vocab/v069.webp"
     },
@@ -2834,13 +2836,13 @@
     "exampleVi": "Công ty đã đưa ra khoản thưởng hằng quý để khích lệ những nhân viên đạt thành tích cao.",
     "topic": "Nhân sự",
     "source": "ai_generated",
-    "ipaUs": "/ˌɪnˈsɛnɪv/",
+    "ipaUs": "/ˌɪnˈsɛntɪv/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/incentive",
       "variants": [
-        "/ˌɪnˈsɛntɪv/"
+        "/ˌɪnˈsɛnɪv/"
       ],
       "stressSyllable": 2
     },
@@ -3168,7 +3170,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"chiến lược\" khi triển khai chiến dịch quảng bá và tiếp cận khách hàng.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "📣",
       "image": "assets/vocab/v082.webp"
     },
@@ -3441,7 +3443,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"hàng hóa\" khi triển khai chiến dịch quảng bá và tiếp cận khách hàng.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh), giữ âm cuối /z/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch), giữ âm cuối /z/.",
       "icon": "📣",
       "image": "assets/vocab/v089.webp"
     },
@@ -4188,7 +4190,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"máy chiếu\" trong công việc hành chính hằng ngày tại văn phòng.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 2, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 2, bật rung nhẹ âm /dʒ/.",
       "icon": "🗂️",
       "image": "assets/vocab/v108.webp"
     },
@@ -4814,7 +4816,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"sự mất điện / gián đoạn dịch vụ\" trong công việc hành chính hằng ngày tại văn phòng.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "🗂️",
       "image": "assets/vocab/v124.webp"
     },
@@ -5044,7 +5046,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"xác nhận đã nhận; ghi nhận\" trong công việc hành chính hằng ngày tại văn phòng.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 2, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 2, bật rung nhẹ âm /dʒ/.",
       "icon": "🗂️",
       "image": "assets/vocab/v130.webp"
     },
@@ -5392,7 +5394,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"sự vi phạm\" khi soạn thảo, ký kết và thực thi hợp đồng kinh doanh.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch).",
       "icon": "📜",
       "image": "assets/vocab/v139.webp"
     },
@@ -5794,13 +5796,13 @@
     "exampleVi": "Bảo vệ tài sản trí tuệ là ưu tiên hàng đầu của các công ty công nghệ.",
     "topic": "Hợp đồng",
     "source": "ai_generated",
-    "ipaUs": "/ˌɪnəˈlɛktʃuəl/",
+    "ipaUs": "/ˌɪntəˈlɛktʃuəl/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/intellectual",
       "variants": [
-        "/ˌɪntəˈlɛktʃuəl/"
+        "/ˌɪnəˈlɛktʃuəl/"
       ],
       "stressSyllable": 3
     },
@@ -5814,7 +5816,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"thuộc về trí tuệ\" khi soạn thảo, ký kết và thực thi hợp đồng kinh doanh.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 3, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 3, bật rõ âm /tʃ/ (ch).",
       "icon": "📜",
       "image": "assets/vocab/v150.webp"
     },
@@ -6324,7 +6326,7 @@
       "soundAlikeVi": null,
       "root": "co- (cùng nhau) + thân từ contingency",
       "storyVi": "Gắn tiền tố co- (cùng nhau) để nhớ nhanh nghĩa \"tình huống dự phòng\" khi soạn thảo, ký kết và thực thi hợp đồng kinh doanh.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 2, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 2, bật rung nhẹ âm /dʒ/.",
       "icon": "📜",
       "image": "assets/vocab/v163.webp"
     },
@@ -6422,13 +6424,13 @@
     "exampleVi": "Con dấu chứng minh giấy chứng nhận là bản thật.",
     "topic": "Hợp đồng",
     "source": "ai_generated",
-    "ipaUs": "/əˈθɛnɪk/",
+    "ipaUs": "/əˈθɛntɪk/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/authentic",
       "variants": [
-        "/əˈθɛntɪk/",
+        "/əˈθɛnɪk/",
         "/ɔˈθɛnɪk/",
         "/ɔˈθɛntɪk/"
       ],
@@ -6948,7 +6950,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"chăm chỉ, cần mẫn\" trong quá trình tuyển dụng, đào tạo và quản lý nhân sự.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/, giữ âm cuối /t/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/, giữ âm cuối /t/.",
       "icon": "👥",
       "image": "assets/vocab/v179.webp"
     },
@@ -8124,7 +8126,7 @@
       "soundAlikeVi": null,
       "root": "out- (ra ngoài / vượt) + thân từ outreach",
       "storyVi": "Gắn tiền tố out- (ra ngoài / vượt) để nhớ nhanh nghĩa \"hoạt động tiếp cận cộng đồng/khách hàng\" khi triển khai chiến dịch quảng bá và tiếp cận khách hàng.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch).",
       "icon": "📣",
       "image": "assets/vocab/v209.webp"
     },
@@ -8316,7 +8318,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"mức độ tương tác\" khi triển khai chiến dịch quảng bá và tiếp cận khách hàng.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 2, rung nhẹ âm /ʒ/, giữ âm cuối /t/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 2, bật rung nhẹ âm /dʒ/, giữ âm cuối /t/.",
       "icon": "📣",
       "image": "assets/vocab/v214.webp"
     },
@@ -8394,7 +8396,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"thị trường ngách\" khi triển khai chiến dịch quảng bá và tiếp cận khách hàng.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch).",
       "icon": "📣",
       "image": "assets/vocab/v216.webp"
     },
@@ -8934,7 +8936,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"bão hòa\" khi triển khai chiến dịch quảng bá và tiếp cận khách hàng.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh), giữ âm cuối /d/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch), giữ âm cuối /d/.",
       "icon": "📣",
       "image": "assets/vocab/v230.webp"
     },
@@ -9126,7 +9128,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"biến động, lên xuống\" khi triển khai chiến dịch quảng bá và tiếp cận khách hàng.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh), giữ âm cuối /t/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch), giữ âm cuối /t/.",
       "icon": "📣",
       "image": "assets/vocab/v235.webp"
     },
@@ -9380,7 +9382,7 @@
     "exampleVi": "Nhà thiết kế đã tạo một đồ họa thông tin tóm tắt khảo sát hằng năm.",
     "topic": "Marketing",
     "source": "ai_generated",
-    "ipaUs": "/ˈɪnfoʊˈɡræfɪk/",
+    "ipaUs": "/ˌɪnfoʊˈɡræfɪk/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
@@ -9868,7 +9870,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Gia đình thế chấp căn nhà mới mua để vay vốn ngân hàng trả góp dài hạn.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "🏡",
       "image": "assets/vocab/v254.webp"
     },
@@ -10212,7 +10214,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"tỉ giá hối đoái; trao đổi\" trong quản lý ngân sách, sổ sách và giao dịch tài chính.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 2, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 2, bật rõ âm /tʃ/ (ch).",
       "icon": "💰",
       "image": "assets/vocab/v263.webp"
     },
@@ -10368,7 +10370,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"sự sáp nhập\" trong quản lý ngân sách, sổ sách và giao dịch tài chính.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "💰",
       "image": "assets/vocab/v267.webp"
     },
@@ -10736,18 +10738,19 @@
     "exampleVi": "Vui lòng thanh toán mọi hóa đơn quá hạn trước cuối tuần này.",
     "topic": "Tài chính",
     "source": "ai_generated",
-    "ipaUs": "/ˈoʊvɝˈdu/",
+    "ipaUs": "/ˈoʊvɝˌdu/",
     "pronunciation": {
       "accent": "en-US",
-      "source": "Wiktionary (needs_review)",
+      "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/overdue",
       "variants": [
-        "/ˈoʊvɚˈdu/"
+        "/ˌoʊvɝˈdu/",
+        "/ˈoʊvɚˌdu/"
       ],
       "stressSyllable": 1
     },
     "qa": {
-      "ipaStatus": "needs_review",
+      "ipaStatus": "verified",
       "mnemonicStatus": "verified"
     },
     "mnemonic": {
@@ -10834,7 +10837,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"sổ cái kế toán\" trong quản lý ngân sách, sổ sách và giao dịch tài chính.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "💰",
       "image": "assets/vocab/v279.webp"
     },
@@ -11010,18 +11013,19 @@
     "exampleVi": "Chia sẻ không gian văn phòng giúp giảm chi phí vận hành cố định hằng tháng.",
     "topic": "Tài chính",
     "source": "ai_generated",
-    "ipaUs": "/ˈoʊvɝˈhɛd/",
+    "ipaUs": "/ˈoʊvɝˌhɛd/",
     "pronunciation": {
       "accent": "en-US",
-      "source": "Wiktionary (needs_review)",
+      "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/overhead",
       "variants": [
-        "/ˈoʊvɚˈhɛd/"
+        "/ˌoʊvɝˈhɛd/",
+        "/ˈoʊvɚˌhɛd/"
       ],
       "stressSyllable": 1
     },
     "qa": {
-      "ipaStatus": "needs_review",
+      "ipaStatus": "verified",
       "mnemonicStatus": "verified"
     },
     "mnemonic": {
@@ -11068,7 +11072,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"biên lợi nhuận\" trong quản lý ngân sách, sổ sách và giao dịch tài chính.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "💰",
       "image": "assets/vocab/v285.webp"
     },
@@ -11380,7 +11384,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"khoản chi tiêu\" trong quản lý ngân sách, sổ sách và giao dịch tài chính.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 2, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 2, bật rõ âm /tʃ/ (ch).",
       "icon": "💰",
       "image": "assets/vocab/v293.webp"
     },
@@ -11728,7 +11732,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"chứng từ thanh toán; phiếu ưu đãi\" trong quản lý ngân sách, sổ sách và giao dịch tài chính.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch).",
       "icon": "💰",
       "image": "assets/vocab/v302.webp"
     },
@@ -11748,12 +11752,14 @@
     "exampleVi": "Người thuê đã trả hết tiền thuê còn nợ trước khi gia hạn hợp đồng.",
     "topic": "Tài chính",
     "source": "ai_generated",
-    "ipaUs": "/əˈrɪə/",
+    "ipaUs": "/əˈrɪr/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary (dictionaryapi)",
       "sourceUrl": "https://en.wiktionary.org/wiki/arrear",
-      "variants": [],
+      "variants": [
+        "/əˈrɪə/"
+      ],
       "stressSyllable": 2
     },
     "qa": {
@@ -11766,7 +11772,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"tiền nợ quá hạn\" trong quản lý ngân sách, sổ sách và giao dịch tài chính.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 2.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 2, giữ âm /r/ cuối giọng Mỹ.",
       "icon": "💰",
       "image": "assets/vocab/v303.webp"
     },
@@ -11884,7 +11890,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"sự khởi hành\" khi đặt vé, làm thủ tục bay và lưu trú tại khách sạn.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 2, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 2, bật rõ âm /tʃ/ (ch).",
       "icon": "✈️",
       "image": "assets/vocab/v306.webp"
     },
@@ -11966,7 +11972,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"hành lý\" khi đặt vé, làm thủ tục bay và lưu trú tại khách sạn.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "✈️",
       "image": "assets/vocab/v308.webp"
     },
@@ -12452,12 +12458,14 @@
     "exampleVi": "Đặt vé khứ hồi rẻ hơn mua hai vé một chiều.",
     "topic": "Du lịch",
     "source": "ai_generated",
-    "ipaUs": "/ˈraʊndˈtrɪp/",
+    "ipaUs": "/ˈraʊndˌtrɪp/",
     "pronunciation": {
       "accent": "en-US",
       "source": "CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/round-trip",
-      "variants": [],
+      "variants": [
+        "/ˌraʊndˈtrɪp/"
+      ],
       "stressSyllable": 1
     },
     "qa": {
@@ -12528,13 +12536,13 @@
     "exampleVi": "Tôi thích ghế cạnh lối đi để dễ đứng dậy trên các chuyến bay dài.",
     "topic": "Du lịch",
     "source": "ai_generated",
-    "ipaUs": "/ˈaɪəl/",
+    "ipaUs": "/ˈaɪl/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/aisle",
       "variants": [
-        "/ˈaɪl/"
+        "/ˈaɪəl/"
       ],
       "stressSyllable": 1
     },
@@ -12816,7 +12824,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"làm thủ tục nhận phòng / lên máy bay\" khi đặt vé, làm thủ tục bay và lưu trú tại khách sạn.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch).",
       "icon": "✈️",
       "image": "assets/vocab/v330.webp"
     },
@@ -12854,7 +12862,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"giờ trả phòng; quầy thanh toán\" khi đặt vé, làm thủ tục bay và lưu trú tại khách sạn.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh), giữ âm cuối /t/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch), giữ âm cuối /t/.",
       "icon": "✈️",
       "image": "assets/vocab/v331.webp"
     },
@@ -13432,7 +13440,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"chứng mệt mỏi do lệch múi giờ\" khi đặt vé, làm thủ tục bay và lưu trú tại khách sạn.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "✈️",
       "image": "assets/vocab/v346.webp"
     },
@@ -13452,13 +13460,13 @@
     "exampleVi": "Chúng tôi dành chiều Chủ nhật để tham quan khu phố cổ.",
     "topic": "Du lịch",
     "source": "ai_generated",
-    "ipaUs": "/ˈsaɪtˈsiɪŋ/",
+    "ipaUs": "/ˈsaɪtˌsiɪŋ/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/sightseeing",
       "variants": [],
-      "stressSyllable": 2
+      "stressSyllable": 1
     },
     "qa": {
       "ipaStatus": "verified",
@@ -13470,7 +13478,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"việc tham quan ngắm cảnh\" khi đặt vé, làm thủ tục bay và lưu trú tại khách sạn.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 2.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, nhấn phụ âm tiết số 2.",
       "icon": "✈️",
       "image": "assets/vocab/v347.webp"
     },
@@ -13586,7 +13594,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"số dặm đã đi / điểm tích lũy bay\" khi đặt vé, làm thủ tục bay và lưu trú tại khách sạn.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "✈️",
       "image": "assets/vocab/v350.webp"
     },
@@ -13760,13 +13768,13 @@
     "exampleVi": "Giá phòng bao gồm bữa sáng kiểu lục địa phục vụ từ 6 giờ 30 sáng.",
     "topic": "Du lịch",
     "source": "ai_generated",
-    "ipaUs": "/ˌkɑntəˈnɛnəl/",
+    "ipaUs": "/ˌkɑntəˈnɛntəl/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/continental",
       "variants": [
-        "/ˌkɑntəˈnɛntəl/"
+        "/ˌkɑntəˈnɛnəl/"
       ],
       "stressSyllable": 3
     },
@@ -14053,7 +14061,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"đồ uống\" trong phục vụ món ăn, đồ uống và chăm sóc thực khách.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "🍽️",
       "image": "assets/vocab/v362.webp"
     },
@@ -14227,13 +14235,13 @@
     "exampleVi": "Cá chẽm nướng thảo mộc là món đặc sản trứ danh của bếp trưởng.",
     "topic": "Nhà hàng",
     "source": "ai_generated",
-    "ipaUs": "/ˈspeɪʃəlti/",
+    "ipaUs": "/ˈspɛʃəlti/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/specialty",
       "variants": [
-        "/ˈspɛʃəlti/"
+        "/ˈspeɪʃəlti/"
       ],
       "stressSyllable": 1
     },
@@ -14361,7 +14369,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"người ăn chay; món chay\" trong phục vụ món ăn, đồ uống và chăm sóc thực khách.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 3, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 3, bật rung nhẹ âm /dʒ/.",
       "icon": "🍽️",
       "image": "assets/vocab/v370.webp"
     },
@@ -14401,7 +14409,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"dị ứng\" trong phục vụ món ăn, đồ uống và chăm sóc thực khách.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "🍽️",
       "image": "assets/vocab/v371.webp"
     },
@@ -14537,15 +14545,16 @@
     "exampleVi": "Chuyên gia rượu vang đã kết hợp từng món ăn với một loại rượu địa phương.",
     "topic": "Nhà hàng",
     "source": "ai_generated",
-    "ipaUs": "/ˌsɒmˈmɛli.ə/",
+    "ipaUs": "/ˌsɑməlˈjeɪ/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary (dictionaryapi)",
       "sourceUrl": "https://en.wiktionary.org/wiki/sommelier",
       "variants": [
-        "/ˌsɔːməlˈjeɪ/"
+        "/ˌsɔməlˈjeɪ/",
+        "/ˌsəməlˈjeɪ/"
       ],
-      "stressSyllable": 1
+      "stressSyllable": 3
     },
     "qa": {
       "ipaStatus": "verified",
@@ -14557,7 +14566,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"chuyên gia rượu vang\" trong phục vụ món ăn, đồ uống và chăm sóc thực khách.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 3, kết thúc bằng âm /eɪ/ (âm r cuối câm).",
       "icon": "🍽️",
       "image": "assets/vocab/v375.webp"
     },
@@ -14653,16 +14662,15 @@
     "exampleVi": "Tiệc buffet sáng của khách sạn mở cửa hằng ngày lúc 6 giờ sáng.",
     "topic": "Nhà hàng",
     "source": "ai_generated",
-    "ipaUs": "/ˈbəfət/",
+    "ipaUs": "/bəˈfeɪ/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/buffet",
       "variants": [
-        "/bəˈfeɪ/",
-        "/ˈbʌfət/"
+        "/bʊˈfeɪ/"
       ],
-      "stressSyllable": 1
+      "stressSyllable": 2
     },
     "qa": {
       "ipaStatus": "verified",
@@ -14674,7 +14682,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"tiệc tự chọn\" trong phục vụ món ăn, đồ uống và chăm sóc thực khách.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, giữ âm cuối /t/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 2, kết thúc bằng âm /eɪ/ (chữ t cuối câm).",
       "icon": "🍽️",
       "image": "assets/vocab/v378.webp"
     },
@@ -15250,7 +15258,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"vệ sinh\" trong phục vụ món ăn, đồ uống và chăm sóc thực khách.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "🍽️",
       "image": "assets/vocab/v393.webp"
     },
@@ -16179,7 +16187,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"thuê bao chuyến\" khi đặt vé, làm thủ tục bay và lưu trú tại khách sạn.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch).",
       "icon": "✈️",
       "image": "assets/vocab/v417.webp"
     },
@@ -16333,7 +16341,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"bữa ăn gộp sáng-trưa\" trong phục vụ món ăn, đồ uống và chăm sóc thực khách.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch).",
       "icon": "🍽️",
       "image": "assets/vocab/v421.webp"
     },
@@ -16471,13 +16479,13 @@
     "exampleVi": "Nhà hàng thu một khoản phí nhỏ cho rượu mang từ bên ngoài vào.",
     "topic": "Nhà hàng",
     "source": "ai_generated",
-    "ipaUs": "/ˈkɔːkɪdʒ/",
+    "ipaUs": "/ˈkɔrkɪdʒ/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary (dictionaryapi)",
       "sourceUrl": "https://en.wiktionary.org/wiki/corkage",
       "variants": [
-        "/ˈkɔrkɪdʒ/"
+        "/ˈkɔrkədʒ/"
       ],
       "stressSyllable": 1
     },
@@ -16491,7 +16499,7 @@
       "soundAlikeVi": null,
       "root": "co- (cùng nhau) + thân từ corkage",
       "storyVi": "Gắn tiền tố co- (cùng nhau) để nhớ nhanh nghĩa \"phí mang rượu ngoài vào nhà hàng\" trong phục vụ món ăn, đồ uống và chăm sóc thực khách.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/ cuối từ.",
       "icon": "🍽️",
       "image": "assets/vocab/v425.webp"
     },
@@ -17338,7 +17346,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"dễ vỡ\" trên dây chuyền nhà máy, kiểm soát chất lượng và kho vận.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "⚙️",
       "image": "assets/vocab/v447.webp"
     },
@@ -17572,7 +17580,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"đóng gói; gói hàng\" trên dây chuyền nhà máy, kiểm soát chất lượng và kho vận.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "⚙️",
       "image": "assets/vocab/v453.webp"
     },
@@ -17844,7 +17852,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"tận dụng lại, cứu vãn\" trên dây chuyền nhà máy, kiểm soát chất lượng và kho vận.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "⚙️",
       "image": "assets/vocab/v460.webp"
     },
@@ -18230,7 +18238,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"máy phát điện\" trên dây chuyền nhà máy, kiểm soát chất lượng và kho vận.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "⚙️",
       "image": "assets/vocab/v470.webp"
     },
@@ -18288,13 +18296,13 @@
     "exampleVi": "Quạt hút thông gió cho buồng sơn để giữ không khí sạch.",
     "topic": "Sản xuất",
     "source": "ai_generated",
-    "ipaUs": "/ˈvɛnəˌleɪt/",
+    "ipaUs": "/ˈvɛntəˌleɪt/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/ventilate",
       "variants": [
-        "/ˈvɛntəˌleɪt/"
+        "/ˈvɛnəˌleɪt/"
       ],
       "stressSyllable": 1
     },
@@ -18386,7 +18394,7 @@
       "soundAlikeVi": null,
       "root": "dis- (tách ra / phủ định) + thân từ dispatch",
       "storyVi": "Gắn tiền tố dis- (tách ra / phủ định) để nhớ nhanh nghĩa \"điều phối, gửi đi\" trên dây chuyền nhà máy, kiểm soát chất lượng và kho vận.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 2, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 2, bật rõ âm /tʃ/ (ch).",
       "icon": "⚙️",
       "image": "assets/vocab/v474.webp"
     },
@@ -18406,12 +18414,14 @@
     "exampleVi": "Quét mã vạch trên mỗi thùng hàng để cập nhật hệ thống tồn kho.",
     "topic": "Sản xuất",
     "source": "ai_generated",
-    "ipaUs": "/ˈbɑː(r)kəʊd/",
+    "ipaUs": "/ˈbɑrˌkoʊd/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary (dictionaryapi)",
       "sourceUrl": "https://en.wiktionary.org/wiki/barcode",
-      "variants": [],
+      "variants": [
+        "/ˈbɑrkoʊd/"
+      ],
       "stressSyllable": 1
     },
     "qa": {
@@ -18424,7 +18434,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"mã vạch\" trên dây chuyền nhà máy, kiểm soát chất lượng và kho vận.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, giữ âm cuối /d/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, giữ âm /r/ giữa từ và âm cuối /d/.",
       "icon": "⚙️",
       "image": "assets/vocab/v475.webp"
     },
@@ -18618,7 +18628,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"mẻ, lô\" trên dây chuyền nhà máy, kiểm soát chất lượng và kho vận.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch).",
       "icon": "⚙️",
       "image": "assets/vocab/v480.webp"
     },
@@ -19848,7 +19858,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"liền kề, sát bên\" khi thuê, mua bán, cải tạo hoặc quản lý tòa nhà.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 2, rung nhẹ âm /ʒ/, giữ âm cuối /t/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 2, bật rung nhẹ âm /dʒ/, giữ âm cuối /t/.",
       "icon": "🏢",
       "image": "assets/vocab/v512.webp"
     },
@@ -20101,15 +20111,14 @@
     "exampleVi": "Hệ thống phun nước chữa cháy được kiểm tra hằng năm theo quy định thành phố.",
     "topic": "Bất động sản",
     "source": "ai_generated",
-    "ipaUs": "/ˈsprɪŋkəlɝ/",
+    "ipaUs": "/ˈsprɪŋklɝ/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/sprinkler",
       "variants": [
-        "/ˈsprɪŋklɝ/",
-        "/ˈsprɪŋklɚ/",
-        "/ˈsprɪŋkəlɚ/"
+        "/ˈsprɪŋkəlɝ/",
+        "/ˈsprɪŋklɚ/"
       ],
       "stressSyllable": 1
     },
@@ -20205,7 +20214,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"công ty/phí môi giới\" khi thuê, mua bán, cải tạo hoặc quản lý tòa nhà.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "🏢",
       "image": "assets/vocab/v521.webp"
     },
@@ -20480,7 +20489,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"thiết bị gắn cố định\" khi thuê, mua bán, cải tạo hoặc quản lý tòa nhà.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch).",
       "icon": "🏢",
       "image": "assets/vocab/v528.webp"
     },
@@ -20518,7 +20527,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"diện tích\" khi thuê, mua bán, cải tạo hoặc quản lý tòa nhà.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "🏢",
       "image": "assets/vocab/v529.webp"
     },
@@ -20576,13 +20585,13 @@
     "exampleVi": "Cảnh quan cây xanh mới quanh lối vào khiến khuôn viên trông thu hút hơn.",
     "topic": "Bất động sản",
     "source": "ai_generated",
-    "ipaUs": "/ˈlænˌskeɪpɪŋ/",
+    "ipaUs": "/ˈlændˌskeɪpɪŋ/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/landscaping",
       "variants": [
-        "/ˈlændˌskeɪpɪŋ/"
+        "/ˈlænˌskeɪpɪŋ/"
       ],
       "stressSyllable": 1
     },
@@ -20922,12 +20931,14 @@
     "exampleVi": "Chỗ đỗ xe ở khu trung tâm khá hạn chế trong giờ làm việc.",
     "topic": "Bất động sản",
     "source": "ai_generated",
-    "ipaUs": "/ˈdaʊnˈtaʊn/",
+    "ipaUs": "/ˌdaʊnˈtaʊn/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/downtown",
-      "variants": [],
+      "variants": [
+        "/ˈdaʊnˌtaʊn/"
+      ],
       "stressSyllable": 2
     },
     "qa": {
@@ -21286,7 +21297,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"buổi kiểm tra sức khỏe định kỳ\" tại phòng khám, bệnh viện và chăm sóc sức khỏe nhân viên.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh), giữ âm cuối /p/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch), giữ âm cuối /p/.",
       "icon": "🩺",
       "image": "assets/vocab/v549.webp"
     },
@@ -21520,7 +21531,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"tư thế\" tại phòng khám, bệnh viện và chăm sóc sức khỏe nhân viên.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch).",
       "icon": "🩺",
       "image": "assets/vocab/v555.webp"
     },
@@ -21656,15 +21667,15 @@
     "exampleVi": "Phòng khám giúp các vận động viên chấn thương phục hồi an toàn.",
     "topic": "Sức khỏe",
     "source": "ai_generated",
-    "ipaUs": "/ˌriəˈbɪləˌteɪt/",
+    "ipaUs": "/ˌrihəˈbɪləˌteɪt/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/rehabilitate",
       "variants": [
-        "/ˌrihəˈbɪləˌteɪt/"
+        "/ˌriəˈbɪləˌteɪt/"
       ],
-      "stressSyllable": 2
+      "stressSyllable": 3
     },
     "qa": {
       "ipaStatus": "verified",
@@ -21676,7 +21687,7 @@
       "soundAlikeVi": null,
       "root": "re- (lại / trở lại) + thân từ rehabilitate",
       "storyVi": "Gắn tiền tố re- (lại / trở lại) để nhớ nhanh nghĩa \"phục hồi chức năng\" tại phòng khám, bệnh viện và chăm sóc sức khỏe nhân viên.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 2, giữ âm cuối /t/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 3, giữ âm cuối /t/.",
       "icon": "🩺",
       "image": "assets/vocab/v559.webp"
     },
@@ -21754,7 +21765,7 @@
       "soundAlikeVi": null,
       "root": "co- (cùng nhau) + thân từ contagious",
       "storyVi": "Gắn tiền tố co- (cùng nhau) để nhớ nhanh nghĩa \"dễ lây nhiễm\" tại phòng khám, bệnh viện và chăm sóc sức khỏe nhân viên.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 2, rung nhẹ âm /ʒ/, giữ âm cuối /s/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 2, bật rung nhẹ âm /dʒ/, giữ âm cuối /s/.",
       "icon": "🩺",
       "image": "assets/vocab/v561.webp"
     },
@@ -21868,7 +21879,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"băng gạc; băng bó\" tại phòng khám, bệnh viện và chăm sóc sức khỏe nhân viên.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "🩺",
       "image": "assets/vocab/v564.webp"
     },
@@ -21888,12 +21899,14 @@
     "exampleVi": "Mười tình nguyện viên đã hoàn thành khóa đào tạo sơ cứu có chứng chỉ tháng này.",
     "topic": "Sức khỏe",
     "source": "ai_generated",
-    "ipaUs": "/ˈfɝstˈeɪd/",
+    "ipaUs": "/ˈfɝstˌeɪd/",
     "pronunciation": {
       "accent": "en-US",
       "source": "CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/first-aid",
-      "variants": [],
+      "variants": [
+        "/ˌfɝstˈeɪd/"
+      ],
       "stressSyllable": 1
     },
     "qa": {
@@ -21964,16 +21977,15 @@
     "exampleVi": "Gọi 115 trong trường hợp khẩn cấp y tế.",
     "topic": "Sức khỏe",
     "source": "ai_generated",
-    "ipaUs": "/ˈimɝdʒənsi/",
+    "ipaUs": "/ɪˈmɝdʒənsi/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/emergency",
       "variants": [
-        "/ɪˈmɝdʒənsi/",
         "/ˈimɚdʒənsi/"
       ],
-      "stressSyllable": 1
+      "stressSyllable": 2
     },
     "qa": {
       "ipaStatus": "verified",
@@ -21985,7 +21997,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"tình huống khẩn cấp\" tại phòng khám, bệnh viện và chăm sóc sức khỏe nhân viên.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 2, bật rung nhẹ âm /dʒ/.",
       "icon": "🩺",
       "image": "assets/vocab/v567.webp"
     },
@@ -22025,7 +22037,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"bác sĩ phẫu thuật\" tại phòng khám, bệnh viện và chăm sóc sức khỏe nhân viên.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "🩺",
       "image": "assets/vocab/v568.webp"
     },
@@ -22083,13 +22095,13 @@
     "exampleVi": "Gói phúc lợi chi trả hai lần lấy cao răng định kỳ mỗi năm.",
     "topic": "Sức khỏe",
     "source": "ai_generated",
-    "ipaUs": "/ˈdɛnəl/",
+    "ipaUs": "/ˈdɛntəl/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/dental",
       "variants": [
-        "/ˈdɛntəl/"
+        "/ˈdɛnəl/"
       ],
       "stressSyllable": 1
     },
@@ -22181,7 +22193,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"liều lượng\" tại phòng khám, bệnh viện và chăm sóc sức khỏe nhân viên.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "🩺",
       "image": "assets/vocab/v572.webp"
     },
@@ -22201,12 +22213,14 @@
     "exampleVi": "Buồn ngủ là tác dụng phụ phổ biến của loại thuốc dị ứng này.",
     "topic": "Sức khỏe",
     "source": "ai_generated",
-    "ipaUs": "/ˈsaɪdɪˈfɛkt/",
+    "ipaUs": "/ˈsaɪdɪˌfɛkt/",
     "pronunciation": {
       "accent": "en-US",
       "source": "CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/side-effect",
-      "variants": [],
+      "variants": [
+        "/ˈsaɪd ɪˌfɛkt/"
+      ],
       "stressSyllable": 1
     },
     "qa": {
@@ -22839,7 +22853,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"động tác giãn cơ\" tại phòng khám, bệnh viện và chăm sóc sức khỏe nhân viên.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, chu môi nhẹ phát âm /ʃ/ (sh).",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rõ âm /tʃ/ (ch).",
       "icon": "🩺",
       "image": "assets/vocab/v589.webp"
     },
@@ -22879,7 +22893,7 @@
       "soundAlikeVi": null,
       "root": null,
       "storyVi": "Hình dung tình huống \"chất gây dị ứng\" tại phòng khám, bệnh viện và chăm sóc sức khỏe nhân viên.",
-      "pronunciationNoteVi": "Nhấn âm tiết số 1, rung nhẹ âm /ʒ/.",
+      "pronunciationNoteVi": "Nhấn âm tiết số 1, bật rung nhẹ âm /dʒ/.",
       "icon": "🩺",
       "image": "assets/vocab/v590.webp"
     },
@@ -22899,15 +22913,14 @@
     "exampleVi": "Khoa hồi sức tích cực đã bổ sung thêm mười máy thở hiện đại.",
     "topic": "Sức khỏe",
     "source": "ai_generated",
-    "ipaUs": "/ˈvɛnəˌleɪtɝ/",
+    "ipaUs": "/ˈvɛntəˌleɪtɝ/",
     "pronunciation": {
       "accent": "en-US",
       "source": "Wiktionary+CMUdict",
       "sourceUrl": "https://en.wiktionary.org/wiki/ventilator",
       "variants": [
-        "/ˈvɛntəˌleɪtɝ/",
-        "/ˈvɛntəˌleɪtɚ/",
-        "/ˈvɛnəˌleɪtɚ/"
+        "/ˈvɛnəˌleɪtɝ/",
+        "/ˈvɛntəˌleɪtɚ/"
       ],
       "stressSyllable": 1
     },
