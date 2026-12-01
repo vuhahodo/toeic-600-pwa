@@ -3086,12 +3086,63 @@ if (syncNowBtn) {
     }
   }
 
+  const REMINDER_CARD_COLLAPSED_KEY = 'toeic_reminder_card_collapsed';
+
+  function isCardCollapsed() {
+    try {
+      return global.localStorage.getItem(REMINDER_CARD_COLLAPSED_KEY) === 'true';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function formatReminderSummary() {
+    const plugin = notificationsPlugin();
+    if (isNativeApp() && Boolean(plugin)) {
+      const settings = readSettings();
+      if (!settings.enabled) return 'Đang tắt · Bấm Mở rộng để cài giờ nhắc';
+      const dayNames = { 2: 'T2', 3: 'T3', 4: 'T4', 5: 'T5', 6: 'T6', 7: 'T7', 1: 'CN' };
+      const daysText = settings.days.length === 7
+        ? 'Mỗi ngày'
+        : settings.days.map((d) => dayNames[d]).filter(Boolean).join(', ');
+      const rescueText = settings.rescueEnabled ? ' (+ cứu chuỗi ' + settings.rescueTime + ')' : '';
+      return 'Đang bật ' + settings.time + (daysText ? ' · ' + daysText : '') + rescueText;
+    }
+    const icsTime = global.document.getElementById('reminderIcsTime')?.value || '20:00';
+    return 'Lịch iPhone (.ics) · ' + icsTime + ' mỗi ngày';
+  }
+
+  function syncReminderCardCollapse() {
+    const body = global.document.getElementById('studyReminderBody');
+    const toggleBtn = global.document.getElementById('toggleReminderCardBtn');
+    const summary = global.document.getElementById('reminderCompactSummary');
+    if (!body || !toggleBtn) return;
+
+    const collapsed = isCardCollapsed();
+    body.classList.toggle('hidden', collapsed);
+    toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    toggleBtn.textContent = collapsed ? 'Mở rộng' : 'Thu gọn';
+    if (summary) {
+      summary.textContent = formatReminderSummary();
+      summary.classList.toggle('hidden', !collapsed);
+    }
+  }
+
+  function setCardCollapsed(collapsed) {
+    try {
+      global.localStorage.setItem(REMINDER_CARD_COLLAPSED_KEY, collapsed ? 'true' : 'false');
+    } catch (_) {}
+    syncReminderCardCollapse();
+  }
+
   function updateDashboard() {
     updateDashboardNudge();
     updateDashboardRescueBanner();
+    syncReminderCardCollapse();
   }
 
   function scrollToReminderCard() {
+    setCardCollapsed(false);
     const card = global.document.getElementById('studyReminderCard');
     if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
@@ -3570,6 +3621,19 @@ if (syncNowBtn) {
       });
     });
     webTestButton.dataset.bound = 'true';
+  }
+
+  const toggleReminderCardBtn = global.document.getElementById('toggleReminderCardBtn');
+  if (toggleReminderCardBtn && !toggleReminderCardBtn.dataset.bound) {
+    toggleReminderCardBtn.addEventListener('click', () => {
+      setCardCollapsed(!isCardCollapsed());
+    });
+    toggleReminderCardBtn.dataset.bound = 'true';
+  }
+  const reminderIcsTimeInput = global.document.getElementById('reminderIcsTime');
+  if (reminderIcsTimeInput && !reminderIcsTimeInput.dataset.boundCollapse) {
+    reminderIcsTimeInput.addEventListener('change', syncReminderCardCollapse);
+    reminderIcsTimeInput.dataset.boundCollapse = 'true';
   }
 
   const nudgeButton = global.document.getElementById('openReminderSettingsBtn');

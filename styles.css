@@ -805,12 +805,15 @@ html.dark .mnemonic-badge {
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .card-word {
     font-size: 1.7rem;
   }
+
   .leitner-bar {
     gap: 4px;
   }
+
   .box-pill span {
     font-size: 0.65rem;
   }
@@ -1351,10 +1354,21 @@ html.dark .mnemonic-badge {
   opacity: 0.92;
 }
 
-.btn-anki-again { background: var(--danger); }
-.btn-anki-hard { background: var(--hard); }
-.btn-anki-good { background: var(--success); }
-.btn-anki-easy { background: var(--easy); }
+.btn-anki-again {
+  background: var(--danger);
+}
+
+.btn-anki-hard {
+  background: var(--hard);
+}
+
+.btn-anki-good {
+  background: var(--success);
+}
+
+.btn-anki-easy {
+  background: var(--easy);
+}
 
 .tts-row {
   display: flex;
@@ -1506,7 +1520,7 @@ html.dark .mnemonic-badge {
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at 12% 20%, rgba(99, 102, 241, 0.12), transparent 55%),
-              radial-gradient(circle at 90% 85%, rgba(16, 185, 129, 0.1), transparent 50%);
+    radial-gradient(circle at 90% 85%, rgba(16, 185, 129, 0.1), transparent 50%);
   pointer-events: none;
 }
 
@@ -1541,8 +1555,15 @@ html.dark .mnemonic-badge {
 }
 
 @keyframes petFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-2.5px); }
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-2.5px);
+  }
 }
 
 .pet-info {
@@ -1623,6 +1644,27 @@ html.dark .mnemonic-badge {
   color: var(--text-muted);
 }
 
+.reminder-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.reminder-card-head h3 {
+  margin: 0;
+}
+
+#reminderCompactSummary {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+}
+
+#studyReminderBody {
+  margin-top: 8px;
+}
+
 .reminder-nudge {
   padding: 10px 14px;
   background: var(--surface-alt);
@@ -1690,6 +1732,7 @@ html.dark .mnemonic-badge {
 }
 
 @media (max-width: 520px) {
+
   .reminder-banner,
   .reminder-nudge {
     align-items: stretch;
@@ -1710,6 +1753,7 @@ html.dark .mnemonic-badge {
 
 /* Bố cục rộng hơn và cân đối 2 cột trên Desktop (>= 1024px) */
 @media (min-width: 1024px) {
+
   .header-inner,
   .main-nav,
   .container {
@@ -1740,7 +1784,7 @@ html.dark .mnemonic-badge {
   }
 
   #tabDashboard .dash-progress-grid,
-  #tabDashboard > section.dash-card:not(#studyReminderCard):not(#pcSyncCard):not(#petCard) {
+  #tabDashboard>section.dash-card:not(#studyReminderCard):not(#pcSyncCard):not(#petCard) {
     grid-column: 2;
   }
 

@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
   <script>
     if (localStorage.getItem('toeic_dark_mode') === 'true') {
       document.documentElement.classList.add('dark');
@@ -141,8 +141,15 @@
       </div>
 
       <section class="dash-card" id="studyReminderCard">
-        <h3>Nhắc mình học</h3>
-        <div id="reminderNativeControls" class="hidden">
+        <div class="reminder-card-head">
+          <div>
+            <h3>Nhắc mình học</h3>
+            <p id="reminderCompactSummary" class="muted-text hidden"></p>
+          </div>
+          <button id="toggleReminderCardBtn" class="btn btn-secondary btn-sm" type="button" aria-expanded="true" aria-controls="studyReminderBody">Thu gọn</button>
+        </div>
+        <div id="studyReminderBody">
+          <div id="reminderNativeControls" class="hidden">
           <p class="muted-text">Chọn giờ và ngày học quen thuộc. App sẽ tự bỏ qua ngày bạn đã học và có thể nhắc cứu chuỗi vào buổi tối.</p>
           <label class="reminder-setting-row">
             <input id="reminderEnabled" type="checkbox" />
@@ -192,6 +199,7 @@
             <button id="testWebReminderBtn" class="btn btn-secondary btn-sm" type="button">Thử thông báo (5s)</button>
           </div>
           <p id="reminderIcsStatus" class="muted-text" role="status" aria-live="polite">Lịch sẽ lặp mỗi ngày và nhắc đúng giờ đã chọn.</p>
+          </div>
         </div>
       </section>
 
@@ -707,7 +715,7 @@
   <script src="pet.js?v=8"></script>
   <script src="grammar-ui.js?v=7"></script>
   <script src="reminders.bundle.js?v=1"></script>
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
