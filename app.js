@@ -2492,6 +2492,286 @@ if (syncNowBtn) {
   });
 }
 
+(function registerStudyReminders(global) {
+  const SETTINGS_KEY = 'toeic_study_reminders_v1';
+  const HORIZON_DAYS = 60;
+  const DEFAULT_SETTINGS = {
+    enabled: false,
+    time: '20:00',
+    days: [2, 3, 4, 5, 6],
+    scheduledIds: []
+  };
+
+  let appReady = false;
+  let pendingQuickStart = false;
+
+  function isNativeApp() {
+    return Boolean(global.Capacitor && typeof global.Capacitor.isNativePlatform === 'function' && global.Capacitor.isNativePlatform());
+  }
+
+  function notificationsPlugin() {
+    return global.ToeicLocalNotifications || null;
+  }
+
+  function readSettings() {
+    try {
+      const stored = JSON.parse(global.localStorage.getItem(SETTINGS_KEY) || '{}');
+      return {
+        enabled: stored.enabled === true,
+        time: /^\d{2}:\d{2}$/.test(stored.time || '') ? stored.time : DEFAULT_SETTINGS.time,
+        days: Array.isArray(stored.days)
+          ? [...new Set(stored.days.map(Number).filter((day) => day >= 1 && day <= 7))]
+          : DEFAULT_SETTINGS.days.slice(),
+        scheduledIds: Array.isArray(stored.scheduledIds)
+          ? [...new Set(stored.scheduledIds.map(Number).filter(Number.isFinite))]
+          : []
+      };
+    } catch (_) {
+      return { ...DEFAULT_SETTINGS, days: DEFAULT_SETTINGS.days.slice(), scheduledIds: [] };
+    }
+  }
+
+  function writeSettings(settings) {
+    global.localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  }
+
+  function localDateKey(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return year + '-' + month + '-' + day;
+  }
+
+  function getStudiedDates(studyProgress) {
+    const studied = new Set();
+    (studyProgress?.attempts || []).forEach((attempt) => {
+      if (!attempt?.answeredAt) return;
+      const date = new Date(attempt.answeredAt);
+      if (!Number.isNaN(date.getTime())) studied.add(localDateKey(date));
+    });
+    if (studyProgress?.streak?.lastActiveDate) studied.add(studyProgress.streak.lastActiveDate);
+    const daily = studyProgress?.dailyStats;
+    if (daily?.date && ((daily.realSecondsToday || 0) > 0 || (daily.estimatedMinutesToday || 0) > 0)) {
+      studied.add(daily.date);
+    }
+    return studied;
+  }
+
+  function setStatus(message) {
+    const status = global.document.getElementById('studyReminderStatus');
+    if (status) status.textContent = message;
+  }
+
+  function refreshFieldsVisibility() {
+    const enabled = global.document.getElementById('reminderEnabled');
+    const fields = global.document.getElementById('reminderScheduleFields');
+    if (enabled && fields) fields.classList.toggle('hidden', !enabled.checked);
+  }
+
+  function maybeStartQuickSession() {
+    if (!appReady || !pendingQuickStart) return;
+    pendingQuickStart = false;
+    global.setTimeout(() => {
+      const active = progress?.activeSession;
+      const hasUnfinishedSession = active && Array.isArray(active.items) && active.currentIndex < active.items.length;
+      const target = global.document.getElementById(hasUnfinishedSession ? 'startDailyBtn' : 'startBusyBtn');
+      if (target) target.click();
+    }, 100);
+  }
+
+  async function cancelNotifications(plugin, ids) {
+    if (!ids.length) return;
+    const notifications = ids.map((id) => ({ id }));
+    try {
+      await plugin.cancel({ notifications });
+    } catch (_) {}
+    if (typeof plugin.removeDeliveredNotifications === 'function') {
+      try {
+        await plugin.removeDeliveredNotifications({ notifications });
+      } catch (_) {}
+    }
+  }
+
+  async function refreshSchedule() {
+    const plugin = notificationsPlugin();
+    if (!isNativeApp() || !plugin) return;
+
+    const settings = readSettings();
+    await cancelNotifications(plugin, settings.scheduledIds);
+    settings.scheduledIds = [];
+
+    if (!settings.enabled) {
+      writeSettings(settings);
+      setStatus('Chưa bật lịch nhắc.');
+      return;
+    }
+
+    const permission = await plugin.checkPermissions();
+    if (permission.display !== 'granted') {
+      writeSettings(settings);
+      setStatus('Quyền thông báo đang tắt. Bật quyền cho app trong Cài đặt Android rồi lưu lại lịch.');
+      return;
+    }
+
+    const studyProgress = await ToeicStorage.loadProgress();
+    const studiedDates = getStudiedDates(studyProgress);
+    const selectedDays = new Set(settings.days);
+    const [hour, minute] = settings.time.split(':').map(Number);
+    const now = new Date();
+    const notifications = [];
+
+    for (let offset = 0; offset < HORIZON_DAYS; offset += 1) {
+      const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+      const dayOfWeek = date.getDay() + 1; // Capacitor: Sunday=1, Monday=2, ... Saturday=7
+      if (!selectedDays.has(dayOfWeek)) continue;
+
+      const dateKey = localDateKey(date);
+      if (studiedDates.has(dateKey)) continue;
+
+      const at = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hour, minute, 0, 0);
+      if (at.getTime() <= now.getTime()) continue;
+
+      notifications.push({
+        id: Number(dateKey.replace(/-/g, '')),
+        title: 'Đến giờ học TOEIC',
+        body: 'Bài ôn 5 phút đang chờ bạn. Mở app để ôn từ đến hạn và câu sai.',
+        schedule: { at },
+        extra: { mode: 'busy' }
+      });
+    }
+
+    if (notifications.length > 0) {
+      await plugin.schedule({ notifications });
+    }
+    settings.scheduledIds = notifications.map((notification) => notification.id);
+    writeSettings(settings);
+
+    const dayCount = settings.days.length;
+    setStatus(
+      notifications.length > 0
+        ? 'Đã lên lịch ' + notifications.length + ' lời nhắc trong 60 ngày tới, vào ' + settings.time + ' (' + dayCount + ' ngày/tuần). Ngày đã học sẽ được bỏ qua.'
+        : 'Lịch đã bật. Không còn lời nhắc nào cần đặt trong 60 ngày tới.'
+    );
+  }
+
+  async function saveFromForm() {
+    const plugin = notificationsPlugin();
+    if (!plugin || !isNativeApp()) return;
+
+    const enabledInput = global.document.getElementById('reminderEnabled');
+    const timeInput = global.document.getElementById('reminderTime');
+    const dayInputs = Array.from(global.document.querySelectorAll('.reminder-day'));
+    const oldSettings = readSettings();
+    const settings = {
+      enabled: Boolean(enabledInput?.checked),
+      time: timeInput?.value || DEFAULT_SETTINGS.time,
+      days: dayInputs.filter((input) => input.checked).map((input) => Number(input.dataset.reminderDay)),
+      scheduledIds: oldSettings.scheduledIds
+    };
+
+    if (settings.enabled && settings.days.length === 0) {
+      setStatus('Chọn ít nhất một ngày học để bật lời nhắc.');
+      return;
+    }
+
+    writeSettings(settings);
+    if (settings.enabled) {
+      let permission = await plugin.checkPermissions();
+      if (permission.display !== 'granted') {
+        permission = await plugin.requestPermissions();
+      }
+      if (permission.display !== 'granted') {
+        settings.enabled = false;
+        writeSettings(settings);
+        enabledInput.checked = false;
+        refreshFieldsVisibility();
+        setStatus('Chưa cấp quyền thông báo. Bạn có thể bật quyền trong Cài đặt Android rồi lưu lịch lại.');
+        return;
+      }
+    }
+
+    await refreshSchedule();
+  }
+
+  async function initialize() {
+    const nativeControls = global.document.getElementById('reminderNativeControls');
+    const webInfo = global.document.getElementById('reminderWebInfo');
+    const plugin = notificationsPlugin();
+    const nativeReady = isNativeApp() && Boolean(plugin);
+
+    if (nativeControls) nativeControls.classList.toggle('hidden', !nativeReady);
+    if (webInfo) webInfo.classList.toggle('hidden', nativeReady);
+    if (!nativeReady) return;
+
+    const settings = readSettings();
+    const enabledInput = global.document.getElementById('reminderEnabled');
+    const timeInput = global.document.getElementById('reminderTime');
+    const dayInputs = Array.from(global.document.querySelectorAll('.reminder-day'));
+
+    if (enabledInput) enabledInput.checked = settings.enabled;
+    if (timeInput) timeInput.value = settings.time;
+    dayInputs.forEach((input) => {
+      input.checked = settings.days.includes(Number(input.dataset.reminderDay));
+    });
+    refreshFieldsVisibility();
+
+    const saveButton = global.document.getElementById('saveStudyReminderBtn');
+    if (enabledInput && !enabledInput.dataset.bound) {
+      enabledInput.addEventListener('change', refreshFieldsVisibility);
+      enabledInput.dataset.bound = 'true';
+    }
+    if (saveButton && !saveButton.dataset.bound) {
+      saveButton.addEventListener('click', () => {
+        saveFromForm().catch((error) => {
+          console.warn('Study reminder could not be saved:', error);
+          setStatus('Không lưu được lịch nhắc. Thử lại sau nhé.');
+        });
+      });
+      saveButton.dataset.bound = 'true';
+    }
+
+    if (settings.enabled) {
+      await refreshSchedule();
+    } else {
+      setStatus('Chưa bật lịch nhắc.');
+    }
+  }
+
+  function markStudiedToday() {
+    if (!isNativeApp()) return;
+    const settings = readSettings();
+    const todayId = Number(localDateKey(new Date()).replace(/-/g, ''));
+    if (!settings.enabled || !settings.scheduledIds.includes(todayId)) return;
+
+    const plugin = notificationsPlugin();
+    if (!plugin) return;
+    cancelNotifications(plugin, [todayId]).finally(() => {
+      settings.scheduledIds = settings.scheduledIds.filter((id) => id !== todayId);
+      writeSettings(settings);
+      setStatus('Bạn đã học hôm nay; lời nhắc hôm nay đã được bỏ qua.');
+    });
+  }
+
+  const plugin = notificationsPlugin();
+  if (isNativeApp() && plugin?.addListener) {
+    plugin.addListener('localNotificationActionPerformed', (event) => {
+      if (event?.notification?.extra?.mode !== 'busy') return;
+      pendingQuickStart = true;
+      maybeStartQuickSession();
+    }).catch((error) => console.warn('Study reminder action listener failed:', error));
+  }
+
+  global.addEventListener('toeic:study-activity', markStudiedToday);
+  global.ToeicReminders = {
+    initialize,
+    refreshSchedule,
+    setAppReady() {
+      appReady = true;
+      maybeStartQuickSession();
+    }
+  };
+})(window);
+
 async function init() {
   try {
     vocabList = await ToeicStorage.loadVocab();
@@ -2512,6 +2792,8 @@ async function init() {
     await loadGrammarTopics();
     renderDashboard();
     updateSyncStatusUI();
+    window.ToeicReminders?.initialize().catch((err) => console.warn('Study reminder initialization failed:', err));
+    window.ToeicReminders?.setAppReady();
   } catch (err) {
     queueInfo.textContent = 'Lỗi tải dữ liệu.';
     console.error(err);

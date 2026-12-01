@@ -1,4 +1,4 @@
-const CACHE_NAME = 'toeic600-cache-v3';
+const CACHE_NAME = 'toeic600-cache-v4';
 const IMAGE_CACHE_NAME = 'toeic600-images-v1';
 
 const STATIC_ASSETS = [
@@ -6,6 +6,7 @@ const STATIC_ASSETS = [
   './index.html',
   './styles.css',
   './app.js',
+  './reminders.bundle.js',
   './grammar-ui.js',
   './storage.js',
   './pet.js',

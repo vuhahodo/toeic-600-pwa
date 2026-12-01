@@ -637,6 +637,7 @@
       } catch (_) {}
     }
 
+    global.dispatchEvent(new global.CustomEvent('toeic:study-activity'));
     return { ok: true, progress: local, pendingCount: readPendingQueue().length };
   }
 
