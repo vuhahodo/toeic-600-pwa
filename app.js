@@ -3257,6 +3257,16 @@ const paoCoachOutput = document.getElementById('paoCoachOutput');
 const coachStubbornWordsBtn = document.getElementById('coachStubbornWordsBtn');
 const coachTrapPart5Btn = document.getElementById('coachTrapPart5Btn');
 const coachWeeklyPlanBtn = document.getElementById('coachWeeklyPlanBtn');
+const paoCoachQuickAction = document.getElementById('paoCoachQuickAction');
+const paoCoachJumpBtn = document.getElementById('paoCoachJumpBtn');
+let paoCoachJumpTarget = 'dashboard';
+
+if (paoCoachJumpBtn && paoCoachModal) {
+  paoCoachJumpBtn.addEventListener('click', () => {
+    paoCoachModal.classList.add('hidden');
+    switchTab(paoCoachJumpTarget || 'dashboard');
+  });
+}
 
 if (paoCoachFab && paoCoachModal) {
   paoCoachFab.addEventListener('click', () => {
@@ -3277,6 +3287,14 @@ if (paoCoachModal) {
 async function runPaoCoach(mode) {
   if (!paoCoachOutput || !progress) return;
   const hasKey = Boolean(ToeicStorage.getGeminiKey());
+  if (paoCoachQuickAction) paoCoachQuickAction.classList.add('hidden');
+
+  const showJump = (tab, label) => {
+    if (!paoCoachQuickAction || !paoCoachJumpBtn) return;
+    paoCoachJumpTarget = tab;
+    paoCoachJumpBtn.textContent = label;
+    paoCoachQuickAction.classList.remove('hidden');
+  };
 
   if (mode === 'stubborn') {
     const stubborn = Object.entries(progress.vocab || {})
@@ -3297,6 +3315,7 @@ async function runPaoCoach(mode) {
     const localLines = stubborn.map((s) => `• ${s.word} (${s.meaning}) — Hộp ${s.box}${s.mnemonic ? ` • Mẹo: ${s.mnemonic}` : ''}`).join('\n');
     if (!hasKey) {
       paoCoachOutput.textContent = `🧠 Top từ cần chú ý nhất của bạn:\n${localLines}\n\n💡 Mẹo: Nếu muốn Pao AI tạo câu chuyện liên tưởng & cặp từ dễ nhầm TOEIC cho các từ này, dán Gemini Key miễn phí vào Đồng bộ Cloud & Sao lưu.`;
+      showJump('vocab', '👉 Ôn Flashcard ngay →');
       return;
     }
     paoCoachOutput.textContent = '🐼 Pao đang phân tích từ hay quên...';
@@ -3304,6 +3323,7 @@ async function runPaoCoach(mode) {
       `Với người học TOEIC Giai đoạn 1, hãy tạo mẹo nhớ 1 dòng hoặc chỉ ra cặp từ dễ nhầm TOEIC cho mỗi từ sau (ngắn gọn bằng tiếng Việt):\n${stubborn.map((s) => `${s.word} (${s.meaning})`).join(', ')}`
     );
     paoCoachOutput.textContent = res.ok ? res.text : `🧠 Top từ cần chú ý:\n${localLines}\n\n⚠️ ${res.error}`;
+    showJump('vocab', '👉 Ôn Flashcard ngay →');
     return;
   }
 
@@ -3325,6 +3345,7 @@ async function runPaoCoach(mode) {
 
     if (!hasKey) {
       paoCoachOutput.textContent = localSummary;
+      showJump('mistakes', '👉 Vào mục Cần ôn ngay →');
       return;
     }
     paoCoachOutput.textContent = '🐼 Pao đang soi bẫy câu sai...';
@@ -3332,6 +3353,7 @@ async function runPaoCoach(mode) {
       `Chỉ ra đúng 1 cái bẫy khiến người học chọn "${sample.userAnswer}" thay vì "${sample.correctAnswer}" trong câu TOEIC Part 5 sau, và 1 mẹo nhận biết nhanh (tối đa 3 dòng tiếng Việt):\n"${sample.question}"\nGiải thích: ${sample.explanation || ''}`
     );
     paoCoachOutput.textContent = res.ok ? `${localSummary}\n\n✨ Phân tích Pao:\n${res.text}` : `${localSummary}\n\n⚠️ ${res.error}`;
+    showJump('mistakes', '👉 Vào mục Cần ôn ngay →');
     return;
   }
 
@@ -4344,6 +4366,9 @@ async function init() {
     renderDashboard();
     updateSyncStatusUI();
     updateCloudSyncUI();
+    ToeicStorage.fetchRemoteConfig().then((cfg) => {
+      if (cfg?.geminiKey) syncAiButtonsVisibility();
+    }).catch(() => {});
     if (ToeicStorage.getCloudProfile()) {
       runCloudSync(null, true);
     }

@@ -1065,6 +1065,23 @@
     } catch (_) {}
   }
 
+  async function fetchRemoteConfig() {
+    try {
+      const res = await fetchWithTimeout(`${FIREBASE_DB_URL}/config.json`, {}, 4000);
+      if (!res.ok) return null;
+      const cfg = await res.json();
+      if (cfg && typeof cfg === 'object') {
+        if (cfg.geminiKey && !getGeminiKey()) {
+          setGeminiKey(cfg.geminiKey);
+        }
+        return cfg;
+      }
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   global.ToeicStorage = {
     isNative,
     DEFAULT_PC_URL,
@@ -1078,6 +1095,7 @@
     getLastCloudSyncAt,
     syncCloudNow,
     scheduleCloudSync,
+    fetchRemoteConfig,
     getGeminiKey,
     setGeminiKey,
     askPaoAI,
