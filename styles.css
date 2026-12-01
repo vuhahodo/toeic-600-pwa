@@ -138,9 +138,10 @@ html.dark .app-header {
 .stat-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px 8px;
+  border-radius: 16px;
+  padding: 12px 8px;
   text-align: center;
+  box-shadow: var(--shadow);
 }
 
 .stat-value {
@@ -158,8 +159,9 @@ html.dark .app-header {
 .controls-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -172,11 +174,14 @@ html.dark .app-header {
   align-items: center;
   gap: 8px;
   font-size: 0.9rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .control-group label {
   color: var(--text-muted);
   font-weight: 500;
+  white-space: nowrap;
 }
 
 select,
@@ -184,9 +189,11 @@ input[type="number"] {
   background: var(--surface-alt);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 7px 10px;
   font-size: 0.92rem;
+  max-width: 100%;
+  min-width: 0;
 }
 
 input[type="number"] {
@@ -209,8 +216,9 @@ input[type="number"] {
 .box-pill {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 6px 4px;
+  border-radius: 14px;
+  padding: 8px 4px;
+  box-shadow: var(--shadow);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -242,9 +250,9 @@ input[type="number"] {
 .flashcard {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 24px;
   box-shadow: var(--shadow);
-  padding: 20px;
+  padding: 22px 20px;
   min-height: 240px;
   display: flex;
   flex-direction: column;
@@ -1199,8 +1207,9 @@ html.dark .mnemonic-badge {
 .review-item {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px;
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
 }
 
 .review-item.wrong-item {
@@ -1327,18 +1336,24 @@ html.dark .mnemonic-badge {
 .resource-link {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px 16px;
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
   text-decoration: none;
   color: var(--text);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  transition: transform 0.12s ease, border-color 0.15s ease;
 }
 
 .resource-link:hover {
   border-color: var(--primary);
+}
+
+.resource-link:active {
+  transform: scale(0.99);
 }
 
 .sync-row {
