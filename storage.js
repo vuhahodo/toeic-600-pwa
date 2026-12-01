@@ -578,7 +578,7 @@
     }
 
     const activeMistakes = (local.mistakes || [])
-      .filter((m) => !m.resolved)
+      .filter((m) => isMistakeDueToday(m, today))
       .sort((a, b) => (b.pinnedForTomorrow ? 1 : 0) - (a.pinnedForTomorrow ? 1 : 0));
     const mistakeLimit = mode === 'one' ? 0 : (mode === 'boost' ? 5 : 2);
     const selectedMistakes = mistakeLimit > 0 ? activeMistakes.slice(0, mistakeLimit) : [];
@@ -722,6 +722,11 @@
     }
   }
 
+  function isMistakeDueToday(m, today = todayStr()) {
+    if (!m || m.resolved) return false;
+    return !((m.retryCorrectStreak || 0) >= 1 && m.lastCorrectDate === today);
+  }
+
   global.ToeicStorage = {
     isNative,
     getServerUrl,
@@ -729,6 +734,7 @@
     getPendingCount: () => readPendingQueue().length + readPendingBlocks().length,
     previewAnkiIntervals,
     isVocabDue,
+    isMistakeDueToday,
     localDateStr: todayStr,
     recordTimeBlock,
     loadVocab,

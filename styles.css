@@ -1966,6 +1966,74 @@ html.dark .dash-hero.dash-hero-modern {
   line-height: 1;
 }
 
+/* Modern Cần ôn (Mistakes) cards & toolbar */
+.mistake-toolbar {
+  border-radius: var(--radius);
+}
+
+.mistake-card-modern {
+  border-radius: var(--radius);
+  padding: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.mistake-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.mistake-meta {
+  font-size: 0.8rem;
+}
+
+.mistake-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.mistake-status-pill.is-due {
+  background: var(--badge-topic-bg);
+  color: var(--badge-topic-text);
+}
+
+.mistake-status-pill.is-wait {
+  background: var(--badge-box-bg);
+  color: var(--badge-box-text);
+}
+
+.mistake-status-pill.is-done {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--success-hover);
+}
+
+.mistake-question {
+  margin: 0 0 6px;
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+
+.mistake-answer-row,
+.mistake-explain {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+}
+
+.mistake-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
 .hero-pao-label {
   font-size: 0.72rem;
   font-weight: 700;

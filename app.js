@@ -1171,8 +1171,8 @@ function renderDashboard() {
 
   const pendingMistakeIds = new Set(
     (progress.mistakes || [])
-      .filter((m) => !m.resolved)
-      .map((m) => m.itemId || m.id || `${m.itemType || 'item'}:${m.question || m.prompt || ''}`)
+      .filter((m) => ToeicStorage.isMistakeDueToday(m, today))
+      .map((m) => m.questionId || m.itemId || m.id)
   );
   const activeMistakes = pendingMistakeIds.size;
   const totalReviewDue = dueCount + activeMistakes + grammarDueCount;
@@ -1291,49 +1291,111 @@ let mistakeRetryIdx = 0;
 
 function renderMistakes() {
   if (!Array.isArray(progress.mistakes)) progress.mistakes = [];
+  const today = getTodayStr();
   const filter = mistakeFilter.value;
   const items = progress.mistakes.filter((m) => {
+    if (filter === 'due') return ToeicStorage.isMistakeDueToday(m, today);
     if (filter === 'active') return !m.resolved;
     if (filter === 'resolved') return Boolean(m.resolved);
     return true;
   });
 
-  const activeCount = progress.mistakes.filter((m) => !m.resolved).length;
-  retryMistakesBtn.disabled = activeCount === 0;
-  retryMistakesBtn.textContent = `Làm lại các câu sai (${activeCount})`;
+  const dueCount = progress.mistakes.filter((m) => ToeicStorage.isMistakeDueToday(m, today)).length;
+  retryMistakesBtn.disabled = dueCount === 0;
+  retryMistakesBtn.textContent = `Ôn câu sẵn sàng (${dueCount})`;
 
   mistakesList.innerHTML = '';
   if (items.length === 0) {
-    mistakesList.innerHTML = '<div class="dash-card"><p class="muted-text">Không có câu lỗi nào trong mục này.</p></div>';
+    const emptyMsg = filter === 'due'
+      ? '🎉 Không có câu nào cần ôn hôm nay. Các câu đúng 1/2 sẽ tự mở lại vào ngày mai!'
+      : 'Không có câu nào trong mục này.';
+    mistakesList.innerHTML = `<div class="dash-card"><p class="muted-text" style="margin:0;">${emptyMsg}</p></div>`;
     return;
   }
 
   items.forEach((m) => {
+    const isDue = ToeicStorage.isMistakeDueToday(m, today);
     const card = document.createElement('div');
-    card.className = `review-item ${m.resolved ? 'correct-item' : 'wrong-item'}`;
+    card.className = `review-item mistake-card-modern ${m.resolved ? 'correct-item' : 'wrong-item'}`;
     const streak = m.retryCorrectStreak || 0;
-    const statusText = m.resolved
-      ? '✅ Đã nắm'
-      : (streak === 1 ? '⏳ Đúng 1/2 (hẹn ngày mai)' : '⏳ Chưa nắm (0/2)');
+    let statusBadgeClass = 'is-due';
+    let statusText = '🟢 Sẵn sàng ôn';
+    if (m.resolved) {
+      statusBadgeClass = 'is-done';
+      statusText = '✅ Đã nắm';
+    } else if (!isDue && streak >= 1) {
+      statusBadgeClass = 'is-wait';
+      statusText = '⏳ Đúng 1/2 · hẹn ngày mai';
+    }
+
     card.innerHTML = `
-      <div class="quiz-progress-row" style="margin-bottom:6px;">
-        <span>${m.topicTitle || m.topicId || 'Part 5'} • ${m.date || ''}</span>
-        <span>${statusText}</span>
+      <div class="mistake-card-top">
+        <span class="muted-text mistake-meta">${m.topicTitle || m.topicId || 'Part 5'} • ${m.date || ''}</span>
+        <span class="mistake-status-pill ${statusBadgeClass}">${statusText}</span>
       </div>
-      <p style="margin:0 0 6px;font-weight:600;">${m.question}</p>
-      <p class="muted-text" style="margin:0 0 6px;">Bạn chọn: <strong>${m.userAnswer}</strong> • Đáp án đúng: <strong>${m.correctAnswer}</strong></p>
-      <p class="muted-text" style="margin:0 0 8px;"><strong>Giải thích:</strong> ${m.explanation}</p>
+      <p class="mistake-question">${m.question}</p>
+      <p class="muted-text mistake-answer-row">Bạn chọn: <strong>${m.userAnswer}</strong> • Đáp án đúng: <strong>${m.correctAnswer}</strong></p>
+      <p class="muted-text mistake-explain"><strong>Giải thích:</strong> ${m.explanation}</p>
     `;
 
+    const actionRow = document.createElement('div');
+    actionRow.className = 'mistake-action-row';
+
+    if (isDue) {
+      const singleRetryBtn = document.createElement('button');
+      singleRetryBtn.type = 'button';
+      singleRetryBtn.className = 'btn btn-primary btn-sm';
+      singleRetryBtn.textContent = '🎯 Ôn câu này';
+      singleRetryBtn.addEventListener('click', () => {
+        mistakeRetryQueue = [m];
+        mistakeRetryIdx = 0;
+        mistakeRetryArea.classList.remove('hidden');
+        renderMistakeRetryQuestion();
+        mistakeRetryArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      actionRow.appendChild(singleRetryBtn);
+    }
+
+    if (!m.resolved) {
+      const resolveBtn = document.createElement('button');
+      resolveBtn.type = 'button';
+      resolveBtn.className = 'btn btn-secondary btn-sm';
+      resolveBtn.textContent = '✓ Đã nắm';
+      resolveBtn.addEventListener('click', async () => {
+        m.resolved = true;
+        m.retryCorrectStreak = 2;
+        m.pinnedForTomorrow = false;
+        try {
+          await saveProgress();
+          renderMistakes();
+          renderDashboard();
+          showToast('Đã chuyển sang Đã nắm');
+        } catch (_) {
+          showToast('Lỗi khi cập nhật trạng thái');
+        }
+      });
+      actionRow.appendChild(resolveBtn);
+    }
+
     const controls = document.createElement('div');
-    controls.className = 'mistake-controls';
+    const hasNote = Boolean((m.reason && m.reason !== 'Đoán đúng') || m.rule);
+    controls.className = `mistake-controls${hasNote ? '' : ' hidden'}`;
+
+    const noteToggleBtn = document.createElement('button');
+    noteToggleBtn.type = 'button';
+    noteToggleBtn.className = 'btn btn-secondary btn-sm';
+    noteToggleBtn.textContent = hasNote ? '📝 Sửa ghi chú' : '📝 Ghi chú';
+    noteToggleBtn.addEventListener('click', () => {
+      controls.classList.toggle('hidden');
+    });
+    actionRow.appendChild(noteToggleBtn);
 
     const reasonSelect = document.createElement('select');
     reasonSelect.name = 'mistakeReason';
-    ['', 'Thiếu từ vựng', 'Sai ngữ pháp', 'Hiểu sai đề', 'Hết giờ'].forEach((optVal) => {
+    ['', 'Thiếu từ vựng', 'Sai ngữ pháp', 'Hiểu sai đề', 'Đoán đúng', 'Hết giờ'].forEach((optVal) => {
       const opt = document.createElement('option');
       opt.value = optVal;
-      opt.textContent = optVal || '-- Chọn nguyên nhân sai --';
+      opt.textContent = optVal || '-- Chọn nguyên nhân --';
       if ((m.reason || '') === optVal) opt.selected = true;
       reasonSelect.appendChild(opt);
     });
@@ -1362,6 +1424,7 @@ function renderMistakes() {
     controls.appendChild(reasonSelect);
     controls.appendChild(ruleInput);
     controls.appendChild(saveBtn);
+    card.appendChild(actionRow);
     card.appendChild(controls);
     mistakesList.appendChild(card);
   });
@@ -1370,9 +1433,10 @@ function renderMistakes() {
 mistakeFilter.addEventListener('change', renderMistakes);
 
 retryMistakesBtn.addEventListener('click', () => {
-  const active = (progress.mistakes || []).filter((m) => !m.resolved);
-  if (active.length === 0) return;
-  mistakeRetryQueue = active;
+  const today = getTodayStr();
+  const dueItems = (progress.mistakes || []).filter((m) => ToeicStorage.isMistakeDueToday(m, today));
+  if (dueItems.length === 0) return;
+  mistakeRetryQueue = dueItems;
   mistakeRetryIdx = 0;
   mistakeRetryArea.classList.remove('hidden');
   renderMistakeRetryQuestion();
@@ -1381,6 +1445,7 @@ retryMistakesBtn.addEventListener('click', () => {
 quitMistakeRetryBtn.addEventListener('click', () => {
   mistakeRetryArea.classList.add('hidden');
   renderMistakes();
+  renderDashboard();
 });
 
 function renderMistakeRetryQuestion() {
@@ -1416,7 +1481,8 @@ function renderMistakeRetryQuestion() {
       if (res.ok && res.progress) {
         progress = res.progress;
       }
-      const updated = (progress.mistakes || []).find((x) => x.questionId === m.questionId);
+      const updated = (progress.mistakes || []).find((x) => x.id === m.id)
+        || (progress.mistakes || []).find((x) => x.questionId === m.questionId && !x.resolved);
       const isResolvedNow = Boolean(updated?.resolved);
       const streakNow = updated?.retryCorrectStreak || 0;
 
@@ -1441,7 +1507,8 @@ nextMistakeRetryBtn.addEventListener('click', () => {
   } else {
     mistakeRetryArea.classList.add('hidden');
     renderMistakes();
-    showToast('Đã hoàn thành lượt ôn lại sổ lỗi!');
+    renderDashboard();
+    showToast('Đã hoàn thành lượt ôn lại!');
   }
 });
 

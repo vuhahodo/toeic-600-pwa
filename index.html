@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>TOEIC Cá Nhân — Lộ trình 600-700</title>
-  
+
   <!-- PWA & iOS Safari Standalone Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -13,13 +15,14 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
   <script>
     if (localStorage.getItem('toeic_dark_mode') === 'true') {
       document.documentElement.classList.add('dark');
     }
   </script>
 </head>
+
 <body>
   <header class="app-header">
     <div class="header-inner">
@@ -33,9 +36,12 @@
     </div>
     <nav class="main-nav" aria-label="Điều hướng chính">
       <button class="nav-tab active" data-tab="dashboard" type="button">Tổng quan</button>
-      <button class="nav-tab" data-tab="vocab" type="button">Flashcard <span id="navBadgeVocab" class="task-badge hidden" aria-hidden="true"></span></button>
-      <button class="nav-tab" data-tab="grammar" type="button">Part 5<span id="navBadgePart5" class="task-dot hidden" aria-hidden="true"></span></button>
-      <button class="nav-tab" data-tab="mistakes" type="button">Cần ôn <span id="navBadgeMistakes" class="task-badge hidden" aria-hidden="true"></span></button>
+      <button class="nav-tab" data-tab="vocab" type="button">Flashcard <span id="navBadgeVocab"
+          class="task-badge hidden" aria-hidden="true"></span></button>
+      <button class="nav-tab" data-tab="grammar" type="button">Part 5<span id="navBadgePart5" class="task-dot hidden"
+          aria-hidden="true"></span></button>
+      <button class="nav-tab" data-tab="mistakes" type="button">Cần ôn <span id="navBadgeMistakes"
+          class="task-badge hidden" aria-hidden="true"></span></button>
       <button class="nav-tab" data-tab="minitest" type="button">Mini test</button>
       <button class="nav-tab" data-tab="resources" type="button">Tài liệu</button>
     </nav>
@@ -103,7 +109,9 @@
           <span class="label-sm">Mục tiêu ≥ 30 phút/ngày</span>
           <span class="muted-text" id="dashMinutesText">Hôm nay: 0 / 30 phút</span>
         </div>
-        <div class="progress-track"><div id="dashMinutesBar" class="progress-fill"></div></div>
+        <div class="progress-track">
+          <div id="dashMinutesBar" class="progress-fill"></div>
+        </div>
 
         <div class="focus-bar">
           <div>
@@ -148,12 +156,14 @@
         </div>
 
         <div id="petDoneActions" class="hidden" style="margin-top:10px;">
-          <button id="petNewEggBtn" class="btn btn-primary btn-sm" type="button">🥚 Lưu vào Bộ sưu tập &amp; Nhận trứng mới</button>
+          <button id="petNewEggBtn" class="btn btn-primary btn-sm" type="button">🥚 Lưu vào Bộ sưu tập &amp; Nhận trứng
+            mới</button>
         </div>
 
         <div id="petManagePanel" class="pet-panel hidden">
           <div class="pet-panel-row">
-            <input id="petRenameInput" type="text" name="petName" placeholder="Đặt tên bạn đồng hành..." maxlength="20" />
+            <input id="petRenameInput" type="text" name="petName" placeholder="Đặt tên bạn đồng hành..."
+              maxlength="20" />
             <button id="petRenameBtn" class="btn btn-secondary btn-sm" type="button">Đổi tên</button>
           </div>
           <div class="pet-panel-row">
@@ -177,59 +187,66 @@
             <h3>Nhắc mình học</h3>
             <p id="reminderCompactSummary" class="muted-text hidden"></p>
           </div>
-          <button id="toggleReminderCardBtn" class="btn btn-secondary btn-sm" type="button" aria-expanded="true" aria-controls="studyReminderBody">Thu gọn</button>
+          <button id="toggleReminderCardBtn" class="btn btn-secondary btn-sm" type="button" aria-expanded="true"
+            aria-controls="studyReminderBody">Thu gọn</button>
         </div>
         <div id="studyReminderBody">
           <div id="reminderNativeControls" class="hidden">
-          <p class="muted-text">Chọn giờ và ngày học quen thuộc. App sẽ tự bỏ qua ngày bạn đã học và có thể nhắc cứu chuỗi vào buổi tối.</p>
-          <label class="reminder-setting-row">
-            <input id="reminderEnabled" type="checkbox" />
-            Bật nhắc học trên thiết bị này
-          </label>
-          <div id="reminderScheduleFields" class="hidden">
-            <label for="reminderTime" class="label-sm">Giờ nhắc chính</label>
-            <input id="reminderTime" class="reminder-time-input" type="time" value="20:00" />
-            <div class="label-sm reminder-days-heading">Ngày học</div>
-            <div class="reminder-days">
-              <label><input class="reminder-day" data-reminder-day="2" type="checkbox" checked /> T2</label>
-              <label><input class="reminder-day" data-reminder-day="3" type="checkbox" checked /> T3</label>
-              <label><input class="reminder-day" data-reminder-day="4" type="checkbox" checked /> T4</label>
-              <label><input class="reminder-day" data-reminder-day="5" type="checkbox" checked /> T5</label>
-              <label><input class="reminder-day" data-reminder-day="6" type="checkbox" checked /> T6</label>
-              <label><input class="reminder-day" data-reminder-day="7" type="checkbox" /> T7</label>
-              <label><input class="reminder-day" data-reminder-day="1" type="checkbox" /> CN</label>
-            </div>
+            <p class="muted-text">Chọn giờ và ngày học quen thuộc. App sẽ tự bỏ qua ngày bạn đã học và có thể nhắc cứu
+              chuỗi vào buổi tối.</p>
+            <label class="reminder-setting-row">
+              <input id="reminderEnabled" type="checkbox" />
+              Bật nhắc học trên thiết bị này
+            </label>
+            <div id="reminderScheduleFields" class="hidden">
+              <label for="reminderTime" class="label-sm">Giờ nhắc chính</label>
+              <input id="reminderTime" class="reminder-time-input" type="time" value="20:00" />
+              <div class="label-sm reminder-days-heading">Ngày học</div>
+              <div class="reminder-days">
+                <label><input class="reminder-day" data-reminder-day="2" type="checkbox" checked /> T2</label>
+                <label><input class="reminder-day" data-reminder-day="3" type="checkbox" checked /> T3</label>
+                <label><input class="reminder-day" data-reminder-day="4" type="checkbox" checked /> T4</label>
+                <label><input class="reminder-day" data-reminder-day="5" type="checkbox" checked /> T5</label>
+                <label><input class="reminder-day" data-reminder-day="6" type="checkbox" checked /> T6</label>
+                <label><input class="reminder-day" data-reminder-day="7" type="checkbox" /> T7</label>
+                <label><input class="reminder-day" data-reminder-day="1" type="checkbox" /> CN</label>
+              </div>
 
-            <div class="reminder-rescue-setting">
-              <label class="reminder-setting-row">
-                <input id="reminderRescueEnabled" type="checkbox" checked />
-                Nhắc cứu chuỗi buổi tối
-              </label>
-              <div id="reminderRescueFields">
-                <label for="reminderRescueTime" class="label-sm">Giờ nhắc cứu chuỗi</label>
-                <input id="reminderRescueTime" class="reminder-time-input" type="time" value="21:30" />
-                <p class="muted-text reminder-help">Chỉ gửi nếu hôm đó bạn vẫn chưa học. Giờ cứu chuỗi cần sau giờ nhắc chính.</p>
+              <div class="reminder-rescue-setting">
+                <label class="reminder-setting-row">
+                  <input id="reminderRescueEnabled" type="checkbox" checked />
+                  Nhắc cứu chuỗi buổi tối
+                </label>
+                <div id="reminderRescueFields">
+                  <label for="reminderRescueTime" class="label-sm">Giờ nhắc cứu chuỗi</label>
+                  <input id="reminderRescueTime" class="reminder-time-input" type="time" value="21:30" />
+                  <p class="muted-text reminder-help">Chỉ gửi nếu hôm đó bạn vẫn chưa học. Giờ cứu chuỗi cần sau giờ
+                    nhắc chính.</p>
+                </div>
               </div>
             </div>
+            <div class="actions-row reminder-actions">
+              <button id="saveStudyReminderBtn" class="btn btn-primary btn-sm" type="button">Lưu lịch nhắc</button>
+              <button id="testStudyReminderBtn" class="btn btn-secondary btn-sm" type="button">Thử thông báo
+                (5s)</button>
+            </div>
+            <p id="studyReminderStatus" class="muted-text" role="status" aria-live="polite">Chưa bật lịch nhắc.</p>
           </div>
-          <div class="actions-row reminder-actions">
-            <button id="saveStudyReminderBtn" class="btn btn-primary btn-sm" type="button">Lưu lịch nhắc</button>
-            <button id="testStudyReminderBtn" class="btn btn-secondary btn-sm" type="button">Thử thông báo (5s)</button>
-          </div>
-          <p id="studyReminderStatus" class="muted-text" role="status" aria-live="polite">Chưa bật lịch nhắc.</p>
-        </div>
 
-        <div id="reminderWebInfo" class="hidden">
-          <p class="muted-text">iPhone tự động nhắc giờ học mỗi ngày qua <strong>Lịch iPhone (.ics)</strong> ngay cả khi tắt app. Nút thử thông báo hoạt động sau khi bạn thêm app ra Màn hình chính (iOS 16.4+).</p>
-          <label class="reminder-ics-time-row" for="reminderIcsTime">
-            Giờ nhắc trong Lịch
-            <input id="reminderIcsTime" class="reminder-time-input" type="time" value="20:00" />
-          </label>
-          <div class="actions-row reminder-actions">
-            <button id="downloadReminderIcsBtn" class="btn btn-primary btn-sm" type="button">Thêm vào Lịch iPhone (.ics)</button>
-            <button id="testWebReminderBtn" class="btn btn-secondary btn-sm" type="button">Thử thông báo (5s)</button>
-          </div>
-          <p id="reminderIcsStatus" class="muted-text" role="status" aria-live="polite">Lịch sẽ lặp mỗi ngày và nhắc đúng giờ đã chọn.</p>
+          <div id="reminderWebInfo" class="hidden">
+            <p class="muted-text">iPhone tự động nhắc giờ học mỗi ngày qua <strong>Lịch iPhone (.ics)</strong> ngay cả
+              khi tắt app. Nút thử thông báo hoạt động sau khi bạn thêm app ra Màn hình chính (iOS 16.4+).</p>
+            <label class="reminder-ics-time-row" for="reminderIcsTime">
+              Giờ nhắc trong Lịch
+              <input id="reminderIcsTime" class="reminder-time-input" type="time" value="20:00" />
+            </label>
+            <div class="actions-row reminder-actions">
+              <button id="downloadReminderIcsBtn" class="btn btn-primary btn-sm" type="button">Thêm vào Lịch iPhone
+                (.ics)</button>
+              <button id="testWebReminderBtn" class="btn btn-secondary btn-sm" type="button">Thử thông báo (5s)</button>
+            </div>
+            <p id="reminderIcsStatus" class="muted-text" role="status" aria-live="polite">Lịch sẽ lặp mỗi ngày và nhắc
+              đúng giờ đã chọn.</p>
           </div>
         </div>
       </section>
@@ -238,14 +255,18 @@
         <div class="dash-card">
           <div class="label-sm">Từ vựng lõi</div>
           <div class="dash-big" id="dashVocabLearned">0/600</div>
-          <div class="progress-track"><div id="dashVocabBar" class="progress-fill"></div></div>
+          <div class="progress-track">
+            <div id="dashVocabBar" class="progress-fill"></div>
+          </div>
           <div class="muted-text" id="dashVocabMastered">Đã thuộc (Hộp 4-5): 0/600 (0%)</div>
         </div>
 
         <div class="dash-card">
           <div class="label-sm">Ngữ pháp Part 5</div>
           <div class="dash-big" id="dashGrammarDone">0/12</div>
-          <div class="progress-track"><div id="dashGrammarBar" class="progress-fill"></div></div>
+          <div class="progress-track">
+            <div id="dashGrammarBar" class="progress-fill"></div>
+          </div>
           <div class="muted-text" id="dashGrammarSub">Chủ điểm đã luyện tập</div>
         </div>
       </section>
@@ -254,7 +275,8 @@
         <h3>Điều kiện qua Giai đoạn 2</h3>
         <ul class="stage-criteria">
           <li id="critMiniTest">⬜ Mini test đạt từ 22/30 trở lên <strong>hai lần liên tiếp</strong></li>
-          <li id="critFlashcard">⬜ Nhớ khoảng <strong>80% flashcard</strong> (từ Hộp 4–5 trở lên: <span id="critFlashPct">0%</span>)</li>
+          <li id="critFlashcard">⬜ Nhớ khoảng <strong>80% flashcard</strong> (từ Hộp 4–5 trở lên: <span
+              id="critFlashPct">0%</span>)</li>
         </ul>
       </section>
 
@@ -283,7 +305,8 @@
       <div id="sessionTimeMilestoneBanner" class="feedback-box ok milestone-banner hidden">
         <div id="sessionTimeMilestoneText" class="feedback-title">🎉 Chúc mừng! Bạn đã đạt mốc thời gian lượt học!</div>
         <div class="tts-row" style="justify-content:flex-start;margin-top:8px;">
-          <button id="sessionTimeFinishBtn" class="btn btn-success btn-sm" type="button">🎉 Kết thúc &amp; Chúc mừng</button>
+          <button id="sessionTimeFinishBtn" class="btn btn-success btn-sm" type="button">🎉 Kết thúc &amp; Chúc
+            mừng</button>
           <button id="sessionTimeDismissBtn" class="btn btn-secondary btn-sm" type="button">Làm tiếp</button>
         </div>
       </div>
@@ -323,12 +346,14 @@
               <div id="sessCardCollocs" class="collocation-list"></div>
             </div>
             <div class="example-block">
-              <div class="label-sm">Ví dụ TOEIC <button id="sessSpeakExBtn" class="btn-tts" type="button" style="margin-left:6px;">🔊 Nghe câu</button></div>
+              <div class="label-sm">Ví dụ TOEIC <button id="sessSpeakExBtn" class="btn-tts" type="button"
+                  style="margin-left:6px;">🔊 Nghe câu</button></div>
               <p id="sessCardExEn" class="example-en"></p>
               <p id="sessCardExVi" class="example-vi"></p>
             </div>
             <div id="sessMnemonicPanel" class="mnemonic-panel hidden">
-              <button id="sessMnemonicToggleBtn" class="mnemonic-toggle" type="button" aria-expanded="false">💡 Xem mẹo nhớ</button>
+              <button id="sessMnemonicToggleBtn" class="mnemonic-toggle" type="button" aria-expanded="false">💡 Xem mẹo
+                nhớ</button>
               <div id="sessMnemonicContent" class="mnemonic-content hidden"></div>
             </div>
           </div>
@@ -339,10 +364,14 @@
         </div>
         <div id="sessVocabGradeDock" class="thumb-dock hidden">
           <div class="anki-grid">
-            <button class="btn-anki btn-anki-again" data-anki="again" type="button">Quên (1)<small id="sessAnkiAgain">1 ngày</small></button>
-            <button class="btn-anki btn-anki-hard" data-anki="hard" type="button">Khó (2)<small id="sessAnkiHard">1 ngày</small></button>
-            <button class="btn-anki btn-anki-good" data-anki="good" type="button">Nhớ (3)<small id="sessAnkiGood">1 ngày</small></button>
-            <button class="btn-anki btn-anki-easy" data-anki="easy" type="button">Dễ (4)<small id="sessAnkiEasy">4 ngày</small></button>
+            <button class="btn-anki btn-anki-again" data-anki="again" type="button">Quên (1)<small id="sessAnkiAgain">1
+                ngày</small></button>
+            <button class="btn-anki btn-anki-hard" data-anki="hard" type="button">Khó (2)<small id="sessAnkiHard">1
+                ngày</small></button>
+            <button class="btn-anki btn-anki-good" data-anki="good" type="button">Nhớ (3)<small id="sessAnkiGood">1
+                ngày</small></button>
+            <button class="btn-anki btn-anki-easy" data-anki="easy" type="button">Dễ (4)<small id="sessAnkiEasy">4
+                ngày</small></button>
           </div>
         </div>
       </div>
@@ -390,7 +419,8 @@
             <button id="sessSpellSpeakBtn" class="btn-tts" type="button">🔊 Nghe từ</button>
           </div>
           <div class="spell-input-row">
-            <input id="sessSpellInput" class="spell-input" type="text" placeholder="Gõ từ tiếng Anh..." autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" />
+            <input id="sessSpellInput" class="spell-input" type="text" placeholder="Gõ từ tiếng Anh..."
+              autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" />
             <button id="sessSpellCheckBtn" class="btn btn-primary" type="button">Kiểm tra</button>
           </div>
           <div id="sessSpellFeedback" class="feedback-box hidden" style="margin-top:12px;">
@@ -399,7 +429,8 @@
           </div>
         </div>
         <div id="sessSpellNextDock" class="thumb-dock hidden">
-          <button id="sessSpellNextBtn" class="btn btn-primary btn-lg full-btn" type="button">Tiếp tục (Enter) →</button>
+          <button id="sessSpellNextBtn" class="btn btn-primary btn-lg full-btn" type="button">Tiếp tục (Enter)
+            →</button>
         </div>
       </div>
 
@@ -506,13 +537,15 @@
             </div>
 
             <div class="example-block">
-              <div class="label-sm">Ví dụ TOEIC <button id="speakExBtn" class="btn-tts" type="button" style="margin-left:6px;">🔊 Nghe câu</button></div>
+              <div class="label-sm">Ví dụ TOEIC <button id="speakExBtn" class="btn-tts" type="button"
+                  style="margin-left:6px;">🔊 Nghe câu</button></div>
               <p id="cardExampleEn" class="example-en"></p>
               <p id="cardExampleVi" class="example-vi"></p>
             </div>
 
             <div id="mnemonicPanel" class="mnemonic-panel hidden">
-              <button id="mnemonicToggleBtn" class="mnemonic-toggle" type="button" aria-expanded="false">💡 Xem mẹo nhớ</button>
+              <button id="mnemonicToggleBtn" class="mnemonic-toggle" type="button" aria-expanded="false">💡 Xem mẹo
+                nhớ</button>
               <div id="mnemonicContent" class="mnemonic-content hidden"></div>
             </div>
           </div>
@@ -524,10 +557,14 @@
 
         <div id="gradeActions" class="actions-row hidden">
           <div class="anki-grid">
-            <button class="btn-anki btn-anki-again" data-vocab-anki="again" type="button">Quên (1)<small id="ankiAgainHint">1 ngày</small></button>
-            <button class="btn-anki btn-anki-hard" data-vocab-anki="hard" type="button">Khó (2)<small id="ankiHardHint">1 ngày</small></button>
-            <button class="btn-anki btn-anki-good" data-vocab-anki="good" type="button">Nhớ (3)<small id="ankiGoodHint">1 ngày</small></button>
-            <button class="btn-anki btn-anki-easy" data-vocab-anki="easy" type="button">Dễ (4)<small id="ankiEasyHint">4 ngày</small></button>
+            <button class="btn-anki btn-anki-again" data-vocab-anki="again" type="button">Quên (1)<small
+                id="ankiAgainHint">1 ngày</small></button>
+            <button class="btn-anki btn-anki-hard" data-vocab-anki="hard" type="button">Khó (2)<small
+                id="ankiHardHint">1 ngày</small></button>
+            <button class="btn-anki btn-anki-good" data-vocab-anki="good" type="button">Nhớ (3)<small
+                id="ankiGoodHint">1 ngày</small></button>
+            <button class="btn-anki btn-anki-easy" data-vocab-anki="easy" type="button">Dễ (4)<small id="ankiEasyHint">4
+                ngày</small></button>
           </div>
         </div>
       </section>
@@ -625,20 +662,21 @@
     <!-- TAB 3: SỔ LỖI -->
     <div id="tabMistakes" class="tab-panel hidden">
       <section class="section-head">
-        <h2>Sổ lỗi Part 5</h2>
-        <p class="muted-text">Câu làm sai tự động vào đây. Làm đúng lại <strong>2 lần liên tiếp</strong> sẽ được đánh dấu đã nắm.</p>
+        <h2>Câu cần ôn lại</h2>
+        <p class="muted-text">Câu làm sai hoặc đoán trúng ở Part 5 sẽ vào đây. Làm đúng lại ở <strong>2 ngày khác nhau</strong> sẽ tự động chuyển sang Đã nắm.</p>
       </section>
 
-      <section class="controls-card">
+      <section class="controls-card mistake-toolbar">
         <div class="control-group">
           <label for="mistakeFilter">Hiển thị:</label>
           <select id="mistakeFilter">
-            <option value="active">Chưa nắm</option>
+            <option value="due">Sẵn sàng hôm nay</option>
+            <option value="active" selected>Tất cả chưa nắm</option>
             <option value="resolved">Đã nắm</option>
             <option value="all">Tất cả</option>
           </select>
         </div>
-        <button id="retryMistakesBtn" class="btn btn-primary btn-sm" type="button">Làm lại các câu sai</button>
+        <button id="retryMistakesBtn" class="btn btn-primary btn-sm" type="button">Ôn câu sẵn sàng (0)</button>
       </section>
 
       <div id="mistakeRetryArea" class="quiz-card hidden">
@@ -665,11 +703,13 @@
     <div id="tabMinitest" class="tab-panel hidden">
       <section class="section-head">
         <h2>Mini Test Part 5 • 30 câu • 20 phút</h2>
-        <p id="minitestHint" class="muted-text">Trộn 30 câu từ các chủ điểm đã học. Lưu ý: kết quả này chỉ phản ánh phần Ngữ pháp Part 5. Đạt từ 22/30 trở lên hai lần liên tiếp để qua Giai đoạn 2.</p>
+        <p id="minitestHint" class="muted-text">Trộn 30 câu từ các chủ điểm đã học. Lưu ý: kết quả này chỉ phản ánh phần
+          Ngữ pháp Part 5. Đạt từ 22/30 trở lên hai lần liên tiếp để qua Giai đoạn 2.</p>
       </section>
 
       <div id="minitestStartBox" class="mode-card">
-        <button id="startMinitestBtn" class="btn btn-primary btn-lg" type="button">Bắt đầu Mini Test (30 câu • 20 phút)</button>
+        <button id="startMinitestBtn" class="btn btn-primary btn-lg" type="button">Bắt đầu Mini Test (30 câu • 20
+          phút)</button>
         <div id="minitestHistory" class="review-list"></div>
       </div>
 
@@ -707,24 +747,37 @@
       </section>
 
       <div class="resource-list">
-        <a class="resource-link" href="https://prepedu.com/vi/blog/ngu-phap-toeic" target="_blank" rel="noopener noreferrer">
-          <div><strong>PrepEdu — Ngữ pháp TOEIC</strong><div class="muted-text">Tổng hợp các chủ điểm ngữ pháp trọng tâm</div></div>
+        <a class="resource-link" href="https://prepedu.com/vi/blog/ngu-phap-toeic" target="_blank"
+          rel="noopener noreferrer">
+          <div><strong>PrepEdu — Ngữ pháp TOEIC</strong>
+            <div class="muted-text">Tổng hợp các chủ điểm ngữ pháp trọng tâm</div>
+          </div>
           <span>↗</span>
         </a>
-        <a class="resource-link" href="https://prepedu.com/vi/blog/600-tu-vung-toeic" target="_blank" rel="noopener noreferrer">
-          <div><strong>PrepEdu — 600 từ vựng TOEIC</strong><div class="muted-text">Bộ từ vựng cốt lõi theo chủ đề</div></div>
+        <a class="resource-link" href="https://prepedu.com/vi/blog/600-tu-vung-toeic" target="_blank"
+          rel="noopener noreferrer">
+          <div><strong>PrepEdu — 600 từ vựng TOEIC</strong>
+            <div class="muted-text">Bộ từ vựng cốt lõi theo chủ đề</div>
+          </div>
           <span>↗</span>
         </a>
         <a class="resource-link" href="https://zim.vn/tu-vung-part-5-toeic" target="_blank" rel="noopener noreferrer">
-          <div><strong>ZIM — Từ vựng Part 5 TOEIC</strong><div class="muted-text">Từ vựng và cách dùng hay gặp trong Part 5</div></div>
+          <div><strong>ZIM — Từ vựng Part 5 TOEIC</strong>
+            <div class="muted-text">Từ vựng và cách dùng hay gặp trong Part 5</div>
+          </div>
           <span>↗</span>
         </a>
-        <a class="resource-link" href="https://lumetest.com/vi/blog/toeic/bai-tap-toeic-part-5-co-dap-an" target="_blank" rel="noopener noreferrer">
-          <div><strong>LumeTest — Bài tập TOEIC Part 5 có đáp án</strong><div class="muted-text">Luyện thêm đề Part 5 có giải thích</div></div>
+        <a class="resource-link" href="https://lumetest.com/vi/blog/toeic/bai-tap-toeic-part-5-co-dap-an"
+          target="_blank" rel="noopener noreferrer">
+          <div><strong>LumeTest — Bài tập TOEIC Part 5 có đáp án</strong>
+            <div class="muted-text">Luyện thêm đề Part 5 có giải thích</div>
+          </div>
           <span>↗</span>
         </a>
         <a class="resource-link" href="https://study4.com" target="_blank" rel="noopener noreferrer">
-          <div><strong>Study4</strong><div class="muted-text">Nền tảng luyện đề TOEIC trực tuyến</div></div>
+          <div><strong>Study4</strong>
+            <div class="muted-text">Nền tảng luyện đề TOEIC trực tuyến</div>
+          </div>
           <span>↗</span>
         </a>
       </div>
@@ -733,11 +786,11 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="storage.js?v=9"></script>
+  <script src="storage.js?v=10"></script>
   <script src="pet.js?v=9"></script>
   <script src="grammar-ui.js?v=7"></script>
   <script src="reminders.bundle.js?v=1"></script>
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=21"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -750,4 +803,5 @@
     }
   </script>
 </body>
+
 </html>
