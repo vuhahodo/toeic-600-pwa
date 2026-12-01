@@ -3027,6 +3027,7 @@ if (petRestoreBtn) {
 const pcUrlInput = document.getElementById('pcUrlInput');
 const testPcConnBtn = document.getElementById('testPcConnBtn');
 const syncNowBtn = document.getElementById('syncNowBtn');
+const autoDetectPcBtn = document.getElementById('autoDetectPcBtn');
 const syncStatusText = document.getElementById('syncStatusText');
 
 function updateSyncStatusUI(extraMsg = '') {
@@ -3039,13 +3040,39 @@ function updateSyncStatusUI(extraMsg = '') {
 if (pcUrlInput) {
   pcUrlInput.value = ToeicStorage.getServerUrl();
   pcUrlInput.addEventListener('change', () => {
-    ToeicStorage.setServerUrl(pcUrlInput.value);
+    const normalized = ToeicStorage.setServerUrl(pcUrlInput.value);
+    pcUrlInput.value = normalized;
+  });
+}
+
+document.querySelectorAll('.sync-preset-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const presetUrl = btn.dataset.pcUrl || '';
+    const saved = ToeicStorage.setServerUrl(presetUrl);
+    if (pcUrlInput) pcUrlInput.value = saved;
+    updateSyncStatusUI('Đã chọn địa chỉ, bấm Đồng bộ ngay');
+  });
+});
+
+if (autoDetectPcBtn) {
+  autoDetectPcBtn.addEventListener('click', async () => {
+    updateSyncStatusUI('Đang tự dò PC...');
+    const res = await ToeicStorage.autoDetectServer(pcUrlInput ? [pcUrlInput.value] : []);
+    if (res.ok) {
+      if (pcUrlInput) pcUrlInput.value = res.url;
+      updateSyncStatusUI(`Đã tìm thấy PC (${res.url})`);
+      showToast('Đã tự kết nối tới PC!');
+    } else {
+      updateSyncStatusUI(res.error);
+      showToast(res.error);
+    }
   });
 }
 
 if (testPcConnBtn) {
   testPcConnBtn.addEventListener('click', async () => {
     const url = ToeicStorage.setServerUrl(pcUrlInput.value);
+    if (pcUrlInput) pcUrlInput.value = url;
     updateSyncStatusUI('Đang kiểm tra...');
     const res = await ToeicStorage.checkConnection(url);
     if (res.ok) {
@@ -3060,9 +3087,17 @@ if (testPcConnBtn) {
 
 if (syncNowBtn) {
   syncNowBtn.addEventListener('click', async () => {
-    ToeicStorage.setServerUrl(pcUrlInput.value);
+    const url = ToeicStorage.setServerUrl(pcUrlInput.value);
+    if (pcUrlInput) pcUrlInput.value = url;
     updateSyncStatusUI('Đang đồng bộ...');
-    const res = await ToeicStorage.syncPendingNow();
+    let res = await ToeicStorage.syncPendingNow();
+    if (!res.ok) {
+      const detected = await ToeicStorage.autoDetectServer([url]);
+      if (detected.ok) {
+        if (pcUrlInput) pcUrlInput.value = detected.url;
+        res = await ToeicStorage.syncPendingNow();
+      }
+    }
     if (res.ok) {
       if (res.progress) progress = res.progress;
       renderDashboard();

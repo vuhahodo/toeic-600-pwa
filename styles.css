@@ -1356,6 +1356,24 @@ html.dark .mnemonic-badge {
   transform: scale(0.99);
 }
 
+.sync-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sync-preset-btn {
+  background: var(--surface-alt);
+  color: var(--badge-topic-text);
+  border-color: var(--border);
+  font-size: 0.78rem;
+}
+
+.sync-preset-btn:hover {
+  background: var(--badge-topic-bg);
+}
+
 .sync-row {
   margin-top: 10px;
   display: flex;

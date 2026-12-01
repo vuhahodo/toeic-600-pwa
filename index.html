@@ -15,7 +15,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
   <script>
     if (localStorage.getItem('toeic_dark_mode') === 'true') {
       document.documentElement.classList.add('dark');
@@ -282,12 +282,19 @@
 
       <!-- Đồng bộ Wi-Fi với PC -->
       <section class="dash-card" id="pcSyncCard">
-        <h3>Kết nối với PC (Đồng bộ Wi-Fi)</h3>
-        <p class="muted-text" id="syncStatusText">Còn 0 lượt học đang chờ gửi.</p>
+        <div class="reminder-card-head">
+          <h3>Kết nối với PC (Đồng bộ Wi-Fi)</h3>
+          <button id="autoDetectPcBtn" class="btn btn-secondary btn-sm" type="button">🔍 Tự dò PC</button>
+        </div>
+        <p class="muted-text" id="syncStatusText" style="margin-top:6px;">Còn 0 lượt học đang chờ gửi.</p>
+        <div class="sync-preset-row">
+          <button class="hero-chip sync-preset-btn" data-pc-url="http://172.16.0.46:3000" type="button">📡 Wi-Fi PC (172.16.0.46)</button>
+          <button class="hero-chip sync-preset-btn" data-pc-url="http://127.0.0.1:3000" type="button">🔌 Cáp USB / Local</button>
+        </div>
         <div class="sync-row">
-          <input id="pcUrlInput" type="url" placeholder="http://192.168.1.10:3000" autocomplete="off" />
-          <button id="testPcConnBtn" class="btn btn-secondary btn-sm" type="button">Kiểm tra kết nối</button>
-          <button id="syncNowBtn" class="btn btn-primary btn-sm" type="button">Đồng bộ ngay</button>
+          <input id="pcUrlInput" type="url" value="http://172.16.0.46:3000" placeholder="Nhập IP PC (vd: 172.16.0.46)" autocomplete="off" />
+          <button id="testPcConnBtn" class="btn btn-secondary btn-sm" type="button">Kiểm tra</button>
+          <button id="syncNowBtn" class="btn btn-primary btn-sm" type="button">🔄 Đồng bộ ngay</button>
         </div>
       </section>
     </div>
@@ -786,11 +793,11 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="storage.js?v=10"></script>
+  <script src="storage.js?v=11"></script>
   <script src="pet.js?v=9"></script>
   <script src="grammar-ui.js?v=7"></script>
   <script src="reminders.bundle.js?v=1"></script>
-  <script src="app.js?v=21"></script>
+  <script src="app.js?v=22"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

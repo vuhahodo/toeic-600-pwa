@@ -105,24 +105,43 @@
     };
   }
 
+  const DEFAULT_PC_URL = 'http://172.16.0.46:3000';
+
   function isNative() {
     return Boolean(global.Capacitor && global.Capacitor.isNativePlatform && global.Capacitor.isNativePlatform());
   }
 
+  function normalizeServerUrl(raw) {
+    let s = (raw || '').trim().replace(/\/+$/, '');
+    if (!s) return '';
+    if (!/^https?:\/\//i.test(s)) {
+      s = `http://${s}`;
+    }
+    try {
+      const u = new URL(s);
+      if (!u.port && u.protocol === 'http:') {
+        u.port = '3000';
+      }
+      return u.origin;
+    } catch (_) {
+      return s;
+    }
+  }
+
   function getServerUrl() {
-    const saved = (localStorage.getItem(PC_URL_KEY) || '').trim().replace(/\/+$/, '');
+    const saved = normalizeServerUrl(localStorage.getItem(PC_URL_KEY) || '');
     if (saved) return saved;
-    if (!isNative() && global.location && global.location.protocol.startsWith('http')) {
+    if (!isNative() && global.location && global.location.protocol.startsWith('http') && !global.location.hostname.endsWith('github.io')) {
       return global.location.origin;
     }
-    return '';
+    return DEFAULT_PC_URL;
   }
 
   function setServerUrl(url) {
-    const cleaned = (url || '').trim().replace(/\/+$/, '');
+    const cleaned = normalizeServerUrl(url);
     if (cleaned) localStorage.setItem(PC_URL_KEY, cleaned);
     else localStorage.removeItem(PC_URL_KEY);
-    return cleaned;
+    return cleaned || DEFAULT_PC_URL;
   }
 
   function todayStr(dateInput = null) {
@@ -727,10 +746,37 @@
     return !((m.retryCorrectStreak || 0) >= 1 && m.lastCorrectDate === today);
   }
 
+  async function autoDetectServer(extraCandidates = []) {
+    const rawList = [
+      getServerUrl(),
+      DEFAULT_PC_URL,
+      'http://127.0.0.1:3000',
+      'http://localhost:3000',
+      'http://100.79.231.57:3000',
+      ...extraCandidates
+    ];
+    const unique = Array.from(new Set(rawList.map(normalizeServerUrl).filter(Boolean)));
+    const checks = unique.map(async (url) => {
+      const res = await checkConnection(url);
+      if (res.ok) return url;
+      throw new Error('unreachable');
+    });
+    try {
+      const foundUrl = await Promise.any(checks);
+      setServerUrl(foundUrl);
+      return { ok: true, url: foundUrl };
+    } catch (_) {
+      return { ok: false, error: 'Không tìm thấy PC đang chạy server (cổng 3000) trong cùng Wi-Fi' };
+    }
+  }
+
   global.ToeicStorage = {
     isNative,
+    DEFAULT_PC_URL,
+    normalizeServerUrl,
     getServerUrl,
     setServerUrl,
+    autoDetectServer,
     getPendingCount: () => readPendingQueue().length + readPendingBlocks().length,
     previewAnkiIntervals,
     isVocabDue,
