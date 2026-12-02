@@ -1423,6 +1423,18 @@ html.dark .header-profile-pill.is-active-profile {
   border-color: rgba(124, 111, 246, 0.45);
 }
 
+.header-profile-pill.is-sync-ok {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--success-hover);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.header-profile-pill.is-sync-err {
+  background: rgba(244, 63, 94, 0.14);
+  color: var(--danger-hover);
+  border-color: rgba(244, 63, 94, 0.38);
+}
+
 .dash-details-summary {
   list-style: none;
   display: flex;

@@ -912,16 +912,25 @@
     });
   }
 
+  function emitCloudSyncEvent(detail) {
+    try {
+      global.dispatchEvent(new CustomEvent('toeic:cloud-sync', { detail }));
+    } catch (_) {}
+  }
+
   async function syncCloudNow(profileOverride = null) {
     const profileId = profileOverride ? setCloudProfile(profileOverride) : getCloudProfile();
     if (!profileId) {
       return { ok: false, error: 'Chưa chọn hồ sơ đồng bộ (Hà / Nhung)' };
     }
+    emitCloudSyncEvent({ syncing: true, profileId });
     const endpoint = `${FIREBASE_DB_URL}/profiles/${encodeURIComponent(profileId)}.json`;
     try {
       const getRes = await fetchWithTimeout(endpoint, { method: 'GET' }, 6000);
       if (!getRes.ok) {
-        return { ok: false, error: `Cloud trả về lỗi (${getRes.status})` };
+        const fail = { ok: false, profileId, error: `Cloud trả về lỗi (${getRes.status})` };
+        emitCloudSyncEvent(fail);
+        return fail;
       }
       const remoteWrapper = await getRes.json();
       const local = readLocalProgress();
@@ -935,12 +944,18 @@
         body: JSON.stringify({ progress: merged, updatedAt: syncedAt })
       }, 6000);
       if (!putRes.ok) {
-        return { ok: false, error: `Không thể lưu lên Cloud (${putRes.status})` };
+        const fail = { ok: false, profileId, error: `Không thể lưu lên Cloud (${putRes.status})` };
+        emitCloudSyncEvent(fail);
+        return fail;
       }
       localStorage.setItem(CLOUD_LAST_SYNC_KEY, syncedAt);
-      return { ok: true, profileId, progress: merged, syncedAt };
+      const okRes = { ok: true, profileId, progress: merged, syncedAt };
+      emitCloudSyncEvent(okRes);
+      return okRes;
     } catch (_) {
-      return { ok: false, error: 'Không có mạng hoặc không kết nối được Cloud' };
+      const fail = { ok: false, profileId, error: 'Không có mạng hoặc không kết nối được Cloud' };
+      emitCloudSyncEvent(fail);
+      return fail;
     }
   }
 
