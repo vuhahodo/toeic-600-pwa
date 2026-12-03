@@ -2590,7 +2590,11 @@ function renderSessionItem() {
     if (sessQFbExtras) sessQFbExtras.classList.add('hidden');
     sessQNextDock.classList.add('hidden');
     if (sessRevealExplainBtn) sessRevealExplainBtn.classList.add('hidden');
-    if (sessPinMistakeBtn) sessPinMistakeBtn.classList.add('hidden');
+    if (sessPinMistakeBtn) {
+      sessPinMistakeBtn.classList.add('hidden');
+      sessPinMistakeBtn.classList.remove('is-pinned');
+      sessPinMistakeBtn.disabled = false;
+    }
 
     sessQLabel.textContent = item.type === 'mistake'
       ? `Sổ lỗi • ${q.topicTitle || 'Part 5'}`
@@ -2841,7 +2845,8 @@ async function handleSessionQuestionChoice(letter, correctLetter, item, btnIdx) 
   }
   sessLastQuestionId = item.id;
   if (sessPinMistakeBtn && (!isOk || sessIsGuessing || sessRetryUsed)) {
-    sessPinMistakeBtn.classList.remove('hidden');
+    sessPinMistakeBtn.classList.remove('hidden', 'is-pinned');
+    sessPinMistakeBtn.disabled = false;
     sessPinMistakeBtn.textContent = '📌 Mai hỏi lại mình câu này';
   }
   setSessionNextBtnState(sessQNextBtn, isLastItem, 'Câu tiếp (Enter) →');
@@ -2879,7 +2884,11 @@ if (sessRevealExplainBtn) {
     }
     sessLastQuestionId = item.id;
     await ToeicStorage.saveProgress(progress);
-    if (sessPinMistakeBtn) sessPinMistakeBtn.classList.remove('hidden');
+    if (sessPinMistakeBtn) {
+      sessPinMistakeBtn.classList.remove('hidden', 'is-pinned');
+      sessPinMistakeBtn.disabled = false;
+      sessPinMistakeBtn.textContent = '📌 Mai hỏi lại mình câu này';
+    }
     setSessionNextBtnState(sessQNextBtn, isLastItem, 'Câu tiếp (Enter) →');
     sessQNextDock.classList.remove('hidden');
   });
@@ -2888,13 +2897,48 @@ if (sessRevealExplainBtn) {
 if (sessPinMistakeBtn) {
   sessPinMistakeBtn.addEventListener('click', async () => {
     if (!sessLastQuestionId) return;
-    const m = (progress.mistakes || []).find((x) => x.questionId === sessLastQuestionId && !x.resolved);
-    if (m) {
+    if (!Array.isArray(progress.mistakes)) progress.mistakes = [];
+    let m = progress.mistakes.find((x) => x.questionId === sessLastQuestionId && !x.resolved);
+    if (!m) {
+      const existingAny = progress.mistakes.find((x) => x.questionId === sessLastQuestionId);
+      if (existingAny) {
+        existingAny.resolved = false;
+        existingAny.pinnedForTomorrow = true;
+        m = existingAny;
+      } else {
+        const sessItems = progress.activeSession?.items || [];
+        const matched = sessItems.find((it) => it.id === sessLastQuestionId);
+        const q = matched?.data;
+        if (q) {
+          m = {
+            id: `m-${sessLastQuestionId}-${Date.now()}`,
+            topicId: q.topicId || 'grammar',
+            topicTitle: q.topicTitle || 'Part 5',
+            questionId: sessLastQuestionId,
+            question: q.question,
+            options: q.options,
+            userAnswer: 'Ghim ôn lại',
+            correctAnswer: q.correctAnswer || q.answer,
+            explanation: q.explanation || '',
+            reason: 'Tự ghim để ôn lại',
+            rule: '',
+            retryCorrectStreak: 0,
+            date: getTodayStr(),
+            resolved: false,
+            pinnedForTomorrow: true
+          };
+          progress.mistakes.push(m);
+        }
+      }
+    } else {
       m.pinnedForTomorrow = true;
-      await ToeicStorage.saveProgress(progress);
-      sessPinMistakeBtn.textContent = '✅ Đã ghim cho ngày mai';
-      showToast('Đã ghim câu này vào đầu bài ngày mai!');
     }
+
+    sessPinMistakeBtn.textContent = '✅ Đã ghim cho ngày mai';
+    sessPinMistakeBtn.classList.add('is-pinned');
+    sessPinMistakeBtn.disabled = true;
+    showToast('Đã ghim câu này vào đầu bài ngày mai!');
+    await ToeicStorage.saveProgress(progress);
   });
 }
 

@@ -76,6 +76,35 @@ textarea,
   touch-action: manipulation;
 }
 
+button {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.08s ease, opacity 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.96);
+  opacity: 0.88;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.btn-tts.is-pinned {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #059669;
+  opacity: 1;
+}
+
+html.dark .btn-tts.is-pinned {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+}
+
 .app-header {
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(6px);
