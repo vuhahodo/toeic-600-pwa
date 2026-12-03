@@ -4314,6 +4314,7 @@ if (syncNowBtn) {
       }
     }
 
+    let scheduledCount = notifications.length;
     if (notifications.length > 0) {
       const badgeCount = getPendingBadgeCount(studyProgress, localDateKey(now));
       const bridge = nativeRemindersBridge();
@@ -4326,7 +4327,7 @@ if (syncNowBtn) {
           mode: n.extra?.mode || 'busy',
           count: badgeCount
         }));
-        bridge.scheduleExact(JSON.stringify(payload));
+        scheduledCount = Number(bridge.scheduleExact(JSON.stringify(payload)) || 0);
       } else {
         await ensureNotificationChannel(plugin);
         const capNotifications = notifications.map((n) => ({
@@ -4339,12 +4340,25 @@ if (syncNowBtn) {
     settings.scheduledIds = notifications.map((notification) => notification.id);
     writeSettings(settings);
 
+    const bridge = nativeRemindersBridge();
+    const isExactGranted = bridge && typeof bridge.canScheduleExactAlarms === 'function'
+      ? Boolean(bridge.canScheduleExactAlarms())
+      : true;
+    const nextAt = notifications.length > 0 ? notifications[0].schedule.at : null;
+    const nextLabel = nextAt
+      ? `${String(nextAt.getHours()).padStart(2, '0')}:${String(nextAt.getMinutes()).padStart(2, '0')} (${nextAt.getDate()}/${nextAt.getMonth() + 1})`
+      : '';
+    const exactHint = isExactGranted
+      ? 'Báo đúng giờ chính xác.'
+      : 'Lưu ý: Quyền Báo thức chính xác (Alarms & reminders) chưa bật nên có thể trễ vài phút khi máy ngủ.';
+
     setStatus(
-      notifications.length > 0
-        ? 'Đã lên lịch ' + notifications.length + ' lời nhắc trong 14 ngày tới (tối đa 28). Ngày đã học sẽ được bỏ qua.'
+      scheduledCount > 0
+        ? `Đã lên lịch ${scheduledCount} lời nhắc (gần nhất: ${nextLabel}). ${exactHint}`
         : 'Lịch đã bật. Không còn lời nhắc nào cần đặt trong 14 ngày tới.'
     );
     updateDashboard();
+    return { scheduledCount, nextLabel, isExactGranted };
   }
 
   async function saveFromForm() {
@@ -4394,8 +4408,16 @@ if (syncNowBtn) {
       }
     }
 
-    await refreshSchedule();
+    const res = await refreshSchedule();
     updateDashboard();
+    if (!settings.enabled) {
+      showToast('Đã tắt lịch nhắc học.');
+    } else if (res && res.scheduledCount > 0) {
+      showToast(`✅ Đã lưu ${res.scheduledCount} lịch nhắc (gần nhất: ${res.nextLabel})`);
+    } else {
+      showToast('✅ Đã lưu lịch nhắc!');
+    }
+    return true;
   }
 
   async function testNotification() {
@@ -4703,9 +4725,26 @@ if (syncNowBtn) {
     }
     if (saveButton && !saveButton.dataset.bound) {
       saveButton.addEventListener('click', () => {
-        saveFromForm().catch((error) => {
+        const origText = 'Lưu lịch nhắc';
+        saveButton.disabled = true;
+        saveButton.textContent = '⏳ Đang lưu...';
+        saveFromForm().then((ok) => {
+          if (ok) {
+            saveButton.textContent = '✅ Đã lưu lịch';
+            setTimeout(() => {
+              saveButton.textContent = origText;
+              saveButton.disabled = false;
+            }, 1600);
+          } else {
+            saveButton.textContent = origText;
+            saveButton.disabled = false;
+          }
+        }).catch((error) => {
           console.warn('Study reminder could not be saved:', error);
           setStatus('Không lưu được lịch nhắc. Thử lại sau nhé.');
+          showToast('Không lưu được lịch nhắc!');
+          saveButton.textContent = origText;
+          saveButton.disabled = false;
         });
       });
       saveButton.dataset.bound = 'true';
