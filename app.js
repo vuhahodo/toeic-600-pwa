@@ -304,33 +304,21 @@ function setupSentencePractice(card, { panelId, toggleId, bodyId, inputId, check
     };
 
     fb.className = 'make-sentence-fb';
-    fb.textContent = '🔍 Đang kiểm tra ngữ pháp câu...';
+    fb.textContent = '🔍 AI đang kiểm tra & sửa câu...';
     checkBtn.disabled = true;
 
-    if (!hasKey) {
-      runLanguageToolFallback();
-      return;
-    }
-
-    ToeicStorage.askPaoAI(
-      `Kiểm tra câu tiếng Anh sau của người học dùng từ "${card.word}" (nghĩa: ${card.meaningVi || card.meaning || ''}):
-"${raw}"
-Chỉ dựa vào nghĩa của từ và ngữ pháp tiếng Anh (KHÔNG đổi sang ngữ cảnh khác, giữ nguyên ý người học).
-Trả về ĐÚNG 1 JSON hợp lệ (không markdown): {"ok":true/false,"corrected":"câu tiếng Anh chuẩn nhất theo đúng ý người học","note":"1 câu ngắn tiếng Việt giải thích lỗi nếu có, hoặc khen ngắn nếu đúng"}`
-    ).then((res) => {
-      if (res.ok) {
+    ToeicStorage.reviewSentenceAI({
+      word: card.word,
+      meaning: card.meaningVi || card.meaning || '',
+      sentence: raw
+    }).then((res) => {
+      if (res && res.ok) {
         checkBtn.disabled = false;
-        try {
-          const jsonText = res.text.replace(/```json|```/g, '').trim();
-          const parsed = JSON.parse(jsonText);
-          showDiffResult(Boolean(parsed.ok), parsed.corrected || raw, parsed.note || '');
-          return;
-        } catch (_) {
-          fb.className = 'make-sentence-fb ok';
-          fb.textContent = res.text;
-          return;
-        }
+        showDiffResult(Boolean(res.isOk), res.corrected || localCorrected, res.note || '');
+        return;
       }
+      runLanguageToolFallback();
+    }).catch(() => {
       runLanguageToolFallback();
     });
   };

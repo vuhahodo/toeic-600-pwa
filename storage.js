@@ -1087,6 +1087,76 @@
     }
   }
 
+  async function reviewSentenceAI({ word, meaning, sentence }) {
+    const cleanSentence = String(sentence || '').trim();
+    if (!cleanSentence) return { ok: false };
+    const prompt = [
+      `Target word: "${word || ''}" (meaning: ${meaning || ''}).`,
+      `User sentence: "${cleanSentence}".`,
+      'Keep the user\'s intended context and meaning (do NOT switch to a different topic). Check if it is grammatically correct and natural.',
+      'If there are grammar/word-choice/spelling/missing-verb errors, rewrite it into ONE complete, natural English sentence using the target word.',
+      'Return ONLY valid JSON (no markdown): {"ok": true/false, "corrected": "complete corrected English sentence", "note": "1 short Vietnamese sentence explaining what was fixed, or brief praise if correct"}'
+    ].join('\n');
+
+    const parseReviewJson = (rawText) => {
+      const cleaned = String(rawText || '').replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+      const firstBrace = cleaned.indexOf('{');
+      const lastBrace = cleaned.lastIndexOf('}');
+      const slice = (firstBrace >= 0 && lastBrace > firstBrace) ? cleaned.slice(firstBrace, lastBrace + 1) : cleaned;
+      const parsed = JSON.parse(slice);
+      if (parsed && typeof parsed.corrected === 'string' && parsed.corrected.trim()) {
+        return {
+          ok: true,
+          isOk: Boolean(parsed.ok),
+          corrected: parsed.corrected.trim(),
+          note: String(parsed.note || '').trim()
+        };
+      }
+      return null;
+    };
+
+    const key = getGeminiKey();
+    if (key) {
+      try {
+        const res = await fetchWithTimeout(`${GEMINI_ENDPOINT}?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.3, maxOutputTokens: 320 }
+          })
+        }, 12000);
+        if (res.ok) {
+          const data = await res.json();
+          const parsed = parseReviewJson(data?.candidates?.[0]?.content?.parts?.[0]?.text);
+          if (parsed) return parsed;
+        }
+      } catch (_) {}
+    }
+
+    try {
+      const res = await fetchWithTimeout('https://text.pollinations.ai/openai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'openai',
+          jsonMode: true,
+          messages: [
+            { role: 'system', content: 'You are a concise, helpful English grammar tutor for Vietnamese learners. Always return ONLY valid JSON with keys "ok", "corrected", "note".' },
+            { role: 'user', content: prompt }
+          ]
+        })
+      }, 15000);
+      if (res.ok) {
+        const data = await res.json();
+        const parsed = parseReviewJson(data?.choices?.[0]?.message?.content);
+        if (parsed) return parsed;
+      }
+    } catch (_) {}
+
+    return { ok: false };
+  }
+
   async function checkEnglishGrammar(text) {
     const raw = String(text || '').trim();
     if (!raw) return { ok: false, error: 'Câu trống' };
@@ -1255,6 +1325,7 @@
     getGeminiKey,
     setGeminiKey,
     askPaoAI,
+    reviewSentenceAI,
     generateSessionStory,
     checkEnglishGrammar,
     publishBuddyStatus,
