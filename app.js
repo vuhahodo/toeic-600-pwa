@@ -287,25 +287,39 @@ function setupSentencePractice(card, { panelId, toggleId, bodyId, inputId, check
         (noteText ? `<div class="make-sentence-note">${escapeHtml(noteText)}</div>` : '');
     };
 
+    const runLanguageToolFallback = async () => {
+      const lt = await ToeicStorage.checkEnglishGrammar(raw);
+      checkBtn.disabled = false;
+      if (!lt.ok) {
+        const offlineNote = (issues.length ? issues.join(' ') + ' ' : '') + `(${lt.error})`;
+        showDiffResult(false, localCorrected, offlineNote);
+        return;
+      }
+      const allNotes = [...issues, ...(lt.notes || [])].filter(Boolean);
+      const isClean = issues.length === 0 && !lt.hasErrors;
+      const noteText = isClean
+        ? (collocHit ? `Ngữ pháp ổn & dùng đúng cụm "${collocHit.en}".` : `Ngữ pháp ổn theo nghĩa "${card.meaningVi || card.meaning || ''}".`)
+        : allNotes.join(' • ');
+      showDiffResult(isClean, lt.corrected || localCorrected, noteText);
+    };
+
+    fb.className = 'make-sentence-fb';
+    fb.textContent = '🔍 Đang kiểm tra ngữ pháp câu...';
+    checkBtn.disabled = true;
+
     if (!hasKey) {
-      const shortNote = issues.length === 0
-        ? (collocHit ? `Đúng từ & cụm "${collocHit.en}".` : `Đúng từ "${card.word}" theo nghĩa "${card.meaningVi || card.meaning || ''}".`)
-        : issues.join(' ');
-      showDiffResult(issues.length === 0, localCorrected, shortNote);
+      runLanguageToolFallback();
       return;
     }
 
-    fb.className = 'make-sentence-fb';
-    fb.textContent = '🤖 Đang kiểm tra câu...';
-    checkBtn.disabled = true;
     ToeicStorage.askPaoAI(
       `Kiểm tra câu tiếng Anh sau của người học dùng từ "${card.word}" (nghĩa: ${card.meaningVi || card.meaning || ''}):
 "${raw}"
 Chỉ dựa vào nghĩa của từ và ngữ pháp tiếng Anh (KHÔNG đổi sang ngữ cảnh khác, giữ nguyên ý người học).
 Trả về ĐÚNG 1 JSON hợp lệ (không markdown): {"ok":true/false,"corrected":"câu tiếng Anh chuẩn nhất theo đúng ý người học","note":"1 câu ngắn tiếng Việt giải thích lỗi nếu có, hoặc khen ngắn nếu đúng"}`
     ).then((res) => {
-      checkBtn.disabled = false;
       if (res.ok) {
+        checkBtn.disabled = false;
         try {
           const jsonText = res.text.replace(/```json|```/g, '').trim();
           const parsed = JSON.parse(jsonText);
@@ -317,7 +331,7 @@ Trả về ĐÚNG 1 JSON hợp lệ (không markdown): {"ok":true/false,"correct
           return;
         }
       }
-      showDiffResult(issues.length === 0, localCorrected, res.error || issues.join(' '));
+      runLanguageToolFallback();
     });
   };
 

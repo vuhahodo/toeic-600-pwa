@@ -1097,6 +1097,51 @@
     }
   }
 
+  async function checkEnglishGrammar(text) {
+    const raw = String(text || '').trim();
+    if (!raw) return { ok: false, error: 'Câu trống' };
+    try {
+      const body = `text=${encodeURIComponent(raw)}&language=en-US`;
+      const res = await fetchWithTimeout('https://api.languagetool.org/v2/check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body
+      }, 7000);
+      if (!res.ok) {
+        return { ok: false, error: `LanguageTool HTTP ${res.status}` };
+      }
+      const data = await res.json();
+      const matches = Array.isArray(data?.matches) ? data.matches : [];
+      let corrected = raw;
+      const sorted = matches
+        .filter((m) => Array.isArray(m.replacements) && m.replacements.length > 0 && typeof m.offset === 'number' && typeof m.length === 'number')
+        .slice()
+        .sort((a, b) => b.offset - a.offset);
+      let lastStart = corrected.length + 1;
+      for (const m of sorted) {
+        if (m.offset + m.length <= lastStart) {
+          corrected = corrected.slice(0, m.offset) + m.replacements[0].value + corrected.slice(m.offset + m.length);
+          lastStart = m.offset;
+        }
+      }
+      if (!/^[A-Z]/.test(corrected)) {
+        corrected = corrected.charAt(0).toUpperCase() + corrected.slice(1);
+      }
+      if (!/[.!?]$/.test(corrected)) {
+        corrected += '.';
+      }
+      const notes = matches.slice(0, 2).map((m) => m.shortMessage || m.message).filter(Boolean);
+      return {
+        ok: true,
+        hasErrors: matches.length > 0 || corrected !== raw,
+        corrected,
+        notes
+      };
+    } catch (_) {
+      return { ok: false, error: 'Không có mạng để kiểm tra ngữ pháp' };
+    }
+  }
+
   global.ToeicStorage = {
     isNative,
     DEFAULT_PC_URL,
@@ -1114,6 +1159,7 @@
     getGeminiKey,
     setGeminiKey,
     askPaoAI,
+    checkEnglishGrammar,
     publishBuddyStatus,
     fetchBuddyStatus,
     sendBuddyCheer,
