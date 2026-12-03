@@ -1153,49 +1153,79 @@
     }
 
     const key = getGeminiKey();
+    const wordListText = cleanWords.map((w) => `- ${w.word}${w.pos ? ` (${w.pos})` : ''}: ${w.meaning}`).join('\n');
+    const storyPrompt = [
+      'Write ONE cohesive, natural, engaging short workplace/daily-life story paragraph in English (around 80-170 words) with a clear character and plot that weaves ALL of the following English vocabulary words naturally (base form or natural inflection):',
+      wordListText,
+      '',
+      'Make the story flow smoothly from beginning to end—do NOT list sentences mechanically.',
+      'Return ONLY valid JSON with keys "en" (the English story paragraph) and "vi" (natural Vietnamese translation of that story). Do not add markdown fences or extra text.'
+    ].join('\n');
+
+    const parseStoryJson = (rawText) => {
+      const cleaned = String(rawText || '').replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+      const firstBrace = cleaned.indexOf('{');
+      const lastBrace = cleaned.lastIndexOf('}');
+      const slice = (firstBrace >= 0 && lastBrace > firstBrace) ? cleaned.slice(firstBrace, lastBrace + 1) : cleaned;
+      const parsed = JSON.parse(slice);
+      if (parsed?.en && parsed?.vi) {
+        return { en: String(parsed.en).trim(), vi: String(parsed.vi).trim() };
+      }
+      return null;
+    };
+
     if (key) {
-      const wordListText = cleanWords.map((w) => `- ${w.word}${w.pos ? ` (${w.pos})` : ''}: ${w.meaning}`).join('\n');
-      const prompt = [
-        'Write ONE coherent, natural TOEIC workplace/business English paragraph (around 80-170 words) that includes ALL of the following English vocabulary words naturally (base form or natural inflection):',
-        wordListText,
-        '',
-        'Return ONLY valid JSON with keys "en" (the English paragraph) and "vi" (natural Vietnamese translation of that paragraph). Do not add markdown fences or extra text.'
-      ].join('\n');
       try {
         const res = await fetchWithTimeout(`${GEMINI_ENDPOINT}?key=${encodeURIComponent(key)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.55, maxOutputTokens: 800 }
+            contents: [{ parts: [{ text: storyPrompt }] }],
+            generationConfig: { temperature: 0.7, maxOutputTokens: 900 }
           })
-        }, 15000);
+        }, 16000);
         if (res.ok) {
           const data = await res.json();
-          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
-          const jsonText = raw.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
-          const parsed = JSON.parse(jsonText);
-          if (parsed?.en && parsed?.vi) {
-            return { ok: true, source: 'gemini', en: String(parsed.en).trim(), vi: String(parsed.vi).trim(), words: cleanWords };
+          const parsed = parseStoryJson(data?.candidates?.[0]?.content?.parts?.[0]?.text);
+          if (parsed) {
+            return { ok: true, source: 'gemini', en: parsed.en, vi: parsed.vi, words: cleanWords };
           }
         }
       } catch (_) {}
     }
 
-    // Fallback thông minh khi chưa gắn Gemini key hoặc mất mạng: ghép mạch lạc từ ví dụ chuẩn
-    const enConnectors = ['', 'First, ', 'Next, ', 'In addition, ', 'Meanwhile, ', 'To keep everything on track, ', 'Also, ', 'Finally, '];
-    const viConnectors = ['', 'Đầu tiên, ', 'Tiếp theo, ', 'Bên cạnh đó, ', 'Trong lúc đó, ', 'Để mọi việc đúng tiến độ, ', 'Ngoài ra, ', 'Cuối cùng, '];
+    // AI miễn phí không cần API key (Pollinations OpenAI-compatible)
+    try {
+      const res = await fetchWithTimeout('https://text.pollinations.ai/openai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'openai',
+          jsonMode: true,
+          seed: Math.floor(Math.random() * 1000000),
+          messages: [
+            { role: 'system', content: 'You are a creative TOEIC English teacher who writes smooth, natural, cohesive short stories and translates them into natural Vietnamese. Always return ONLY valid JSON with keys "en" and "vi".' },
+            { role: 'user', content: storyPrompt }
+          ]
+        })
+      }, 22000);
+      if (res.ok) {
+        const data = await res.json();
+        const parsed = parseStoryJson(data?.choices?.[0]?.message?.content);
+        if (parsed) {
+          return { ok: true, source: 'ai-free', en: parsed.en, vi: parsed.vi, words: cleanWords };
+        }
+      }
+    } catch (_) {}
+
+    // Fallback offline khi mất mạng hoàn toàn
     const enParts = [];
     const viParts = [];
-    cleanWords.forEach((w, idx) => {
-      const enConn = idx === 0 ? '' : (enConnectors[1 + ((idx - 1) % (enConnectors.length - 1))]);
-      const viConn = idx === 0 ? '' : (viConnectors[1 + ((idx - 1) % (viConnectors.length - 1))]);
+    cleanWords.forEach((w) => {
       const rawEn = w.exampleEn || `The team needed to ${w.word} before the deadline.`;
-      const rawVi = w.exampleVi || `Nhóm cần xử lý phần "${w.meaning || w.word}" trước hạn.`;
-      const enBody = enConn ? rawEn.charAt(0).toLowerCase() + rawEn.slice(1) : rawEn;
-      const viBody = viConn ? rawVi.charAt(0).toLowerCase() + rawVi.slice(1) : rawVi;
-      enParts.push(`${enConn}${enBody.replace(/[.!?]+$/, '')}.`);
-      viParts.push(`${viConn}${viBody.replace(/[.!?]+$/, '')}.`);
+      const rawVi = w.exampleVi || `Nhóm cần xử lý "${w.meaning || w.word}" trước hạn.`;
+      enParts.push(`${rawEn.replace(/[.!?]+$/, '')}.`);
+      viParts.push(`${rawVi.replace(/[.!?]+$/, '')}.`);
     });
 
     return {
@@ -1204,9 +1234,7 @@
       en: enParts.join(' '),
       vi: viParts.join(' '),
       words: cleanWords,
-      note: key
-        ? 'AI tạm bận nên đang dùng bản ghép nhanh từ ví dụ chuẩn.'
-        : 'Đang ghép từ ví dụ chuẩn (gắn Gemini API Key miễn phí ở Cài đặt nếu muốn AI tự sáng tác thành 1 câu chuyện mới hoàn toàn).'
+      note: 'Đang offline hoặc AI tạm bận nên hiển thị tạm các câu ví dụ chuẩn.'
     };
   }
 
