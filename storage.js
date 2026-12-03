@@ -516,14 +516,13 @@
     const saved = writeLocalProgress(progress);
     scheduleCloudSync();
     const serverUrl = getServerUrl();
-    if (!serverUrl) return saved;
-    try {
-      await fetchWithTimeout(`${serverUrl}/api/progress`, {
+    if (serverUrl) {
+      fetchWithTimeout(`${serverUrl}/api/progress`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(saved)
-      }, 2000);
-    } catch (_) {}
+      }, 2000).catch(() => {});
+    }
     return saved;
   }
 
@@ -653,30 +652,21 @@
     queue.push(attemptPayload);
     writePendingQueue(queue);
 
-    // 2. Thử gửi ngay nếu có địa chỉ PC
+    // 2. Thử gửi ngầm ở nền nếu có địa chỉ PC (không chặn UI bấm kết quả)
     const serverUrl = getServerUrl();
     if (serverUrl) {
-      try {
-        const res = await fetchWithTimeout(`${serverUrl}/api/attempt`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(attemptPayload)
-        }, 2500);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.ok) {
-            const nextQueue = readPendingQueue().filter((x) => x.attemptId !== attemptPayload.attemptId);
-            writePendingQueue(nextQueue);
-            if (data.progress) {
-              // Giữ activeSession cục bộ nếu đang học dở phiên offline
-              if (local.activeSession && !data.progress.activeSession) {
-                data.progress.activeSession = local.activeSession;
-              }
-              local = writeLocalProgress(data.progress);
-            }
-          }
+      fetchWithTimeout(`${serverUrl}/api/attempt`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(attemptPayload)
+      }, 2500).then(async (res) => {
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.ok) {
+          const nextQueue = readPendingQueue().filter((x) => x.attemptId !== attemptPayload.attemptId);
+          writePendingQueue(nextQueue);
         }
-      } catch (_) {}
+      }).catch(() => {});
     }
 
     global.dispatchEvent(new global.CustomEvent('toeic:study-activity'));

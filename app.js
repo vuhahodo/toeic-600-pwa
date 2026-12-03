@@ -344,8 +344,44 @@ Trả về ĐÚNG 1 JSON hợp lệ (không markdown): {"ok":true/false,"correct
   };
 }
 
-function speakEn(text) {
-  if (!text) return;
+const _wordAudioCache = new Map();
+let _activeWordAudio = null;
+let _cachedEnVoice = null;
+
+function _resolveEnVoice() {
+  if (_cachedEnVoice) return _cachedEnVoice;
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  if (voices && voices.length) {
+    _cachedEnVoice = voices.find((v) => v.lang === 'en-US') || voices.find((v) => v.lang && v.lang.startsWith('en')) || null;
+  }
+  return _cachedEnVoice;
+}
+
+if (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.speechSynthesis.addEventListener === 'function') {
+  window.speechSynthesis.addEventListener('voiceschanged', () => {
+    _cachedEnVoice = null;
+    _resolveEnVoice();
+  });
+}
+
+function prefetchWordAudio(word) {
+  const clean = String(word || '').trim().toLowerCase();
+  if (!clean || clean.length > 40 || clean.split(/\s+/).length > 3 || _wordAudioCache.has(clean)) return;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+  try {
+    if (_wordAudioCache.size >= 40) {
+      const oldestKey = _wordAudioCache.keys().next().value;
+      _wordAudioCache.delete(oldestKey);
+    }
+    const audio = new Audio(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=2`);
+    audio.preload = 'auto';
+    audio.load();
+    _wordAudioCache.set(clean, audio);
+  } catch (_) {}
+}
+
+function speakViaTTS(text) {
   if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
     try {
       if (typeof window.AndroidTTS.isReady === 'function' && !window.AndroidTTS.isReady()) {
@@ -361,15 +397,44 @@ function speakEn(text) {
     return;
   }
   try {
-    window.speechSynthesis.cancel();
+    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+      window.speechSynthesis.cancel();
+    }
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'en-US';
-    const voices = window.speechSynthesis.getVoices();
-    const enVoice = voices.find((v) => v.lang === 'en-US') || voices.find((v) => v.lang && v.lang.startsWith('en'));
+    const enVoice = _resolveEnVoice();
     if (enVoice) utter.voice = enVoice;
     utter.rate = 0.95;
     window.speechSynthesis.speak(utter);
   } catch (_) {}
+}
+
+function speakEn(text) {
+  if (!text) return;
+  if (_activeWordAudio) {
+    try {
+      _activeWordAudio.pause();
+      _activeWordAudio.currentTime = 0;
+    } catch (_) {}
+    _activeWordAudio = null;
+  }
+  const clean = String(text).trim().toLowerCase();
+  const cached = _wordAudioCache.get(clean);
+  if (cached && cached.readyState >= 2) {
+    try {
+      cached.currentTime = 0;
+      _activeWordAudio = cached;
+      const p = cached.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => speakViaTTS(text));
+      }
+      return;
+    } catch (_) {}
+  }
+  if (clean && clean.length <= 40 && clean.split(/\s+/).length <= 3) {
+    prefetchWordAudio(clean);
+  }
+  speakViaTTS(text);
 }
 
 function formatIntervalLabel(val) {
@@ -609,6 +674,8 @@ function renderCard() {
 
   if (progress.settings?.autoSpeak) {
     speakEn(currentCard.word);
+  } else {
+    prefetchWordAudio(currentCard.word);
   }
 }
 
@@ -1048,6 +1115,7 @@ async function finishQuiz(isTimeout = false) {
   if (!Array.isArray(progress.mistakes)) progress.mistakes = [];
 
   resultReviewList.innerHTML = '';
+  const reviewFrag = document.createDocumentFragment();
 
   quizState.questions.forEach((q, idx) => {
     const userAns = quizState.answers[idx];
@@ -1088,8 +1156,9 @@ async function finishQuiz(isTimeout = false) {
       <p style="margin:0 0 6px;font-weight:600;">${q.question}</p>
       <p class="muted-text" style="margin:0;"><strong>Giải thích:</strong> ${q.explanation}</p>
     `;
-    resultReviewList.appendChild(item);
+    reviewFrag.appendChild(item);
   });
+  resultReviewList.appendChild(reviewFrag);
 
   const accuracy = Math.round((score / total) * 100);
   const elapsedSec = Math.round((Date.now() - quizState.startedAt) / 1000);
@@ -1109,13 +1178,6 @@ async function finishQuiz(isTimeout = false) {
     lastAttemptDate: today
   };
 
-  updateStreakOnActivity();
-  try {
-    await saveProgress();
-  } catch (_) {
-    showToast('Không thể lưu kết quả lên server!');
-  }
-
   resultScore.textContent = `${score}/${total} (${accuracy}%)`;
   const modeLabel = quizState.mode === 'timed'
     ? 'Thi bấm giờ'
@@ -1123,6 +1185,13 @@ async function finishQuiz(isTimeout = false) {
       ? 'Mini-test 15 câu'
       : 'Luyện tập';
   resultMeta.textContent = `${modeLabel} • Tổng: ${formatSeconds(elapsedSec)} • Trung vị: ${medianSec}s/câu • Đúng ≤25s: ${fastCorrectPct}%`;
+
+  updateStreakOnActivity();
+  try {
+    await saveProgress();
+  } catch (_) {
+    showToast('Không thể lưu kết quả lên server!');
+  }
 }
 
 backToTopicsBtn.addEventListener('click', () => {
@@ -1863,6 +1932,7 @@ async function finishMinitest(isTimeout = false) {
   if (!Array.isArray(progress.miniTests)) progress.miniTests = [];
 
   mtReviewList.innerHTML = '';
+  const mtFrag = document.createDocumentFragment();
 
   mtState.questions.forEach((q, idx) => {
     const userAns = mtState.answers[idx];
@@ -1904,8 +1974,9 @@ async function finishMinitest(isTimeout = false) {
       <p style="margin:0 0 6px;font-weight:600;">${q.question}</p>
       <p class="muted-text" style="margin:0;"><strong>Giải thích:</strong> ${q.explanation}</p>
     `;
-    mtReviewList.appendChild(item);
+    mtFrag.appendChild(item);
   });
+  mtReviewList.appendChild(mtFrag);
 
   const accuracy = Math.round((score / total) * 100);
   const elapsedSec = Math.round((Date.now() - mtState.startedAt) / 1000);
@@ -1918,15 +1989,15 @@ async function finishMinitest(isTimeout = false) {
     topicIds: mtState.topicIds
   });
 
+  mtResultScore.textContent = `${score}/${total} (${accuracy}%)`;
+  mtResultMeta.textContent = `Thời gian: ${formatSeconds(elapsedSec)} • ${score >= 22 ? 'Đạt mốc ≥ 22/30!' : 'Cần ≥ 22/30 hai lần liên tiếp để qua Giai đoạn 2.'}`;
+
   updateStreakOnActivity();
   try {
     await saveProgress();
   } catch (_) {
     showToast('Không thể lưu kết quả Mini Test');
   }
-
-  mtResultScore.textContent = `${score}/${total} (${accuracy}%)`;
-  mtResultMeta.textContent = `Thời gian: ${formatSeconds(elapsedSec)} • ${score >= 22 ? 'Đạt mốc ≥ 22/30!' : 'Cần ≥ 22/30 hai lần liên tiếp để qua Giai đoạn 2.'}`;
 }
 
 // ---------- TRÌNH HỌC THEO PHIÊN (1 CHẠM TỪ HÔM NAY) ----------
@@ -2368,6 +2439,8 @@ function renderSessionItem() {
 
     if (progress.settings?.autoSpeak) {
       speakEn(v.word);
+    } else {
+      prefetchWordAudio(v.word);
     }
   } else {
     if (sessSpellBox) sessSpellBox.classList.add('hidden');
@@ -2501,6 +2574,15 @@ async function handleSessionQuestionChoice(letter, correctLetter, item, btnIdx) 
       else if (i === btnIdx && !isOk) b.classList.add('wrong');
     });
 
+    sessQFeedback.classList.remove('hidden', 'ok', 'err');
+    sessQFeedback.classList.add(isOk ? 'ok' : 'err');
+    sessQFbTitle.textContent = isOk
+      ? (isLastItem ? 'Chính xác! 🎉 (Câu cuối — bấm bên dưới để hoàn thành!)' : 'Chính xác! 🎉')
+      : `Chưa đúng — Đáp án là ${correctLetter}. ${q.options[correctLetter]}${isLastItem ? ' (Câu cuối)' : ''}`;
+    sessQFbExplain.textContent = q.explanation || '';
+    setSessionNextBtnState(sessQNextBtn, isLastItem, 'Câu tiếp (Enter) →');
+    sessQNextDock.classList.remove('hidden');
+
     if (sess) {
       sess.currentIndex = nextIndex;
       sess.answeredQuestions = sessRuntime.answeredQuestions;
@@ -2511,15 +2593,6 @@ async function handleSessionQuestionChoice(letter, correctLetter, item, btnIdx) 
       await ToeicStorage.saveProgress(progress);
       window.dispatchEvent(new window.CustomEvent('toeic:study-activity'));
     }
-
-    sessQFeedback.classList.remove('hidden', 'ok', 'err');
-    sessQFeedback.classList.add(isOk ? 'ok' : 'err');
-    sessQFbTitle.textContent = isOk
-      ? (isLastItem ? 'Chính xác! 🎉 (Câu cuối — bấm bên dưới để hoàn thành!)' : 'Chính xác! 🎉')
-      : `Chưa đúng — Đáp án là ${correctLetter}. ${q.options[correctLetter]}${isLastItem ? ' (Câu cuối)' : ''}`;
-    sessQFbExplain.textContent = q.explanation || '';
-    setSessionNextBtnState(sessQNextBtn, isLastItem, 'Câu tiếp (Enter) →');
-    sessQNextDock.classList.remove('hidden');
     return;
   }
 
