@@ -2042,6 +2042,16 @@ const sessDoneTitle = document.getElementById('sessDoneTitle');
 const sessDoneSummary = document.getElementById('sessDoneSummary');
 const sessDoneStats = document.getElementById('sessDoneStats');
 const sessDonePao = document.getElementById('sessDonePao');
+const sessStoryActionWrap = document.getElementById('sessStoryActionWrap');
+const sessStoryBtn = document.getElementById('sessStoryBtn');
+const sessStoryBox = document.getElementById('sessStoryBox');
+const sessStoryCount = document.getElementById('sessStoryCount');
+const sessStoryWords = document.getElementById('sessStoryWords');
+const sessStoryEn = document.getElementById('sessStoryEn');
+const sessStoryVi = document.getElementById('sessStoryVi');
+const sessStoryNote = document.getElementById('sessStoryNote');
+const sessStorySpeakBtn = document.getElementById('sessStorySpeakBtn');
+let sessCurrentStoryEn = '';
 const sessFinishBtn = document.getElementById('sessFinishBtn');
 const sessMoreBtn = document.getElementById('sessMoreBtn');
 
@@ -2063,7 +2073,8 @@ let sessRuntime = {
   vocabToReview: 0,
   mistakesResolvedInSession: 0,
   milestoneShown: false,
-  milestoneDismissed: false
+  milestoneDismissed: false,
+  studiedVocab: []
 };
 let dailyGoalCelebratedDate = null;
 
@@ -2129,6 +2140,113 @@ function setSessionNextBtnState(btn, isLast, normalText) {
   btn.classList.toggle('btn-success', isLast);
 }
 
+function recordSessionStudiedVocab(v) {
+  if (!v || !v.word) return;
+  if (!Array.isArray(sessRuntime.studiedVocab)) sessRuntime.studiedVocab = [];
+  const key = String(v.word).trim().toLowerCase();
+  if (!sessRuntime.studiedVocab.some((x) => x.word.toLowerCase() === key)) {
+    sessRuntime.studiedVocab.push({
+      id: v.id,
+      word: v.word,
+      meaning: v.meaning,
+      pos: v.pos,
+      exampleEn: v.exampleEn,
+      exampleVi: v.exampleVi
+    });
+  }
+  if (progress?.activeSession) {
+    progress.activeSession.studiedVocab = sessRuntime.studiedVocab;
+  }
+}
+
+function getSessionStoryWords() {
+  if (Array.isArray(sessRuntime.studiedVocab) && sessRuntime.studiedVocab.length > 0) {
+    return sessRuntime.studiedVocab.slice(0, 25);
+  }
+  const today = getTodayStr();
+  const out = [];
+  const seen = new Set();
+  if (progress?.vocab && Array.isArray(vocabList)) {
+    for (const v of vocabList) {
+      const st = progress.vocab[v.id];
+      if (st && st.lastReviewed === today && !seen.has(v.word.toLowerCase())) {
+        seen.add(v.word.toLowerCase());
+        out.push({
+          id: v.id,
+          word: v.word,
+          meaning: v.meaning,
+          pos: v.pos,
+          exampleEn: v.exampleEn,
+          exampleVi: v.exampleVi
+        });
+        if (out.length >= 25) break;
+      }
+    }
+  }
+  return out;
+}
+
+function renderStoryHighlightedHtml(text, words) {
+  let html = escapeHtml(text || '');
+  const sorted = [...words].sort((a, b) => b.word.length - a.word.length);
+  for (const w of sorted) {
+    const escaped = String(w.word || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (!escaped) continue;
+    const re = new RegExp(`\\b(${escaped}[a-z]*)\\b`, 'gi');
+    html = html.replace(re, '<mark class="story-word-hl">$1</mark>');
+  }
+  return html;
+}
+
+if (sessStoryBtn) {
+  sessStoryBtn.addEventListener('click', async () => {
+    const words = getSessionStoryWords();
+    if (!words.length) {
+      showToast('Chưa có từ vựng nào trong phiên để ghép.');
+      return;
+    }
+    sessStoryBtn.disabled = true;
+    sessStoryBtn.textContent = `⏳ Đang ghép ${words.length} từ thành đoạn văn...`;
+    try {
+      const res = await ToeicStorage.generateSessionStory(words);
+      if (!res || !res.ok) {
+        showToast(res?.error || 'Không thể tạo đoạn văn lúc này.');
+        sessStoryBtn.disabled = false;
+        sessStoryBtn.textContent = `📖 AI ghép ${words.length} từ thành đoạn văn`;
+        return;
+      }
+      sessCurrentStoryEn = res.en || '';
+      if (sessStoryCount) sessStoryCount.textContent = String(words.length);
+      if (sessStoryWords) {
+        sessStoryWords.innerHTML = words.map((w) => `<span class="sess-story-word-pill">${escapeHtml(w.word)}</span>`).join('');
+      }
+      if (sessStoryEn) sessStoryEn.innerHTML = renderStoryHighlightedHtml(res.en, words);
+      if (sessStoryVi) sessStoryVi.textContent = res.vi || '';
+      if (sessStoryNote) {
+        if (res.note) {
+          sessStoryNote.textContent = res.note;
+          sessStoryNote.classList.remove('hidden');
+        } else {
+          sessStoryNote.classList.add('hidden');
+        }
+      }
+      if (sessStoryBox) sessStoryBox.classList.remove('hidden');
+      sessStoryBtn.textContent = '🔄 Tạo đoạn văn khác';
+      sessStoryBtn.disabled = false;
+    } catch (_) {
+      showToast('Lỗi khi ghép đoạn văn.');
+      sessStoryBtn.disabled = false;
+      sessStoryBtn.textContent = `📖 AI ghép ${words.length} từ thành đoạn văn`;
+    }
+  });
+}
+
+if (sessStorySpeakBtn) {
+  sessStorySpeakBtn.addEventListener('click', () => {
+    if (sessCurrentStoryEn) speakEn(sessCurrentStoryEn);
+  });
+}
+
 function showSessionCompletionScreen(modeOverride) {
   const mode = modeOverride || progress.activeSession?.mode || sessRuntime.mode || 'daily';
   if (sessRuntime.resumedAtMs) {
@@ -2143,6 +2261,14 @@ function showSessionCompletionScreen(modeOverride) {
   if (sessionTimeMilestoneBanner) sessionTimeMilestoneBanner.classList.add('hidden');
   sessDoneBox.classList.remove('hidden');
   sessionProgressBadge.textContent = '🎉 Hoàn thành';
+  if (sessStoryBox) sessStoryBox.classList.add('hidden');
+  sessCurrentStoryEn = '';
+  const storyWords = getSessionStoryWords();
+  if (sessStoryActionWrap && sessStoryBtn) {
+    sessStoryActionWrap.classList.toggle('hidden', storyWords.length === 0);
+    sessStoryBtn.disabled = false;
+    sessStoryBtn.textContent = `📖 AI ghép ${storyWords.length} từ thành đoạn văn`;
+  }
   if (sessionTimerBadge) {
     sessionTimerBadge.classList.add('done');
   }
@@ -2326,7 +2452,8 @@ async function startGuidedSession(mode = 'daily', forceNew = false) {
       vocabToReview: Number(activeSess.vocabToReview || 0),
       mistakesResolvedInSession: Number(activeSess.mistakesResolvedInSession || 0),
       milestoneShown: Boolean(activeSess.milestoneShown),
-      milestoneDismissed: Boolean(activeSess.milestoneDismissed)
+      milestoneDismissed: Boolean(activeSess.milestoneDismissed),
+      studiedVocab: Array.isArray(activeSess.studiedVocab) ? [...activeSess.studiedVocab] : []
     };
     if (sessionTimeMilestoneBanner) {
       if (sessRuntime.milestoneShown && !sessRuntime.milestoneDismissed && getSessionTargetSeconds(sessRuntime.mode) > 0) {
@@ -2519,6 +2646,7 @@ async function gradeSessionVocab(rating = 'good') {
     progress.activeSession.vocabRemembered = sessRuntime.vocabRemembered;
     progress.activeSession.vocabToReview = sessRuntime.vocabToReview;
   }
+  recordSessionStudiedVocab(item.data);
 
   try {
     const data = await ToeicStorage.recordAttempt({

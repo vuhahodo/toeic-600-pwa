@@ -2543,3 +2543,70 @@ html.dark .dash-hero.dash-hero-modern {
     text-align: left;
   }
 }
+
+.sess-story-action {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.sess-story-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.sess-story-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.sess-story-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.sess-story-word-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--badge-topic-bg);
+  color: var(--badge-topic-text);
+}
+
+.sess-story-en {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.sess-story-vi {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.story-word-hl {
+  background: rgba(16, 185, 129, 0.2);
+  color: #065f46;
+  padding: 0 3px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+html.dark .story-word-hl {
+  background: rgba(16, 185, 129, 0.26);
+  color: #6ee7b7;
+}

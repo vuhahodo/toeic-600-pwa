@@ -1132,6 +1132,84 @@
     }
   }
 
+  async function generateSessionStory(words = []) {
+    const cleanWords = [];
+    const seen = new Set();
+    for (const item of words) {
+      const w = String(item?.word || '').trim();
+      if (!w || seen.has(w.toLowerCase())) continue;
+      seen.add(w.toLowerCase());
+      cleanWords.push({
+        word: w,
+        meaning: String(item?.meaning || '').trim(),
+        pos: String(item?.pos || '').trim(),
+        exampleEn: String(item?.exampleEn || '').trim(),
+        exampleVi: String(item?.exampleVi || '').trim()
+      });
+      if (cleanWords.length >= 25) break;
+    }
+    if (!cleanWords.length) {
+      return { ok: false, error: 'Chưa có từ vựng nào trong phiên để ghép.' };
+    }
+
+    const key = getGeminiKey();
+    if (key) {
+      const wordListText = cleanWords.map((w) => `- ${w.word}${w.pos ? ` (${w.pos})` : ''}: ${w.meaning}`).join('\n');
+      const prompt = [
+        'Write ONE coherent, natural TOEIC workplace/business English paragraph (around 80-170 words) that includes ALL of the following English vocabulary words naturally (base form or natural inflection):',
+        wordListText,
+        '',
+        'Return ONLY valid JSON with keys "en" (the English paragraph) and "vi" (natural Vietnamese translation of that paragraph). Do not add markdown fences or extra text.'
+      ].join('\n');
+      try {
+        const res = await fetchWithTimeout(`${GEMINI_ENDPOINT}?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.55, maxOutputTokens: 800 }
+          })
+        }, 15000);
+        if (res.ok) {
+          const data = await res.json();
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
+          const jsonText = raw.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+          const parsed = JSON.parse(jsonText);
+          if (parsed?.en && parsed?.vi) {
+            return { ok: true, source: 'gemini', en: String(parsed.en).trim(), vi: String(parsed.vi).trim(), words: cleanWords };
+          }
+        }
+      } catch (_) {}
+    }
+
+    // Fallback thông minh khi chưa gắn Gemini key hoặc mất mạng: ghép mạch lạc từ ví dụ chuẩn
+    const enConnectors = ['', 'First, ', 'Next, ', 'In addition, ', 'Meanwhile, ', 'To keep everything on track, ', 'Also, ', 'Finally, '];
+    const viConnectors = ['', 'Đầu tiên, ', 'Tiếp theo, ', 'Bên cạnh đó, ', 'Trong lúc đó, ', 'Để mọi việc đúng tiến độ, ', 'Ngoài ra, ', 'Cuối cùng, '];
+    const enParts = [];
+    const viParts = [];
+    cleanWords.forEach((w, idx) => {
+      const enConn = idx === 0 ? '' : (enConnectors[1 + ((idx - 1) % (enConnectors.length - 1))]);
+      const viConn = idx === 0 ? '' : (viConnectors[1 + ((idx - 1) % (viConnectors.length - 1))]);
+      const rawEn = w.exampleEn || `The team needed to ${w.word} before the deadline.`;
+      const rawVi = w.exampleVi || `Nhóm cần xử lý phần "${w.meaning || w.word}" trước hạn.`;
+      const enBody = enConn ? rawEn.charAt(0).toLowerCase() + rawEn.slice(1) : rawEn;
+      const viBody = viConn ? rawVi.charAt(0).toLowerCase() + rawVi.slice(1) : rawVi;
+      enParts.push(`${enConn}${enBody.replace(/[.!?]+$/, '')}.`);
+      viParts.push(`${viConn}${viBody.replace(/[.!?]+$/, '')}.`);
+    });
+
+    return {
+      ok: true,
+      source: 'offline',
+      en: enParts.join(' '),
+      vi: viParts.join(' '),
+      words: cleanWords,
+      note: key
+        ? 'AI tạm bận nên đang dùng bản ghép nhanh từ ví dụ chuẩn.'
+        : 'Đang ghép từ ví dụ chuẩn (gắn Gemini API Key miễn phí ở Cài đặt nếu muốn AI tự sáng tác thành 1 câu chuyện mới hoàn toàn).'
+    };
+  }
+
   global.ToeicStorage = {
     isNative,
     DEFAULT_PC_URL,
@@ -1149,6 +1227,7 @@
     getGeminiKey,
     setGeminiKey,
     askPaoAI,
+    generateSessionStory,
     checkEnglishGrammar,
     publishBuddyStatus,
     fetchBuddyStatus,

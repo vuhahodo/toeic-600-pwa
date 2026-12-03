@@ -15,7 +15,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=33" />
+  <link rel="stylesheet" href="styles.css?v=34" />
   <script>
     if (localStorage.getItem('toeic_dark_mode') === 'true') {
       document.documentElement.classList.add('dark');
@@ -528,6 +528,19 @@
         <p id="sessDoneSummary">Bạn đã hoàn thành bài học và giữ vững nhịp độ.</p>
         <div id="sessDoneStats" class="sess-done-stats hidden"></div>
         <div id="sessDonePao" class="sess-done-pao hidden"></div>
+        <div id="sessStoryActionWrap" class="sess-story-action hidden">
+          <button id="sessStoryBtn" class="btn btn-secondary btn-lg" type="button">📖 AI ghép từ thành đoạn văn</button>
+        </div>
+        <div id="sessStoryBox" class="sess-story-box hidden">
+          <div class="sess-story-head">
+            <strong>📖 Bức tranh tổng thể (<span id="sessStoryCount">0</span> từ)</strong>
+            <button id="sessStorySpeakBtn" class="btn-tts" type="button">🔊 Nghe đoạn văn</button>
+          </div>
+          <div id="sessStoryWords" class="sess-story-words"></div>
+          <p id="sessStoryEn" class="sess-story-en"></p>
+          <p id="sessStoryVi" class="sess-story-vi"></p>
+          <p id="sessStoryNote" class="muted-text hidden" style="margin:6px 0 0;font-size:0.82rem;"></p>
+        </div>
         <div class="actions-row" style="margin-top:14px;">
           <button id="sessFinishBtn" class="btn btn-primary btn-lg" type="button">Xong hôm nay</button>
           <button id="sessMoreBtn" class="btn btn-secondary btn-lg" type="button">Học thêm một lượt</button>
@@ -917,11 +930,11 @@
     </div>
   </div>
 
-  <script src="storage.js?v=18"></script>
+  <script src="storage.js?v=19"></script>
   <script src="pet.js?v=9"></script>
   <script src="grammar-ui.js?v=7"></script>
   <script src="reminders.bundle.js?v=1"></script>
-  <script src="app.js?v=36"></script>
+  <script src="app.js?v=37"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
